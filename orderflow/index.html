@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet"><title>OrderFlow ডেমো — চ্যাট থেকে অর্ডার</title>
+<meta name="description" content="Facebook/WhatsApp চ্যাট পেস্ট করুন, পরিষ্কার অর্ডার কার্ড আর কুরিয়ার লিস্ট পান সেকেন্ডে। সাইনআপ ছাড়াই ডেমো দেখুন।">
+<link rel="canonical" href="https://ashcreationsglobal.github.io/demos/orderflow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASH Creations">
+<meta property="og:title" content="OrderFlow ডেমো — চ্যাট থেকে অর্ডার, সেকেন্ডে">
+<meta property="og:description" content="Facebook/WhatsApp চ্যাট পেস্ট করুন, পরিষ্কার অর্ডার কার্ড আর কুরিয়ার লিস্ট পান সেকেন্ডে। সাইনআপ ছাড়াই ডেমো দেখুন।">
+<meta property="og:url" content="https://ashcreationsglobal.github.io/demos/orderflow/">
+<meta property="og:image" content="https://ashcreationsglobal-netizen.github.io/orderflow-demo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="OrderFlow — চ্যাট থেকে অর্ডার, সেকেন্ডে">
+<meta property="og:locale" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OrderFlow ডেমো — চ্যাট থেকে অর্ডার, সেকেন্ডে">
+<meta name="twitter:description" content="Facebook/WhatsApp চ্যাট পেস্ট করুন, পরিষ্কার অর্ডার কার্ড আর কুরিয়ার লিস্ট পান সেকেন্ডে। সাইনআপ ছাড়াই ডেমো দেখুন।">
+<meta name="twitter:image" content="https://ashcreationsglobal-netizen.github.io/orderflow-demo/og.jpg">
+
+<style>
+:root{--ink:#17201b;--mut:#5f6b63;--line:#e2e0d8;--paper:#f6f4ef;--card:#fff;--acc:#0c5c40;--acc-d:#08452f;--amber:#b45309;--soft:#edf3ef;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+html[lang=en] body{font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif}
+html[lang=bn] h1,html[lang=bn] h2{font-family:"Noto Serif Bengali","Hind Siliguri",serif;letter-spacing:0}
+header{background:#0d2b20;color:#f4f1e8;padding:64px 20px 40px}
+.hin{max-width:980px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9fc7b4}
+h1{font-size:42px;line-height:1.15;margin:10px 0 12px;font-weight:700}h1 span{color:#e8b34b}
+header p{color:#cfddd3;line-height:1.7;margin:0;max-width:560px}
+.route{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;font-weight:700;color:#cfddd3;flex-wrap:wrap}
+.route i{width:30px;border-top:2px dotted #e8b34b}.route b{color:#fff}
+.hin{perspective:900px}.label{transition:transform .25s ease;will-change:transform;background:#fdfbf5;color:var(--ink);border-radius:12px;padding:20px;transform:rotate(-1.5deg);box-shadow:0 24px 48px rgba(0,0,0,.28);animation:up .6s ease both}
+.label small{color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.label h3{margin:6px 0 2px;font-size:20px}.label .due{color:var(--amber);font-weight:800;font-size:22px}
+.label .bar{height:26px;margin-top:14px;background:repeating-linear-gradient(90deg,#17201b 0 2px,transparent 2px 5px,#17201b 5px 8px,transparent 8px 11px,#17201b 11px 12px,transparent 12px 16px)}
+.wrap{max-width:980px;margin:auto;padding:28px 16px 36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(23,32,27,.05);animation:up .55s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{margin:0 0 8px;font-size:22px}.mut{color:var(--mut);line-height:1.65}
+.pkg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.pkg button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px;cursor:pointer;font-family:inherit;transition:border-color .2s,box-shadow .2s,transform .2s;min-height:44px}
+.pkg button:hover{transform:translateY(-2px)}
+.pkg button.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(12,92,64,.14)}
+.pkg b{font-size:17px}.pkg .price{color:var(--acc);font-weight:800}
+.pkg ul{margin:8px 0 0;padding-left:18px;color:var(--mut);line-height:1.7;font-size:14px}
+.pkg .lock{color:var(--amber);font-weight:700}
+textarea{width:100%;min-height:200px;padding:14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;line-height:1.6;background:#fcfbF8;font-family:inherit}
+textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(12,92,64,.13)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button.act{background:var(--acc);color:#fff;border:0;padding:14px 22px;border-radius:12px;font-weight:800;cursor:pointer;font-size:16px;flex:1;min-width:210px;font-family:inherit;transition:background .2s,transform .15s}
+button.act:hover{background:var(--acc-d)}button:active{transform:scale(.98)}
+button.warn,label.file{background:#fff;border:1.5px solid var(--line);padding:13px 18px;border-radius:12px;font-weight:800;cursor:pointer;color:var(--ink);font-size:15px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+button.warn:hover,label.file:hover{border-color:var(--acc);color:var(--acc)}
+label.file.locked{opacity:.55;cursor:not-allowed}
+.order{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;margin-bottom:10px;animation:up .45s ease both;background:#fff}
+.order.skip{border-left-color:#d9b23c;opacity:.78}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);color:var(--acc)}
+.tag.cod{background:#fdf0d3;color:#7a5200}
+button.del{float:right;background:#fff;border:1.5px solid #f0c4c4;color:var(--red);padding:8px 14px;border-radius:9px;font-weight:800;cursor:pointer;min-height:40px;font-family:inherit}
+.note{background:#fff8ea;border:1px solid #f0dfae;border-radius:12px;padding:14px 16px;line-height:1.65;color:#5c4a12}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
+.hidden{display:none!important}
+a.wa{display:block;text-align:center;background:#128c4b;color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-weight:800;font-size:16px}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:8px 0 24px;line-height:1.7}
+.langtog{position:fixed;top:12px;right:12px;z-index:50;display:flex;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 8px 24px rgba(13,43,32,.18)}
+.langtog button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--mut);font-size:13px;min-height:36px;font-family:inherit}
+.langtog button.on{background:var(--acc);color:#fff}
+@media(max-width:760px){.hin{grid-template-columns:1fr}h1{font-size:32px}.pkg,.steps{grid-template-columns:1fr}.card{padding:18px}.row>*{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{header,.langtog,.steps,.noprint{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}
+body:after{content:"DEMO — OrderFlow";position:fixed;inset:38% 0 auto;text-align:center;font-size:54px;font-weight:800;color:rgba(179,38,30,.16);transform:rotate(-18deg)}}
+</style></head><body>
+<div class="langtog"><button id="langEn" onclick="setLang('en')">English</button><button id="langBn" onclick="setLang('bn')">বাংলা</button></div>
+<header><div class="hin"><div>
+<div class="eyebrow">ASH Creations</div>
+<h1>Order<span>Flow</span> <span data-bn="ডেমো" data-en="Demo">ডেমো</span></h1>
+<p data-bn="Facebook / WhatsApp চ্যাট থেকে পরিষ্কার অর্ডার কার্ড, কুরিয়ার আর বাকি টাকার হিসাব — সেকেন্ডে। আগে প্যাকেজ বেছে নিজে টেস্ট করুন।" data-en="Clean order cards, courier and due from Facebook / WhatsApp chats — in seconds. Pick a package and test it yourself.">Facebook / WhatsApp চ্যাট থেকে পরিষ্কার অর্ডার কার্ড, কুরিয়ার আর বাকি টাকার হিসাব — সেকেন্ডে। আগে প্যাকেজ বেছে নিজে টেস্ট করুন।</p>
+<div class="route"><b data-bn="চ্যাট" data-en="Chat">চ্যাট</b><i></i><span data-bn="অর্ডার কার্ড" data-en="Order card">অর্ডার কার্ড</span><i></i><span data-bn="কুরিয়ার" data-en="Courier">কুরিয়ার</span><i></i><b data-bn="ডেলিভারি" data-en="Delivered">ডেলিভারি</b></div>
+</div>
+<div class="label"><small data-bn="পার্সেল লেবেল" data-en="Parcel label">পার্সেল লেবেল</small><h3>Sharmin Akter</h3>
+<div class="mut">Cotton Kurti × 2 · Pathao</div><div class="due" data-bn="বাকি ৳১,৮৭০" data-en="Due ৳1,870">বাকি ৳১,৮৭০</div><div class="bar"></div></div>
+</div></header>
+<div class="wrap">
+<div class="card"><h2 data-bn="কোন প্যাকেজে কী পাবেন — নিজে দেখুন" data-en="See what each package gives you">কোন প্যাকেজে কী পাবেন — নিজে দেখুন</h2>
+<div class="pkg">
+<button id="pkgBasic" onclick="setPkg('basic')"><b>Basic</b> <span class="price" data-bn="৳৫৯৯/মাস" data-en="৳599/month">৳৫৯৯/মাস</span>
+<ul><li data-bn="একটা একটা চ্যাট থেকে অর্ডার কার্ড" data-en="Order card from one chat at a time">একটা একটা চ্যাট থেকে অর্ডার কার্ড</li>
+<li data-bn="অর্ডার তালিকা, WhatsApp কনফার্ম, স্লিপ" data-en="Order list, WhatsApp confirm, slip">অর্ডার তালিকা, WhatsApp কনফার্ম, স্লিপ</li>
+<li class="lock" data-bn="বাল্ক, ফাইল আপলোড, কুরিয়ার CSV নেই" data-en="No bulk, file upload or courier CSV">বাল্ক, ফাইল আপলোড, কুরিয়ার CSV নেই</li></ul></button>
+<button id="pkgGrowth" class="on" onclick="setPkg('growth')"><b>Growth</b> <span class="price" data-bn="৳১,১৯৯/মাস" data-en="৳1,199/month">৳১,১৯৯/মাস</span>
+<ul><li data-bn="Basic-এর সবকিছু" data-en="Everything in Basic">Basic-এর সবকিছু</li>
+<li data-bn="সব চ্যাট একসাথে — পেস্ট বা ফাইল আপলোড" data-en="All chats together — paste or file upload">সব চ্যাট একসাথে — পেস্ট বা ফাইল আপলোড</li>
+<li data-bn="কুরিয়ার CSV, সব স্লিপ এক প্রিন্ট, ট্র্যাকিং পেজ" data-en="Courier CSV, all slips in one print, tracking page">কুরিয়ার CSV, সব স্লিপ এক প্রিন্ট, ট্র্যাকিং পেজ</li></ul></button>
+</div>
+<p class="mut" data-bn="নিচে ৩টা নমুনা চ্যাট আছে (একটা অসম্পূর্ণ)। নিজের চ্যাট পেস্ট করেও দেখতে পারেন।" data-en="Three sample chats are below (one incomplete). You can paste your own chat too.">নিচে ৩টা নমুনা চ্যাট আছে (একটা অসম্পূর্ণ)। নিজের চ্যাট পেস্ট করেও দেখতে পারেন।</p>
+<textarea id="chats" maxlength="20000"></textarea>
+<div class="row">
+<button class="act" onclick="run()" data-bn="অটো আলাদা করে অর্ডার বানান" data-en="Auto separate + make orders">অটো আলাদা করে অর্ডার বানান</button>
+<label class="file" id="fileLabel"><span data-bn="ফাইল আপলোড (.txt / .csv)" data-en="Upload file (.txt / .csv)">ফাইল আপলোড (.txt / .csv)</span><input type="file" id="fileIn" accept=".txt,.csv,text/plain,text/csv" class="hidden" onchange="loadFile(this)"></label>
+</div>
+<p class="mut" id="result"></p><div id="list"></div>
+<div class="row noprint">
+<button class="warn hidden" id="csvBtn" onclick="csv()" data-bn="কুরিয়ার CSV ডাউনলোড (ডেমো)" data-en="Download courier CSV (demo)">কুরিয়ার CSV ডাউনলোড (ডেমো)</button>
+<button class="warn hidden" id="slipBtn" onclick="window.print()" data-bn="প্যাকিং স্লিপ প্রিন্ট (ডেমো)" data-en="Print packing slips (demo)">প্যাকিং স্লিপ প্রিন্ট (ডেমো)</button>
+</div>
+<div class="note" data-bn="ডেমো সীমা: একবারে সর্বোচ্চ ৫টা অর্ডার, দিনে ৩ বার নিজের চ্যাট টেস্ট। ডেমো CSV-তে ফোন নম্বর আংশিক ঢাকা আর স্লিপে DEMO লেখা থাকে — যাতে ডেমো দিয়েই দোকানের কাজ চালানো না যায়। পুরো সিস্টেমে কোনো সীমা নেই, সব তথ্য আপনার নিজের অ্যাকাউন্টে থাকে।" data-en="Demo limit: max 5 orders at a time, your own chat 3 times a day. Demo CSV masks phone numbers and slips carry a DEMO mark — so the demo cannot run a real shop. The full system has no such limit and all data stays in your own account.">ডেমো সীমা: একবারে সর্বোচ্চ ৫টা অর্ডার, দিনে ৩ বার নিজের চ্যাট টেস্ট। ডেমো CSV-তে ফোন নম্বর আংশিক ঢাকা আর স্লিপে DEMO লেখা থাকে — যাতে ডেমো দিয়েই দোকানের কাজ চালানো না যায়। পুরো সিস্টেমে কোনো সীমা নেই, সব তথ্য আপনার নিজের অ্যাকাউন্টে থাকে।</div>
+</div>
+<div class="steps">
+<div class="step"><b class="num">১</b><h2 style="font-size:17px" data-bn="পেস্ট বা ফাইল" data-en="Paste or file">পেস্ট বা ফাইল</h2><p class="mut" data-bn="Growth-এ দিনের সব চ্যাট একবারে। ফোন নম্বর দিয়ে নিজে নিজে আলাদা হয়।" data-en="In Growth, the whole day at once. Customers separate by phone number.">Growth-এ দিনের সব চ্যাট একবারে। ফোন নম্বর দিয়ে নিজে নিজে আলাদা হয়।</p></div>
+<div class="step"><b class="num">২</b><h2 style="font-size:17px" data-bn="একবার চেক" data-en="Check once">একবার চেক</h2><p class="mut" data-bn="অসম্পূর্ণ চ্যাট বাদ, কুরিয়ার আর ডেলিভারি চার্জ অটো।" data-en="Incomplete chats are skipped; courier and delivery charge are automatic.">অসম্পূর্ণ চ্যাট বাদ, কুরিয়ার আর ডেলিভারি চার্জ অটো।</p></div>
+<div class="step"><b class="num">৩</b><h2 style="font-size:17px" data-bn="ডেলিভারি রেডি" data-en="Delivery ready">ডেলিভারি রেডি</h2><p class="mut" data-bn="পুরো সিস্টেমে কুরিয়ার CSV আর সব স্লিপ এক ক্লিকে।" data-en="In the full system, courier CSV and all slips in one click.">পুরো সিস্টেমে কুরিয়ার CSV আর সব স্লিপ এক ক্লিকে।</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h2 data-bn="আপনার দোকানে চালু করতে চান?" data-en="Want this in your shop?">আপনার দোকানে চালু করতে চান?</h2>
+<p class="mut" data-bn="প্রতিটা দোকানের আলাদা অ্যাকাউন্ট — আপনার অর্ডার শুধু আপনিই দেখবেন।" data-en="Every shop has its own account — only you see your orders.">প্রতিটা দোকানের আলাদা অ্যাকাউন্ট — আপনার অর্ডার শুধু আপনিই দেখবেন।</p>
+<a class="wa" href="https://wa.me/8801918151918?text=Assalamu%20alaikum%2C%20ami%20OrderFlow%20demo%20dekhlam.%20Amar%20shop%20er%20jonno%20package%20jante%20chai." target="_blank" rel="noopener" data-bn="WhatsApp-এ মেসেজ করুন" data-en="Message on WhatsApp">WhatsApp-এ মেসেজ করুন</a></div>
+<div class="foot" data-bn="OrderFlow by ASH Creations · এটি ডেমো — এখানে দেওয়া তথ্য কোথাও সেভ হয় না" data-en="OrderFlow by ASH Creations · This is a demo — nothing you enter here is saved">OrderFlow by ASH Creations · এটি ডেমো — এখানে দেওয়া তথ্য কোথাও সেভ হয় না</div>
+</div>
+<script>
+const SAMPLE=`Assalamu alaikum apu, amar nam Sharmin Akter
+product: Cotton Kurti, 2 ta lagbe, price 950 tk
+address: House 8, Road 3, Mohammadpur, Dhaka
+phone 01812345678, advance 200 tk bkash diyechi
+
+নাম: মোঃ রাকিব হোসেন, product: Premium Wallet, 1 ta, dam 750 taka
+thikana: Block D, Mirpur 12, Dhaka, mobile: 01912345678
+
+Hello, my name is Nadia Rahman. I want Wireless Mouse, price 1450 tk.
+Address: House 21, Road 7, Chattogram. Phone: 01712345678, advance 450 paid
+
+Hi apu, dam koto? pore janabo.`;
+document.getElementById('chats').value=SAMPLE;
+let ORDERS=[],PKG='growth',LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('of_lang')||'bn';
+const MAX_ORDERS=5,MAX_RUNS=3,MAX_FILE=200*1024;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bnNum=n=>LANG==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
+const taka=n=>'৳'+bnNum(Number(n||0).toLocaleString('en-IN'));
+const T={del:['মুছে ফেলুন','Delete'],due:['বাকি','Due'],total:['মোট','Total'],delivery:['ডেলিভারি','delivery'],advance:['অগ্রিম','advance'],
+skip:['অসম্পূর্ণ চ্যাট — বাদ','Incomplete chat — skipped'],noPhone:['ফোন নম্বর নেই, তাই অর্ডার হয়নি:','No phone number, so no order was made:'],
+noname:['(নাম নেই)','(no name)'],noprod:['(প্রোডাক্ট নেই)','(no product)']};
+const t=k=>T[k][LANG==='bn'?0:1];
+function pick(x,re){const m=x.match(re);return m?m[1].trim():''}
+function parse(text){
+ const bn='০১২৩৪৫৬৭৮৯';text=text.replace(/[০-৯]/g,d=>bn.indexOf(d));
+ return text.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(p=>{
+  const phone=pick(p,/(01[3-9]\d{8})/);if(!phone)return{valid:false,raw:p};
+  const name=pick(p,/(?:amar nam|my name is|নাম[:\s]*|name[:\s]*)\s*([A-Za-z\u0980-\u09FF ]{3,40})/i).replace(/\s*(product|phone|address).*$/i,'');
+  const product=pick(p,/product[:\s]*([^,\n]+)/i)||pick(p,/want\s+([^,\n]+)/i);
+  const qty=parseInt(pick(p,/(\d+)\s*ta\b/i))||1;
+  const price=parseInt(pick(p,/(?:price|dam)\s*[:\s]*(\d+)/i))||0;
+  const adv=parseInt(pick(p,/advance\s*(\d+)/i))||0;
+  const address=pick(p,/(?:address|thikana)[:\s]*([^\n]+)/i).replace(/,?\s*(phone|mobile).*$/i,'');
+  const inside=/dhaka/i.test(address),delivery=inside?70:130,courier=inside?'Pathao':'Steadfast';
+  const total=price*qty+delivery;
+  return{valid:true,name:name||t('noname'),phone,product:product||t('noprod'),qty,price,advance:adv,address,delivery,courier,total,due:Math.max(0,total-adv)};
+ });
+}
+function runsToday(){try{const r=JSON.parse(localStorage.getItem('of_demo_runs')||'{}');
+ return r.date===new Date().toDateString()?r.count:0}catch(e){return 0}}
+function bumpRun(){localStorage.setItem('of_demo_runs',JSON.stringify({date:new Date().toDateString(),count:runsToday()+1}))}
+function setPkg(p){PKG=p;document.getElementById('pkgBasic').classList.toggle('on',p==='basic');
+ document.getElementById('pkgGrowth').classList.toggle('on',p==='growth');
+ document.getElementById('fileLabel').classList.toggle('locked',p==='basic');
+ document.getElementById('fileIn').disabled=p==='basic';if(ORDERS.length)render();}
+async function loadFile(input){const f=input.files[0];input.value='';if(!f)return;
+ if(PKG==='basic'){alert(LANG==='bn'?'ফাইল আপলোড Growth প্যাকেজে।':'File upload is in the Growth package.');return}
+ if(!/\.(txt|csv)$/i.test(f.name)||f.size>MAX_FILE){alert(LANG==='bn'?'শুধু .txt / .csv ফাইল, সর্বোচ্চ ২০০KB।':'Only .txt / .csv files, max 200KB.');return}
+ document.getElementById('chats').value=(await f.text()).slice(0,20000);run();}
+function run(){
+ const text=document.getElementById('chats').value;
+ if(text.trim()!==SAMPLE.trim()){
+  if(runsToday()>=MAX_RUNS){document.getElementById('result').textContent=LANG==='bn'
+   ?'আজকের ডেমো টেস্ট শেষ (দিনে ৩ বার)। পুরো সিস্টেমে সীমা নেই — WhatsApp-এ মেসেজ করুন।'
+   :'Today\'s demo tests are done (3 per day). The full system has no limit — message on WhatsApp.';return}
+  bumpRun();
+ }
+ let all=parse(text);
+ if(PKG==='basic'){const first=all.find(o=>o.valid);all=first?[first]:all.slice(0,1);}
+ ORDERS=all.slice(0,MAX_ORDERS);render();
+}
+function delOrder(i){ORDERS.splice(i,1);render();}
+function render(){
+ const ok=ORDERS.filter(o=>o.valid);
+ document.getElementById('result').textContent=LANG==='bn'
+  ?bnNum(ok.length)+'টা অর্ডার তৈরি, '+bnNum(ORDERS.length-ok.length)+'টা অসম্পূর্ণ বাদ।'+(PKG==='basic'?' Basic-এ একবারে একটা অর্ডার — বাল্ক Growth-এ।':' কুরিয়ার আর ডেলিভারি চার্জ অটো বসেছে।')
+  :ok.length+' orders created, '+(ORDERS.length-ok.length)+' incomplete skipped.'+(PKG==='basic'?' Basic makes one order at a time — bulk is in Growth.':' Courier and delivery charge assigned automatically.');
+ document.getElementById('list').innerHTML=ORDERS.map((o,i)=>o.valid?
+  `<div class="order"><button class="del" onclick="delOrder(${i})">${t('del')}</button><b>${esc(o.name)}</b> <span class="tag">${esc(o.courier)}</span> <span class="tag cod">${t('due')} ${taka(o.due)}</span>
+   <div class="mut">${esc(o.phone)} · ${esc(o.product)} × ${bnNum(o.qty)} · ${t('total')} ${taka(o.total)} (${t('delivery')} ${taka(o.delivery)}) · ${t('advance')} ${taka(o.advance)}<br>${esc(o.address)}</div></div>`:
+  `<div class="order skip"><button class="del" onclick="delOrder(${i})">${t('del')}</button><b>${t('skip')}</b><div class="mut">${t('noPhone')} “${esc(o.raw.slice(0,60))}…”</div></div>`).join('');
+ const growth=PKG==='growth'&&ok.length>0;
+ document.getElementById('csvBtn').classList.toggle('hidden',!growth);
+ document.getElementById('slipBtn').classList.toggle('hidden',!growth);
+}
+function maskPhone(p){return p.slice(0,3)+'*****'+p.slice(-3)}
+function csv(){
+ const rows=[['DEMO - OrderFlow demo export - phone masked'],['Name','Phone','Address','Product','Qty','Total','Advance','Due','Courier']];
+ ORDERS.filter(o=>o.valid).forEach(o=>rows.push([o.name,maskPhone(o.phone),o.address,o.product,o.qty,o.total,o.advance,o.due,o.courier]));
+ const text=rows.map(r=>r.map(x=>{x=String(x);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));
+ a.download='orderflow-DEMO-courier.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function setLang(l){LANG=l;localStorage.setItem('of_lang',l);document.documentElement.lang=l;
+ document.title=l==='en'?'OrderFlow Demo — Chat to Order':'OrderFlow ডেমো — চ্যাট থেকে অর্ডার';
+ document.querySelectorAll('[data-bn]').forEach(el=>el.textContent=el.dataset[l]);
+ document.getElementById('langEn').classList.toggle('on',l==='en');
+ document.getElementById('langBn').classList.toggle('on',l==='bn');
+ document.querySelectorAll('.step .num').forEach((el,i)=>el.textContent=bnNum(i+1));
+ if(ORDERS.length)render();}
+setLang(LANG);run();
+(function tiltLabel(){const l=document.querySelector('.label');if(!l||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches)return;
+l.addEventListener('pointermove',e=>{const r=l.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;l.style.transform=`rotate(-1.5deg) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
+l.addEventListener('pointerleave',()=>l.style.transform='rotate(-1.5deg)');})();
+</script>
+</body></html>

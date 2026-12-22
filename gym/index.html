@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym Manager System — Live Demo | ASH Creations</title><meta name="description" content="Members, expiry, payment — no member forgotten">
+<meta property="og:title" content="Gym Manager System — Live Demo"><meta property="og:description" content="মেম্বার, মেয়াদ, পেমেন্ট — কোনো মেম্বার ভুল হবে না">
+<meta property="og:url" content="https://ashcreationsglobal.github.io/demos/gym/"><meta property="og:image" content="https://dawatdao-api.ashcreations-global.workers.dev/og/company.jpg"><meta property="og:type" content="website">
+<meta property="og:site_name" content="ASH Creations"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Gym Manager System demo"><meta property="og:locale" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ashcreationsglobal.github.io/demos/gym/">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--c1:#14532d;--c2:#14532d}*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;background:#f6f4ef;color:#17202b}
+.bn{font-family:'Hind Siliguri',sans-serif}.bn h1,.bn h2{font-family:'Noto Serif Bengali','Hind Siliguri',serif;letter-spacing:0}
+header{background:#f7f5f0;color:#1c2420;padding:36px 20px 40px;position:relative;border-bottom:1px solid #e3ded2}
+
+.wrap{max-width:980px;margin:auto;position:relative;z-index:1}h1{font-size:clamp(28px,6vw,46px);margin:8px 0}
+.brand{font-weight:700;letter-spacing:.14em;font-size:12px;color:#14532d}.tag{font-size:clamp(15px,3vw,19px);color:#5b665f;max-width:640px;line-height:1.6}
+.lang{position:absolute;top:18px;right:18px;z-index:2;display:flex;gap:6px}.lang button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #d8d2c4;background:#fff;color:#1c2420;font-weight:700;cursor:pointer}
+.lang button.on{background:#14532d;border-color:#14532d;color:#fff}main{max-width:980px;margin:24px auto 40px;padding:0 16px;position:relative;z-index:2}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#fff;border:1px solid #e3ded2;border-radius:16px;padding:20px;box-shadow:0 2px 10px #1c242008;animation:up .6s both}
+.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.kpi b{font-size:clamp(20px,5vw,32px);display:block;color:var(--c1)}.kpi span{color:#667085;font-size:13px}
+.panel{background:#fff;border:1px solid #e3ded2;border-radius:16px;padding:24px;margin-top:16px;box-shadow:0 2px 10px #1c242008}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;border:0;border-radius:12px;background:#14532d;color:#fff;font-size:16px;font-weight:800;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+#result{background:#f2f6f2;border:1px solid #cfddd3;border-radius:14px;padding:16px;min-height:56px;font-size:16px}
+table{width:100%;border-collapse:collapse}td{padding:12px 8px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:700;color:var(--c1)}
+.cta{display:block;text-align:center;background:#14532d;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:16px;border-radius:16px;margin-top:16px;min-height:52px}
+.note{color:#667085;font-size:13px;text-align:center;margin-top:14px}
+@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpis .card:last-child{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body class="bn">
+<header><div class="lang"><button id="bBN" class="on" onclick="setL('bn')">বাংলা</button><button id="bEN" onclick="setL('en')">English</button></div>
+<div class="wrap"><div class="brand">ASH CREATIONS · LIVE DEMO</div><h1>Gym Manager System</h1><p class="tag" id="tag"></p></div></header>
+<main><section class="kpis" id="kpis"></section>
+<section class="panel"><h2 id="tryH"></h2><div id="btns"></div><div id="result"></div></section>
+<section class="panel"><h2 id="liveH"></h2><table><tr><td>Arif Rahman</td><td>Monthly</td><td>Active</td></tr><tr><td>Sakib Hasan</td><td>3 months</td><td>Expiring</td></tr><tr><td>Mim Akter</td><td>Monthly</td><td>Paid</td></tr></table></section>
+<a class="cta" id="cta" href="https://wa.me/8801918151918?text=Gym Manager System%20demo%20dekhlam,%20details%20chai"></a>
+<p class="note" id="note"></p></main>
+<script>const D={"kpis": [["Active members", "সক্রিয় মেম্বার", "212"], ["Expiring in 7 days", "৭ দিনে মেয়াদ শেষ", "18"], ["Collection", "এই মাসের আয়", "৳1,84,000"]], "acts": [["Add member", "মেম্বার যোগ করুন", "New member added. Expiry date saved automatically.", "নতুন মেম্বার যোগ হয়েছে। মেয়াদের তারিখ নিজে সেভ হয়েছে।"], ["Expiry reminder", "মেয়াদ মনে করান", "WhatsApp reminder ready for 18 expiring members.", "মেয়াদ শেষ হতে যাওয়া ১৮ জনের জন্য WhatsApp বার্তা তৈরি।"], ["Record payment", "পেমেন্ট নিন", "Monthly fee received. Membership extended 30 days.", "মাসিক ফি পেয়েছেন। মেম্বারশিপ ৩০ দিন বেড়েছে।"]]};let L=localStorage.getItem('ash-lang')||'bn';
+const T={bn:{tag:"মেম্বার, মেয়াদ, পেমেন্ট — কোনো মেম্বার ভুল হবে না",tryH:'নিজে চেষ্টা করুন',liveH:'লাইভ উদাহরণ',cta:'WhatsApp-এ বিস্তারিত জানুন',note:'এটি নমুনা তথ্যের ডেমো। আপনার ব্যবসার জন্য সেটআপ করে দেওয়া হবে।',start:'উপরের বোতাম চাপুন, ফল দেখুন।'},
+en:{tag:"Members, expiry, payment \u2014 no member forgotten",tryH:'Try it yourself',liveH:'Live example',cta:'Get details on WhatsApp',note:'Sample-data demo. We set it up for your business.',start:'Tap a button above and see the result.'}};
+function setL(l){L=l;localStorage.setItem('ash-lang',l);document.body.className=l;document.documentElement.lang=l;
+bBN.className=l=='bn'?'on':'';bEN.className=l=='en'?'on':'';
+tag.textContent=T[l].tag;tryH.textContent=T[l].tryH;liveH.textContent=T[l].liveH;cta.textContent=T[l].cta;note.textContent=T[l].note;
+kpis.innerHTML=D.kpis.map(k=>'<div class="card kpi"><b>'+k[2]+'</b><span>'+k[l=='bn'?1:0]+'</span></div>').join('');
+btns.innerHTML=D.acts.map((a,i)=>'<button class="btn" onclick="run('+i+')">'+a[l=='bn'?1:0]+'</button>').join('');
+result.textContent=T[l].start}
+function run(i){result.textContent='✓ '+D.acts[i][L=='bn'?3:2]}
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;let r=c.getBoundingClientRect();c.style.transform='perspective(700px) rotateX('+((e.clientY-r.top)/r.height-.5)*-5+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*5+'deg)'});c.addEventListener('pointerleave',()=>c.style.transform='')});
+setL(L);</script></body></html>
