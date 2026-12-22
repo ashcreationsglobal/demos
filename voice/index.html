@@ -1,54 +1,315 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CallRescue AI — Live Demo | ASH Creations</title><meta name="description" content="Missed call becomes a booking — even after hours">
-<meta property="og:title" content="CallRescue AI — Live Demo"><meta property="og:description" content="মিসড কল থেকে বুকিং — কাজের সময়ের পরেও">
+<title>CallRescue AI — Live Demo | ASH Creations</title><meta name="description" content="Missed call becomes a booking — even after hours. Try the live call yourself.">
+<meta property="og:title" content="CallRescue AI — Live Demo"><meta property="og:description" content="মিসড কল থেকে বুকিং — কাজের সময়ের পরেও। নিজে কল করে দেখুন।">
 <meta property="og:url" content="https://ashcreationsglobal.github.io/demos/voice/"><meta property="og:image" content="https://dawatdao-api.ashcreations-global.workers.dev/og/company.jpg"><meta property="og:type" content="website">
 <meta property="og:site_name" content="ASH Creations"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="CallRescue AI demo"><meta property="og:locale" content="bn_BD">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ashcreationsglobal.github.io/demos/voice/">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
-<style>:root{--accent:#f5b84c;--bg:#0e1626;--surface:#16233a;--ink:#eef2f9;--muted:#9fb0c9;--line:#263650}
-*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink)}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#f5b84c;--accent2:#ffd98a;--bg:#0b1220;--surface:#131f36;--surface2:#0f1930;--ink:#eef2f9;--muted:#9fb0c9;--line:#24365a;--green:#3ddc97;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;background:radial-gradient(900px 480px at 85% -10%,#1b2c4f 0,transparent 60%),radial-gradient(700px 420px at -10% 30%,#14264a 0,transparent 55%),var(--bg);color:var(--ink);min-height:100vh}
 .bn{font-family:'Hind Siliguri',sans-serif}.bn h1,.bn h2{font-family:'Noto Serif Bengali',serif;letter-spacing:0}
-header{padding:40px 20px 36px;position:relative}.wrap{max-width:980px;margin:auto;position:relative}
-h1{font-size:clamp(30px,6vw,50px);margin:8px 0;line-height:1.15}.brand{font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--accent)}
-.tag{font-size:clamp(15px,3vw,19px);color:var(--muted);max-width:640px;line-height:1.65}
-.lang{position:absolute;top:18px;right:18px;z-index:2;display:flex;gap:6px}.lang button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .18s,background .18s}
-.lang button:hover{transform:translateY(-1px)}.lang button:active{transform:scale(.97)}.lang button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-main{max-width:980px;margin:8px auto 44px;padding:0 16px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;animation:up .55s both;transition:transform .25s,box-shadow .25s}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
-.kpi b{font-size:clamp(21px,5vw,34px);display:block;color:var(--accent);font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:13px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:16px;animation:up .55s .1s both}
-.btn{display:block;width:100%;min-height:54px;margin:10px 0;border:0;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer;
-box-shadow:0 3px 0 #0000002b,0 10px 20px #00000014;transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit}
-.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #0000002b,0 14px 26px #0000001c}.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 1px 0 #0000002b}
-.btn:focus-visible,.lang button:focus-visible,.cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#result{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;min-height:56px;font-size:16px;line-height:1.6}
-table{width:100%;border-collapse:collapse}td{padding:13px 8px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;color:var(--accent)}
-.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:17px;border-radius:99px;margin-top:16px;min-height:54px;
-box-shadow:0 3px 0 #0000002b,0 12px 24px #00000018;transition:transform .18s,box-shadow .18s}.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(2px) scale(.99)}
-.note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px;line-height:1.6}
-@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpis .card:last-child{grid-column:span 2}header{padding-top:76px}}
+header{padding:44px 20px 10px;position:relative}.wrap{max-width:1080px;margin:auto;position:relative}
+.brand{font-weight:800;letter-spacing:.16em;font-size:12px;color:var(--accent)}
+h1{font-size:clamp(32px,6vw,54px);margin:10px 0 8px;line-height:1.12}
+.tag{font-size:clamp(15px,3vw,19px);color:var(--muted);max-width:660px;line-height:1.65;margin:0}
+.lang{position:absolute;top:20px;right:20px;z-index:3;display:flex;gap:6px}
+.lang button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit;transition:transform .18s,background .18s}
+.lang button:hover{transform:translateY(-1px)}.lang button:active{transform:scale(.96)}
+.lang button.on{background:var(--accent);border-color:var(--accent);color:#0b1220}
+main{max-width:1080px;margin:26px auto 48px;padding:0 16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.kpi{background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:20px;padding:18px 20px;animation:up .55s both}
+.kpi:nth-child(2){animation-delay:.08s}.kpi:nth-child(3){animation-delay:.16s}
+.kpi b{font-size:clamp(24px,5vw,36px);display:block;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{color:var(--muted);font-size:13px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.stage{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:26px;align-items:start}
+/* phone */
+.phone{background:#0a0f1c;border:1px solid #2c4066;border-radius:44px;padding:12px;box-shadow:0 30px 60px #00000066,inset 0 0 0 2px #060a14;animation:up .6s .1s both;position:sticky;top:18px}
+.screen{background:linear-gradient(180deg,#12203d,#0d1830);border-radius:34px;overflow:hidden;min-height:600px;display:flex;flex-direction:column;position:relative}
+.notch{width:110px;height:24px;background:#0a0f1c;border-radius:0 0 16px 16px;margin:0 auto}
+.phead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#0b1220;font-weight:800;display:grid;place-items:center;font-size:17px;flex:none}
+.phead .who{flex:1;min-width:0}.phead .who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phead .who span{font-size:12px;color:var(--green)}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px;flex:none;transition:transform .15s}
+.iconbtn:active{transform:scale(.92)}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:8px 0 0}
+.wave i{width:4px;height:8px;border-radius:99px;background:#33507f;transition:height .3s}
+.wave.live i{background:var(--accent);animation:wv 1s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes wv{0%,100%{height:8px}50%{height:34px}}
+.chat{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.bub{max-width:84%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.55;animation:pop .32s both;word-wrap:break-word}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.bub.agent{background:#1c2f52;border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.bub.me{background:var(--accent);color:#0b1220;font-weight:600;border-bottom-right-radius:6px;align-self:flex-end}
+.bub.sys{align-self:center;background:transparent;color:var(--muted);font-size:12.5px;text-align:center;padding:4px 8px}
+.typing{display:flex;gap:5px;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 6px}
+.chip{min-height:44px;padding:9px 15px;border-radius:99px;border:1px solid var(--accent);background:transparent;color:var(--accent2);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s,color .15s;animation:pop .3s both}
+.chip:hover{background:var(--accent);color:#0b1220}.chip:active{transform:scale(.95)}
+.chip.ghost{border-color:var(--line);color:var(--muted)}
+.inrow{display:flex;gap:8px;padding:10px 14px 16px}
+.inrow input{flex:1;min-height:50px;border-radius:99px;border:1px solid var(--line);background:#0a1428;color:var(--ink);padding:0 18px;font-size:16px;font-family:inherit;outline:none;min-width:0}
+.inrow input:focus{border-color:var(--accent)}
+.send{width:50px;height:50px;border-radius:50%;border:0;background:var(--accent);color:#0b1220;font-size:19px;font-weight:800;cursor:pointer;flex:none;box-shadow:0 3px 0 #00000055;transition:transform .15s}
+.send:active{transform:translateY(2px) scale(.96)}
+/* ringing */
+.ring{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:26px;text-align:center}
+.ring .big{width:96px;height:96px;border-radius:50%;background:var(--accent);color:#0b1220;display:grid;place-items:center;font-size:40px;font-weight:800;position:relative}
+.ring .big::before,.ring .big::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:pulse 1.8s ease-out infinite}
+.ring .big::after{animation-delay:.9s}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.75);opacity:0}}
+.ring h3{margin:14px 0 0;font-size:21px}.ring p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.ringbtns{display:flex;gap:44px;margin-top:30px}
+.rbtn{width:68px;height:68px;border-radius:50%;border:0;font-size:27px;cursor:pointer;transition:transform .15s;box-shadow:0 8px 22px #00000055}
+.rbtn:active{transform:scale(.92)}.rbtn.no{background:var(--red);color:#fff;transform:rotate(135deg)}.rbtn.no:active{transform:rotate(135deg) scale(.92)}
+.rbtn.yes{background:var(--green);color:#06281a;animation:shake 1.2s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.rlab{display:flex;gap:44px}.rlab span{width:68px;text-align:center;font-size:12px;color:var(--muted)}
+/* idle / scenario */
+.idle{flex:1;display:flex;flex-direction:column;padding:22px 20px;gap:12px}
+.idle h3{margin:4px 0 0;font-size:19px}.idle p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.scen{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#16263f;border:1px solid var(--line);border-radius:18px;padding:15px 16px;color:var(--ink);cursor:pointer;font-family:inherit;transition:transform .16s,border-color .16s;animation:up .5s both}
+.scen:hover{transform:translateY(-2px);border-color:var(--accent)}.scen:active{transform:scale(.98)}
+.scen .ic{width:46px;height:46px;border-radius:14px;background:#0d1830;display:grid;place-items:center;font-size:22px;flex:none}
+.scen b{display:block;font-size:15.5px}.scen span{font-size:13px;color:var(--muted)}
+.scen .arr{margin-left:auto;color:var(--accent);font-size:19px}
+/* booking card */
+.bcard{position:relative;background:linear-gradient(155deg,#1d3157,#13233f);border:1px solid var(--accent);border-radius:20px;padding:18px;overflow:hidden;animation:flip .55s both}
+@keyframes flip{from{opacity:0;transform:perspective(700px) rotateX(38deg) translateY(14px)}}
+.bcard::after{content:'DEMO';position:absolute;right:-24px;top:16px;transform:rotate(32deg);background:var(--accent);color:#0b1220;font-weight:800;font-size:11px;letter-spacing:.2em;padding:4px 32px}
+.bcard h4{margin:0 0 4px;font-size:16px;color:var(--accent2)}
+.bcard .bid{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.bcard table{width:100%;border-collapse:collapse;font-size:14.5px}
+.bcard td{padding:7px 0;border-bottom:1px dashed #2c4066}.bcard td:first-child{color:var(--muted);width:38%}
+.bcard td:last-child{font-weight:700;text-align:right}
+.bigbtn{display:block;width:100%;min-height:54px;border:0;border-radius:99px;background:var(--accent);color:#0b1220;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #00000055,0 12px 24px #00000033;transition:transform .16s}
+.bigbtn:hover{transform:translateY(-2px)}.bigbtn:active{transform:translateY(2px) scale(.99)}
+.bigbtn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+/* owner side */
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:22px;padding:22px;animation:up .55s .15s both}
+.panel h2{margin:0 0 6px;font-size:20px}.panel .sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 14px}
+.feed{display:flex;flex-direction:column;gap:10px}
+.evt{display:flex;gap:12px;align-items:flex-start;background:#0d1830;border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:14px;line-height:1.55;animation:pop .35s both}
+.evt .ic{font-size:19px;flex:none}.evt b{color:var(--accent2)}.evt .when{margin-left:auto;color:var(--muted);font-size:12px;flex:none}
+.evt.wa{border-color:#1f5c46;background:#0d2019}.evt.wa b{color:var(--green)}
+.empty{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center;line-height:1.65}
+table.book{width:100%;border-collapse:collapse;font-size:14.5px}
+table.book td{padding:11px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.book td:last-child{text-align:right;font-weight:700;color:var(--green);white-space:nowrap}
+table.book tr.new td{animation:flash 1.6s both}
+@keyframes flash{from{background:#f5b84c33}to{background:transparent}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#0d1830;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.step b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+.step .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#0b1220;font-weight:800;font-size:13px;margin-bottom:9px}
+.cta{display:block;text-align:center;background:var(--accent);color:#0b1220;text-decoration:none;font-weight:800;font-size:17px;padding:18px;border-radius:99px;box-shadow:0 3px 0 #00000055,0 14px 28px #00000033;transition:transform .16s}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(2px) scale(.99)}
+.note{color:var(--muted);font-size:13px;text-align:center;line-height:1.65;margin:4px 0 0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.phone{position:static;max-width:420px;margin:auto;width:100%}.steps{grid-template-columns:1fr}}
+@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:span 2}header{padding-top:78px}.screen{min-height:560px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-header{background:transparent;border-bottom:1px solid var(--line)}.motif.wave{display:flex;align-items:center;gap:5px;height:56px;margin-top:18px}.motif.wave i{width:5px;height:16px;border-radius:99px;background:var(--accent);animation:wave 1.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes wave{0%,100%{height:14px}50%{height:48px}}.btn{color:#0e1626}.cta{color:#0e1626}#result{background:#101c30;border-color:var(--line)}.lang button{background:transparent;color:var(--ink)}.lang button.on{color:#0e1626}td{border-bottom:1px solid var(--line)}</style></head><body class="bn">
+</style></head><body class="bn">
 <header><div class="lang"><button id="bBN" class="on" onclick="setL('bn')">বাংলা</button><button id="bEN" onclick="setL('en')">English</button></div>
-<div class="wrap"><div class="brand">ASH CREATIONS · LIVE DEMO</div><h1>CallRescue AI</h1><p class="tag" id="tag"></p><div class="motif wave" aria-hidden="true"><i style="--d:0ms"></i><i style="--d:90ms"></i><i style="--d:180ms"></i><i style="--d:270ms"></i><i style="--d:360ms"></i><i style="--d:450ms"></i><i style="--d:540ms"></i><i style="--d:630ms"></i><i style="--d:720ms"></i><i style="--d:810ms"></i><i style="--d:900ms"></i><i style="--d:990ms"></i><i style="--d:1080ms"></i><i style="--d:1170ms"></i></div></div></header>
-<main><section class="kpis" id="kpis"></section>
-<section class="panel"><h2 id="tryH"></h2><div id="btns"></div><div id="result" aria-live="polite"></div></section>
-<section class="panel"><h2 id="liveH"></h2><table><tr><td>AC repair</td><td>Tomorrow 10 AM</td><td data-st="Booked">Booked</td></tr><tr><td>Dental visit</td><td>Today 6 PM</td><td data-st="Booked">Booked</td></tr><tr><td>Table booking</td><td>Friday 8 PM</td><td data-st="Confirmed">Confirmed</td></tr></table></section>
-<a class="cta" id="cta" href="https://wa.me/8801918151918?text=CallRescue AI%20demo%20dekhlam,%20details%20chai"></a>
-<p class="note" id="note"></p></main>
-<script>const D={"kpis": [["Calls rescued", "উদ্ধার করা কল", "37"], ["Bookings made", "বুকিং হয়েছে", "29"], ["After-hours", "সময়ের পরের কল", "11"]], "acts": [["Customer calls, no answer", "গ্রাহক কল করেন, উত্তর নেই", "CallRescue answers politely and asks name + need.", "CallRescue ভদ্রভাবে উত্তর দিয়ে নাম ও দরকার জানতে চায়।"], ["Booking captured", "বুকিং ধরা পড়েছে", "Name, phone, service and time saved. No junk accepted.", "নাম, ফোন, সেবা ও সময় সেভ হয়েছে। ভুল তথ্য নেওয়া হয়নি।"], ["Owner notified", "মালিককে জানানো হয়েছে", "WhatsApp summary sent to owner with booking details.", "বুকিংয়ের বিবরণসহ মালিককে WhatsApp সারাংশ গেছে।"]]};let L=localStorage.getItem('ash-lang')||'bn';
-const T={bn:{tag:"মিসড কল থেকে বুকিং — কাজের সময়ের পরেও",tryH:'নিজে চেষ্টা করুন',liveH:'লাইভ উদাহরণ',cta:'WhatsApp-এ বিস্তারিত জানুন',note:'এটি নমুনা তথ্যের ডেমো। আপনার ব্যবসার জন্য সেটআপ করে দেওয়া হবে।',start:'উপরের বোতাম চাপুন, ফল দেখুন।'},
-en:{tag:"Missed call becomes a booking \u2014 even after hours",tryH:'Try it yourself',liveH:'Live example',cta:'Get details on WhatsApp',note:'Sample-data demo. We set it up for your business.',start:'Tap a button above and see the result.'}};
-const ST={'Pending': 'অপেক্ষমাণ', 'Confirmed': 'কনফার্ম হয়েছে', 'Due': 'বকেয়া', 'Partial': 'আংশিক', 'Overdue': 'মেয়াদ পেরিয়েছে', 'Active': 'সক্রিয়', 'Expiring': 'মেয়াদ শেষ হতে যাচ্ছে', 'Paid': 'পরিশোধ হয়েছে', 'Cooking': 'রান্না হচ্ছে', 'Served': 'দেওয়া হয়েছে', 'New': 'নতুন', 'Draft ready': 'খসড়া তৈরি', 'Fix ranked': 'ঠিক সাজানো', 'Alert': 'সতর্কতা', 'Booked': 'বুকিং হয়েছে'};
+<div class="wrap"><div class="brand">ASH CREATIONS · LIVE DEMO</div><h1>CallRescue AI</h1><p class="tag" id="tag"></p></div></header>
+<main>
+<section class="kpis" id="kpis"></section>
+<div class="stage">
+  <div class="phone"><div class="screen"><div class="notch"></div><div id="screen"></div></div></div>
+  <div class="side">
+    <section class="panel"><h2 id="ownerH"></h2><p class="sub" id="ownerSub"></p><div class="feed" id="feed"></div></section>
+    <section class="panel"><h2 id="bookH"></h2><table class="book" id="bookTbl"></table></section>
+    <section class="panel"><h2 id="howH"></h2><div class="steps" id="steps"></div></section>
+    <a class="cta" id="cta" href="https://wa.me/8801918151918?text=CallRescue%20AI%20demo%20dekhlam%2C%20details%20chai"></a>
+    <p class="note" id="note"></p>
+  </div>
+</div>
+</main>
+<script>
+let L=localStorage.getItem('ash-lang')||'bn';
+let sound=localStorage.getItem('ash-voice-sound')!=='0';
+const CAP=3; let made=0, kpi={rescued:37,booked:29,after:11};
+let biz=null, step='', data={}, timer=null;
+const BIZ={
+ dental:{ic:'🦷',name:{bn:'ঢাকা ডেন্টাল কেয়ার',en:'Dhaka Dental Care'},sub:{bn:'রাত ১১:৪৭ · চেম্বার বন্ধ',en:'11:47 PM · Chamber closed'},
+  services:[{bn:'দাঁতের ব্যথা',en:'Tooth pain'},{bn:'স্কেলিং ও পলিশ',en:'Scaling & polish'},{bn:'রুট ক্যানেল',en:'Root canal'}],
+  slots:[{bn:'আগামীকাল সকাল ১০টা',en:'Tomorrow 10 AM'},{bn:'আগামীকাল বিকেল ৫টা',en:'Tomorrow 5 PM'},{bn:'শুক্রবার সকাল ১১টা',en:'Friday 11 AM'}]},
+ ac:{ic:'❄️',name:{bn:'কুল এয়ার সার্ভিস',en:'Cool Air Service'},sub:{bn:'রাত ১০:২৩ · অফিস বন্ধ',en:'10:23 PM · Office closed'},
+  services:[{bn:'এসি ঠিকমতো ঠান্ডা হচ্ছে না',en:'AC not cooling'},{bn:'এসি সার্ভিসিং',en:'AC servicing'},{bn:'গ্যাস রিফিল',en:'Gas refill'}],
+  slots:[{bn:'আগামীকাল সকাল ৯টা',en:'Tomorrow 9 AM'},{bn:'আগামীকাল দুপুর ১টা',en:'Tomorrow 1 PM'},{bn:'আগামীকাল বিকেল ৪টা',en:'Tomorrow 4 PM'}]},
+ rest:{ic:'🍽️',name:{bn:'ক্যাফে আড্ডা',en:'Cafe Adda'},sub:{bn:'রাত ১১:১৫ · রান্নাঘর বন্ধের পথে',en:'11:15 PM · Kitchen closing'},
+  services:[{bn:'২ জনের টেবিল',en:'Table for 2'},{bn:'৪ জনের টেবিল',en:'Table for 4'},{bn:'৬ জনের টেবিল',en:'Table for 6'}],
+  slots:[{bn:'আগামীকাল দুপুর ১টা',en:'Tomorrow 1 PM'},{bn:'আগামীকাল রাত ৮টা',en:'Tomorrow 8 PM'},{bn:'শুক্রবার রাত ৯টা',en:'Friday 9 PM'}]}
+};
+const T={
+bn:{tag:'মিসড কল মানেই হারানো গ্রাহক না। রাত হোক বা ব্যস্ত সময় — CallRescue কল ধরে, কথা বলে বুকিং নিয়ে মালিককে জানিয়ে দেয়। নিজে কল করে দেখুন।',
+ kpis:['উদ্ধার করা কল','বুকিং হয়েছে','সময়ের পরের কল'],
+ idleH:'কোন ব্যবসায় কল করবেন?',idleP:'আপনি গ্রাহক। একটা ব্যবসা বেছে কল করুন — মালিক তখন ধরতে পারবেন না, CallRescue ধরবে।',
+ ringing:'কল যাচ্ছে…',ringSub:'মালিক ধরছেন না। কয়েক সেকেন্ডেই CallRescue ধরবে — অথবা নিজেই বাতিল করে দেখুন, তবুও বুকিং হবে।',
+ decline:'বাতিল',rescue:'CallRescue ধরুক',missed:'মিসড কল — CallRescue এখনই ফিরতি কল করছে',
+ online:'CallRescue · অনলাইন',you:'আপনি',
+ greet:b=>'আসসালামু আলাইকুম! '+b+'-এ স্বাগতম। এই মুহূর্তে সবাই ব্যস্ত, আমি আপনার বুকিংটা নিয়ে নিচ্ছি। আপনার নামটা বলবেন?',
+ askName:'আপনার নাম লিখুন বা নিচেরটা চাপুন',
+ nameChips:['রাকিব হাসান','ফারিয়া আক্তার'],
+ badName:'দুঃখিত, নামটা ঠিক বুঝতে পারিনি। আপনার আসল নামটা আবার বলবেন?',
+ askPhone:n=>'ধন্যবাদ, '+n+'। কোন নম্বরে কল করে কনফার্ম করব? আপনার মোবাইল নম্বরটা দিন।',
+ phoneChip:'01712345678',junkChip:'ভুল নম্বর দিয়ে টেস্ট করুন',
+ badPhone:'এই নম্বরটা ঠিক মনে হচ্ছে না। ১১ ডিজিটের সঠিক মোবাইল নম্বর দিন, যেমন 01712345678। ভুল নম্বরে বুকিং নেওয়া হয় না।',
+ askService:'কী সেবা লাগবে আপনার?',
+ askSlot:s=>'ঠিক আছে — '+s+'। কোন সময়টা আপনার জন্য সুবিধা?',
+ confirm:(d,b)=>'সব ঠিক আছে তো?\nনাম: '+d.name+'\nসেবা: '+d.service+'\nসময়: '+d.slot+'\nজায়গা: '+b,
+ yes:'হ্যাঁ, বুকিং কনফার্ম করুন',change:'সময় বদলাব',
+ done:(d,b,id)=>'বুকিং কনফার্ম হয়েছে, '+d.name+'! '+d.slot+'-এ '+b+'-এ আসবেন। বুকিং নম্বর '+id+'। ধন্যবাদ!',
+ cardH:'বুকিং কনফার্ম হয়েছে',fName:'নাম',fPhone:'মোবাইল',fService:'সেবা',fSlot:'সময়',fPlace:'জায়গা',
+ again:'আরেকটা কল করে দেখুন',capMsg:'ডেমোতে ৩টা বুকিং হয়ে গেছে। আপনার ব্যবসার জন্য পুরো সিস্টেম সেটআপ করে দেব — WhatsApp-এ কথা বলুন।',
+ typeHere:'এখানে লিখুন…',
+ ownerH:'মালিকের ফোনে যা যাবে',ownerSub:'আপনি কল করার সাথে সাথে মালিকের কাছে এই আপডেটগুলো যাবে — ঘুমিয়ে থাকলেও।',
+ feedEmpty:'এখনো কিছু হয়নি। বামে কল শুরু করুন, এখানে লাইভ দেখুন।',
+ evtMissed:b=>'<b>মিসড কল</b> — '+b+'-এ কল এসেছিল, ধরা হয়নি',
+ evtAnswer:'<b>CallRescue কল ধরেছে</b> — গ্রাহকের সাথে কথা বলছে',
+ evtWa:(d,b,id)=>'<b>নতুন বুকিং '+id+'</b><br>'+d.name+' · '+mask(d.phone)+'<br>'+d.service+' — '+d.slot+'<br>'+b,
+ now:'এখনই',
+ bookH:'আজকের বুকিং',bookedSt:'বুকিং হয়েছে',
+ seed:[['এসি মেরামত','আগামীকাল সকাল ১০টা'],['ডেন্টাল ভিজিট','আজ সন্ধ্যা ৬টা'],['টেবিল বুকিং','শুক্রবার রাত ৮টা']],
+ howH:'কীভাবে কাজ করে',
+ steps:[['কল মিস হয়','রাত, ব্যস্ত সময়, বা মালিক বাইরে — কলটা আর হারায় না।'],
+        ['CallRescue কথা বলে','নাম, নম্বর, সেবা আর সময় নেয়। ভুল নম্বর বা ফাঁকা তথ্য নেয় না।'],
+        ['মালিক জানতে পারেন','WhatsApp-এ বুকিংয়ের সারাংশ সাথে সাথে। সকালে উঠেই সব রেডি।']],
+ cta:'WhatsApp-এ বিস্তারিত জানুন',
+ note:'এটি নমুনা ডেমো — তথ্য সেভ হয় না, ডেমোতে সর্বোচ্চ ৩টা বুকিং। আসল সিস্টেমে আপনার নম্বরে সেটআপ করে দেওয়া হবে।'},
+en:{tag:'A missed call is not a lost customer. Night or busy hour — CallRescue answers, talks, takes the booking and tells the owner. Make the call yourself.',
+ kpis:['Calls rescued','Bookings made','After-hours calls'],
+ idleH:'Which business will you call?',idleP:'You are the customer. Pick a business and call — the owner cannot pick up, CallRescue will.',
+ ringing:'Calling…',ringSub:'The owner is not picking up. CallRescue answers in a few seconds — or decline it yourself, the booking still happens.',
+ decline:'Decline',rescue:'Let CallRescue answer',missed:'Missed call — CallRescue is calling back now',
+ online:'CallRescue · Online',you:'You',
+ greet:b=>'Hello! Welcome to '+b+'. Everyone is busy right now, so I will take your booking. May I have your name?',
+ askName:'Type your name or tap one below',
+ nameChips:['Rakib Hasan','Faria Akter'],
+ badName:'Sorry, I did not catch that name. Could you say your real name again?',
+ askPhone:n=>'Thank you, '+n+'. Which number should we call to confirm? Please share your mobile number.',
+ phoneChip:'01712345678',junkChip:'Test with a wrong number',
+ badPhone:'That number does not look right. Please give a correct 11-digit mobile number, like 01712345678. We never book on a wrong number.',
+ askService:'What service do you need?',
+ askSlot:s=>'Got it — '+s+'. Which time suits you?',
+ confirm:(d,b)=>'Is everything correct?\nName: '+d.name+'\nService: '+d.service+'\nTime: '+d.slot+'\nPlace: '+b,
+ yes:'Yes, confirm booking',change:'Change time',
+ done:(d,b,id)=>'Booking confirmed, '+d.name+'! Please come to '+b+' at '+d.slot+'. Booking number '+id+'. Thank you!',
+ cardH:'Booking confirmed',fName:'Name',fPhone:'Mobile',fService:'Service',fSlot:'Time',fPlace:'Place',
+ again:'Make another call',capMsg:'That is 3 demo bookings. We will set up the full system for your business — talk to us on WhatsApp.',
+ typeHere:'Type here…',
+ ownerH:'What the owner receives',ownerSub:'The moment you call, these updates reach the owner — even while they sleep.',
+ feedEmpty:'Nothing yet. Start a call on the left and watch it live here.',
+ evtMissed:b=>'<b>Missed call</b> — a call came to '+b+', nobody picked up',
+ evtAnswer:'<b>CallRescue answered</b> — talking to the customer now',
+ evtWa:(d,b,id)=>'<b>New booking '+id+'</b><br>'+d.name+' · '+mask(d.phone)+'<br>'+d.service+' — '+d.slot+'<br>'+b,
+ now:'now',
+ bookH:"Today's bookings",bookedSt:'Booked',
+ seed:[['AC repair','Tomorrow 10 AM'],['Dental visit','Today 6 PM'],['Table booking','Friday 8 PM']],
+ howH:'How it works',
+ steps:[['The call is missed','Night, busy hour, or owner away — the call is no longer lost.'],
+        ['CallRescue talks','Takes name, number, service and time. Wrong numbers and junk are rejected.'],
+        ['Owner is informed','Booking summary on WhatsApp instantly. Everything ready by morning.']],
+ cta:'Get details on WhatsApp',
+ note:'Sample demo — nothing is saved, max 3 bookings in the demo. The real system is set up on your own number.'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dig=s=>L=='bn'?String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(s);
+function mask(p){return p.slice(0,3)+'*****'+p.slice(-3)}
+function renderKpis(){$('kpis').innerHTML=[kpi.rescued,kpi.booked,kpi.after].map((v,i)=>'<div class="kpi"><b>'+dig(v)+'</b><span>'+T[L].kpis[i]+'</span></div>').join('')}
+function renderSeed(){$('bookTbl').innerHTML=T[L].seed.map(r=>'<tr><td>'+esc(r[0])+'<br><small style="color:var(--muted)">'+esc(r[1])+'</small></td><td>'+T[L].bookedSt+'</td></tr>').join('')}
+function feed(html,cls,ic){const f=$('feed');const e=f.querySelector('.empty');if(e)e.remove();
+ const d=document.createElement('div');d.className='evt '+(cls||'');d.innerHTML='<span class="ic">'+ic+'</span><div>'+html+'</div><span class="when">'+T[L].now+'</span>';
+ f.prepend(d)}
+function speak(text){if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text.replace(/\n/g,'. '));u.lang=L=='bn'?'bn-BD':'en-US';u.rate=.98;
+ const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(L=='bn'?'bn':'en'));if(v)u.voice=v;
+ const w=document.querySelector('.wave');if(w)w.classList.add('live');
+ u.onend=u.onerror=()=>{if(w)w.classList.remove('live')};speechSynthesis.speak(u)}catch(e){}}
+function idle(){step='idle';biz=null;data={};clearTimeout(timer);if(window.speechSynthesis)speechSynthesis.cancel();
+ $('screen').innerHTML='<div class="idle"><h3>'+T[L].idleH+'</h3><p>'+T[L].idleP+'</p>'+
+ Object.keys(BIZ).map((k,i)=>{const b=BIZ[k];return '<button class="scen" style="animation-delay:'+(i*.08)+'s" onclick="call(\''+k+'\')"><span class="ic">'+b.ic+'</span><span><b>'+b.name[L]+'</b><span>'+b.sub[L]+'</span></span><span class="arr">📞</span></button>'}).join('')+
+ (made>=CAP?'<p style="color:var(--accent2)">'+T[L].capMsg+'</p>':'')+'</div>'}
+function call(k){if(made>=CAP){idle();return}biz=k;data={};step='ringing';
+ const b=BIZ[k];
+ $('screen').innerHTML='<div class="ring"><div class="big">'+b.ic+'</div><h3>'+b.name[L]+'</h3><p>'+T[L].ringing+'<br>'+b.sub[L]+'</p><p style="font-size:13px;max-width:280px">'+T[L].ringSub+'</p>'+
+ '<div class="ringbtns"><button class="rbtn no" onclick="decline()" aria-label="'+T[L].decline+'">📞</button><button class="rbtn yes" onclick="answer()" aria-label="'+T[L].rescue+'">📞</button></div>'+
+ '<div class="rlab"><span>'+T[L].decline+'</span><span>'+T[L].rescue+'</span></div></div>';
+ timer=setTimeout(()=>{if(step=='ringing')answer()},4200)}
+function decline(){clearTimeout(timer);feed(T[L].evtMissed(BIZ[biz].name[L]),'','📵');kpi.rescued++;kpi.after++;renderKpis();
+ $('screen').innerHTML='<div class="ring"><div class="big">↩️</div><h3>'+T[L].missed+'</h3></div>';
+ setTimeout(()=>{if(step=='ringing')answer(true)},1600)}
+function answer(back){clearTimeout(timer);step='name';
+ if(!back){feed(T[L].evtMissed(BIZ[biz].name[L]),'','📵');kpi.rescued++;kpi.after++;renderKpis()}
+ feed(T[L].evtAnswer,'','🤖');
+ const b=BIZ[biz];
+ $('screen').innerHTML='<div class="phead"><div class="avatar">'+b.ic+'</div><div class="who"><b>'+b.name[L]+'</b><span>● '+T[L].online+'</span></div>'+
+ '<button class="iconbtn" onclick="toggleSound()" aria-label="sound">'+(sound?'🔊':'🔇')+'</button></div>'+
+ '<div class="wave" aria-hidden="true">'+Array.from({length:22},(_,i)=>'<i style="--d:'+(i*70)+'ms"></i>').join('')+'</div>'+
+ '<div class="chat" id="chat"></div><div class="chips" id="chips"></div>'+
+ '<form class="inrow" onsubmit="return send(event)"><input id="inp" autocomplete="off" placeholder="'+T[L].typeHere+'"><button class="send" aria-label="send">➤</button></form>';
+ agentSay(T[L].greet(b.name[L]),()=>chips(T[L].nameChips.map(n=>({t:n,v:n}))));}
+function toggleSound(){sound=!sound;localStorage.setItem('ash-voice-sound',sound?'1':'0');if(!sound&&window.speechSynthesis)speechSynthesis.cancel();
+ const b=document.querySelector('.iconbtn');if(b)b.textContent=sound?'🔊':'🔇'}
+function scrollChat(){const c=$('chat');if(c)c.scrollTop=c.scrollHeight}
+function bub(text,cls){const c=$('chat');if(!c)return;const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=esc(text).replace(/\n/g,'<br>');c.appendChild(d);scrollChat()}
+function agentSay(text,after){const c=$('chat');if(!c)return;const t=document.createElement('div');t.className='bub agent typing';t.innerHTML='<i></i><i></i><i></i>';c.appendChild(t);scrollChat();
+ setTimeout(()=>{t.remove();bub(text,'agent');speak(text);if(after)after()},750)}
+function chips(list){const c=$('chips');if(!c)return;c.innerHTML=list.map((x,i)=>'<button type="button" class="chip'+(x.ghost?' ghost':'')+'" style="animation-delay:'+(i*.06)+'s" onclick="pick('+i+')">'+esc(x.t)+'</button>').join('');
+ window._chips=list}
+function pick(i){const x=window._chips[i];if(x)handle(x.v,x.t)}
+function send(e){e.preventDefault();const inp=$('inp');const v=inp.value.trim();if(!v)return false;inp.value='';handle(v,v);return false}
+function normPhone(s){s=s.replace(/[০-৯]/g,d=>'0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(d)]).replace(/[\s-]/g,'');
+ if(s.startsWith('+880'))s='0'+s.slice(4);else if(s.startsWith('880')&&s.length==13)s='0'+s.slice(3);
+ return /^01[3-9]\d{8}$/.test(s)?s:null}
+function handle(v,shown){bub(shown,'me');$('chips').innerHTML='';
+ if(step=='name'){const n=v.trim();
+  if(n.length<2||/\d/.test(n)||/^(test|asdf|xxx|abc)$/i.test(n)){agentSay(T[L].badName,()=>chips(T[L].nameChips.map(x=>({t:x,v:x}))));return}
+  data.name=n;step='phone';
+  agentSay(T[L].askPhone(n),()=>chips([{t:T[L].phoneChip,v:T[L].phoneChip},{t:T[L].junkChip,v:'12345',ghost:1}]));return}
+ if(step=='phone'){const p=normPhone(v);
+  if(!p){agentSay(T[L].badPhone,()=>chips([{t:T[L].phoneChip,v:T[L].phoneChip}]));return}
+  data.phone=p;step='service';
+  agentSay(T[L].askService,()=>chips(BIZ[biz].services.map(s=>({t:s[L],v:s[L]}))));return}
+ if(step=='service'){data.service=v;step='slot';
+  agentSay(T[L].askSlot(v),()=>chips(BIZ[biz].slots.map(s=>({t:s[L],v:s[L]}))));return}
+ if(step=='slot'){data.slot=v;step='confirm';
+  agentSay(T[L].confirm(data,BIZ[biz].name[L]),()=>chips([{t:T[L].yes,v:'__yes'},{t:T[L].change,v:'__change',ghost:1}]));return}
+ if(step=='confirm'){
+  if(v=='__change'){step='slot';agentSay(T[L].askSlot(data.service),()=>chips(BIZ[biz].slots.map(s=>({t:s[L],v:s[L]}))));return}
+  finish();return}}
+function finish(){step='done';made++;kpi.booked++;renderKpis();
+ const id='CR-'+dig(1000+made*137%9000);const b=BIZ[biz];
+ agentSay(T[L].done(data,b.name[L],id),()=>{
+  const c=$('chat');const card=document.createElement('div');card.className='bcard';
+  card.innerHTML='<h4>✓ '+T[L].cardH+'</h4><div class="bid">'+id+' · '+b.name[L]+'</div><table>'+
+   '<tr><td>'+T[L].fName+'</td><td>'+esc(data.name)+'</td></tr>'+
+   '<tr><td>'+T[L].fPhone+'</td><td>'+mask(data.phone)+'</td></tr>'+
+   '<tr><td>'+T[L].fService+'</td><td>'+esc(data.service)+'</td></tr>'+
+   '<tr><td>'+T[L].fSlot+'</td><td>'+esc(data.slot)+'</td></tr></table>';
+  c.appendChild(card);scrollChat();
+  feed(T[L].evtWa(data,b.name[L],id),'wa','💬');
+  const tr=document.createElement('tr');tr.className='new';
+  tr.innerHTML='<td>'+esc(data.service)+' — '+esc(data.name)+'<br><small style="color:var(--muted)">'+esc(data.slot)+'</small></td><td>'+T[L].bookedSt+'</td>';
+  $('bookTbl').prepend(tr);
+  $('chips').innerHTML='';const row=document.querySelector('.inrow');
+  if(row)row.innerHTML='<button class="bigbtn" onclick="idle()">'+(made>=CAP?T[L].capMsg.split('।')[0].split('.')[0]:T[L].again)+'</button>';
+ })}
 function setL(l){L=l;localStorage.setItem('ash-lang',l);document.body.className=l;document.documentElement.lang=l;
-bBN.className=l=='bn'?'on':'';bEN.className=l=='en'?'on':'';
-tag.textContent=T[l].tag;tryH.textContent=T[l].tryH;liveH.textContent=T[l].liveH;cta.textContent=T[l].cta;note.textContent=T[l].note;
-kpis.innerHTML=D.kpis.map(k=>'<div class="card kpi"><b>'+k[2]+'</b><span>'+k[l=='bn'?1:0]+'</span></div>').join('');
-btns.innerHTML=D.acts.map((a,i)=>'<button class="btn" onclick="run('+i+')">'+a[l=='bn'?1:0]+'</button>').join('');
-document.querySelectorAll('[data-st]').forEach(e=>e.textContent=l=='bn'?(ST[e.dataset.st]||e.dataset.st):e.dataset.st);
-result.textContent=T[l].start;tilt()}
-function run(i){result.textContent='✓ '+D.acts[i][L=='bn'?3:2]}
-function tilt(){document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!='mouse')return;let r=c.getBoundingClientRect();c.style.transform='perspective(700px) rotateX('+((e.clientY-r.top)/r.height-.5)*-4+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*4+'deg) translateY(-2px)'};c.onpointerleave=()=>c.style.transform=''})}
-setL(L);</script></body></html>
+ $('bBN').className=l=='bn'?'on':'';$('bEN').className=l=='en'?'on':'';
+ $('tag').textContent=T[l].tag;$('ownerH').textContent=T[l].ownerH;$('ownerSub').textContent=T[l].ownerSub;
+ $('bookH').textContent=T[l].bookH;$('howH').textContent=T[l].howH;$('cta').textContent=T[l].cta;$('note').textContent=T[l].note;
+ $('steps').innerHTML=T[l].steps.map((s,i)=>'<div class="step"><span class="n">'+dig(i+1)+'</span><b>'+s[0]+'</b>'+s[1]+'</div>').join('');
+ $('feed').innerHTML='<div class="empty">'+T[l].feedEmpty+'</div>';
+ renderKpis();renderSeed();idle()}
+setL(L);
+</script></body></html>
