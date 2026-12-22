@@ -6,42 +6,49 @@
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="DuesFlow demo"><meta property="og:locale" content="bn_BD">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ashcreationsglobal.github.io/demos/duesflow/">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
-<style>:root{--c1:#14532d;--c2:#14532d}*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;background:#f6f4ef;color:#17202b}
-.bn{font-family:'Hind Siliguri',sans-serif}.bn h1,.bn h2{font-family:'Noto Serif Bengali','Hind Siliguri',serif;letter-spacing:0}
-header{background:#f7f5f0;color:#1c2420;padding:36px 20px 40px;position:relative;border-bottom:1px solid #e3ded2}
-
-.wrap{max-width:980px;margin:auto;position:relative;z-index:1}h1{font-size:clamp(28px,6vw,46px);margin:8px 0}
-.brand{font-weight:700;letter-spacing:.14em;font-size:12px;color:#14532d}.tag{font-size:clamp(15px,3vw,19px);color:#5b665f;max-width:640px;line-height:1.6}
-.lang{position:absolute;top:18px;right:18px;z-index:2;display:flex;gap:6px}.lang button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #d8d2c4;background:#fff;color:#1c2420;font-weight:700;cursor:pointer}
-.lang button.on{background:#14532d;border-color:#14532d;color:#fff}main{max-width:980px;margin:24px auto 40px;padding:0 16px;position:relative;z-index:2}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#fff;border:1px solid #e3ded2;border-radius:16px;padding:20px;box-shadow:0 2px 10px #1c242008;animation:up .6s both}
-.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}@keyframes up{from{opacity:0;transform:translateY(16px)}}
-.kpi b{font-size:clamp(20px,5vw,32px);display:block;color:var(--c1)}.kpi span{color:#667085;font-size:13px}
-.panel{background:#fff;border:1px solid #e3ded2;border-radius:16px;padding:24px;margin-top:16px;box-shadow:0 2px 10px #1c242008}
-.btn{display:block;width:100%;min-height:52px;margin:10px 0;border:0;border-radius:12px;background:#14532d;color:#fff;font-size:16px;font-weight:800;cursor:pointer;transition:.25s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
-#result{background:#f2f6f2;border:1px solid #cfddd3;border-radius:14px;padding:16px;min-height:56px;font-size:16px}
-table{width:100%;border-collapse:collapse}td{padding:12px 8px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:700;color:var(--c1)}
-.cta{display:block;text-align:center;background:#14532d;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:16px;border-radius:16px;margin-top:16px;min-height:52px}
-.note{color:#667085;font-size:13px;text-align:center;margin-top:14px}
-@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpis .card:last-child{grid-column:span 2}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body class="bn">
+<style>:root{--accent:#1e3a5f;--bg:#f4f1e8;--surface:#fffdf6;--ink:#1c2733;--muted:#6b7280;--line:#ddd5c2}
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink)}
+.bn{font-family:'Hind Siliguri',sans-serif}.bn h1,.bn h2{font-family:'Noto Serif Bengali',serif;letter-spacing:0}
+header{padding:40px 20px 36px;position:relative}.wrap{max-width:980px;margin:auto;position:relative}
+h1{font-size:clamp(30px,6vw,50px);margin:8px 0;line-height:1.15}.brand{font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--accent)}
+.tag{font-size:clamp(15px,3vw,19px);color:var(--muted);max-width:640px;line-height:1.65}
+.lang{position:absolute;top:18px;right:18px;z-index:2;display:flex;gap:6px}.lang button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .18s,background .18s}
+.lang button:hover{transform:translateY(-1px)}.lang button:active{transform:scale(.97)}.lang button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:980px;margin:8px auto 44px;padding:0 16px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px;animation:up .55s both;transition:transform .25s,box-shadow .25s}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.kpi b{font-size:clamp(21px,5vw,34px);display:block;color:var(--accent);font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;margin-top:16px;animation:up .55s .1s both}
+.btn{display:block;width:100%;min-height:54px;margin:10px 0;border:0;border-radius:4px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer;
+box-shadow:0 3px 0 #0000002b,0 10px 20px #00000014;transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #0000002b,0 14px 26px #0000001c}.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 1px 0 #0000002b}
+.btn:focus-visible,.lang button:focus-visible,.cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#result{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:16px;min-height:56px;font-size:16px;line-height:1.6}
+table{width:100%;border-collapse:collapse}td{padding:13px 8px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;color:var(--accent)}
+.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:17px;border-radius:4px;margin-top:16px;min-height:54px;
+box-shadow:0 3px 0 #0000002b,0 12px 24px #00000018;transition:transform .18s,box-shadow .18s}.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(2px) scale(.99)}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px;line-height:1.6}
+@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpis .card:last-child{grid-column:span 2}header{padding-top:76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background-image:repeating-linear-gradient(#f4f1e8 0 31px,#e9e2d0 31px 32px)}header{background:transparent;border-bottom:2px solid var(--ink)}.motif.stamp{position:absolute;right:24px;bottom:22px;border:3px double #b3402e;color:#b3402e;font-weight:800;letter-spacing:.18em;padding:6px 14px;transform:rotate(-8deg);border-radius:4px;opacity:.85}.panel{box-shadow:0 1px 0 #ddd5c2,0 12px 24px #1c273310}.btn{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:3px 3px 0 var(--accent)}.btn:hover{background:var(--accent);color:#fff}td{border-bottom:1px dashed #cfc6ad}.kpi b{font-family:Georgia,serif}</style></head><body class="bn">
 <header><div class="lang"><button id="bBN" class="on" onclick="setL('bn')">বাংলা</button><button id="bEN" onclick="setL('en')">English</button></div>
-<div class="wrap"><div class="brand">ASH CREATIONS · LIVE DEMO</div><h1>DuesFlow</h1><p class="tag" id="tag"></p></div></header>
+<div class="wrap"><div class="brand">ASH CREATIONS · LIVE DEMO</div><h1>DuesFlow</h1><p class="tag" id="tag"></p><div class="motif stamp" aria-hidden="true">DUE</div></div></header>
 <main><section class="kpis" id="kpis"></section>
-<section class="panel"><h2 id="tryH"></h2><div id="btns"></div><div id="result"></div></section>
-<section class="panel"><h2 id="liveH"></h2><table><tr><td>Rahim Traders</td><td>৳12,500</td><td>Due</td></tr><tr><td>Karim Store</td><td>৳8,000</td><td>Partial</td></tr><tr><td>Nusrat Fashion</td><td>৳28,000</td><td>Overdue</td></tr></table></section>
+<section class="panel"><h2 id="tryH"></h2><div id="btns"></div><div id="result" aria-live="polite"></div></section>
+<section class="panel"><h2 id="liveH"></h2><table><tr><td>Rahim Traders</td><td>৳12,500</td><td data-st="Due">Due</td></tr><tr><td>Karim Store</td><td>৳8,000</td><td data-st="Partial">Partial</td></tr><tr><td>Nusrat Fashion</td><td>৳28,000</td><td data-st="Overdue">Overdue</td></tr></table></section>
 <a class="cta" id="cta" href="https://wa.me/8801918151918?text=DuesFlow%20demo%20dekhlam,%20details%20chai"></a>
 <p class="note" id="note"></p></main>
 <script>const D={"kpis": [["Total due", "মোট বকেয়া", "৳48,500"], ["Paid this month", "এই মাসে পেয়েছেন", "৳1,26,000"], ["Overdue", "মেয়াদ পেরিয়েছে", "7"]], "acts": [["Create invoice", "ইনভয়েস বানান", "Invoice #1042 created — ৳12,500, due in 7 days.", "ইনভয়েস #১০৪২ তৈরি — ১২,৫০০ টাকা, ৭ দিনে পরিশোধ।"], ["Send due reminder", "বকেয়া মনে করান", "WhatsApp reminder ready for 7 overdue clients.", "৭ জন বকেয়া গ্রাহকের জন্য WhatsApp বার্তা তৈরি।"], ["Record partial payment", "আংশিক টাকা নিন", "৳5,000 received. Remaining due ৳7,500.", "৫,০০০ টাকা পেয়েছেন। বাকি বকেয়া ৭,৫০০ টাকা।"]]};let L=localStorage.getItem('ash-lang')||'bn';
 const T={bn:{tag:"ইনভয়েস, কোটেশন আর বকেয়া আদায় — কোনো বকেয়া ভুল হবে না",tryH:'নিজে চেষ্টা করুন',liveH:'লাইভ উদাহরণ',cta:'WhatsApp-এ বিস্তারিত জানুন',note:'এটি নমুনা তথ্যের ডেমো। আপনার ব্যবসার জন্য সেটআপ করে দেওয়া হবে।',start:'উপরের বোতাম চাপুন, ফল দেখুন।'},
 en:{tag:"Invoice, quotation and due recovery \u2014 no due forgotten",tryH:'Try it yourself',liveH:'Live example',cta:'Get details on WhatsApp',note:'Sample-data demo. We set it up for your business.',start:'Tap a button above and see the result.'}};
+const ST={'Pending': 'অপেক্ষমাণ', 'Confirmed': 'কনফার্ম হয়েছে', 'Due': 'বকেয়া', 'Partial': 'আংশিক', 'Overdue': 'মেয়াদ পেরিয়েছে', 'Active': 'সক্রিয়', 'Expiring': 'মেয়াদ শেষ হতে যাচ্ছে', 'Paid': 'পরিশোধ হয়েছে', 'Cooking': 'রান্না হচ্ছে', 'Served': 'দেওয়া হয়েছে', 'New': 'নতুন', 'Draft ready': 'খসড়া তৈরি', 'Fix ranked': 'ঠিক সাজানো', 'Alert': 'সতর্কতা', 'Booked': 'বুকিং হয়েছে'};
 function setL(l){L=l;localStorage.setItem('ash-lang',l);document.body.className=l;document.documentElement.lang=l;
 bBN.className=l=='bn'?'on':'';bEN.className=l=='en'?'on':'';
 tag.textContent=T[l].tag;tryH.textContent=T[l].tryH;liveH.textContent=T[l].liveH;cta.textContent=T[l].cta;note.textContent=T[l].note;
 kpis.innerHTML=D.kpis.map(k=>'<div class="card kpi"><b>'+k[2]+'</b><span>'+k[l=='bn'?1:0]+'</span></div>').join('');
 btns.innerHTML=D.acts.map((a,i)=>'<button class="btn" onclick="run('+i+')">'+a[l=='bn'?1:0]+'</button>').join('');
-result.textContent=T[l].start}
+document.querySelectorAll('[data-st]').forEach(e=>e.textContent=l=='bn'?(ST[e.dataset.st]||e.dataset.st):e.dataset.st);
+result.textContent=T[l].start;tilt()}
 function run(i){result.textContent='✓ '+D.acts[i][L=='bn'?3:2]}
-document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;let r=c.getBoundingClientRect();c.style.transform='perspective(700px) rotateX('+((e.clientY-r.top)/r.height-.5)*-5+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*5+'deg)'});c.addEventListener('pointerleave',()=>c.style.transform='')});
+function tilt(){document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!='mouse')return;let r=c.getBoundingClientRect();c.style.transform='perspective(700px) rotateX('+((e.clientY-r.top)/r.height-.5)*-4+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*4+'deg) translateY(-2px)'};c.onpointerleave=()=>c.style.transform=''})}
 setL(L);</script></body></html>
