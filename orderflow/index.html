@@ -1,321 +1,431 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet"><title>OrderFlow ডেমো — চ্যাট থেকে অর্ডার</title>
-<meta name="description" content="Facebook/WhatsApp চ্যাট পেস্ট করুন, পরিষ্কার অর্ডার কার্ড আর কুরিয়ার লিস্ট পান সেকেন্ডে। সাইনআপ ছাড়াই ডেমো দেখুন।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<title>OrderFlow ডেমো — Gmail লগইনেই দোকান চালু</title>
+<meta name="description" content="দোকানের মালিক Gmail দিয়ে লগইন করলেই দোকান চালু। কাস্টমার আলাদা অর্ডার লিংকে অর্ডার করে। বিক্রির হিসাব, স্লিপ, কুরিয়ার CSV এক জায়গায়।">
 <link rel="canonical" href="https://ashcreationsglobal.github.io/demos/orderflow/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ASH Creations">
-<meta property="og:title" content="OrderFlow ডেমো — চ্যাট থেকে অর্ডার, সেকেন্ডে">
-<meta property="og:description" content="Facebook/WhatsApp চ্যাট পেস্ট করুন, পরিষ্কার অর্ডার কার্ড আর কুরিয়ার লিস্ট পান সেকেন্ডে। সাইনআপ ছাড়াই ডেমো দেখুন।">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ASH Creations">
+<meta property="og:title" content="OrderFlow — Gmail লগইনেই দোকান চালু">
+<meta property="og:description" content="মালিকের লগইন আলাদা, কাস্টমারের অর্ডার লিংক আলাদা। বিক্রির হিসাব এক পাতায়।">
 <meta property="og:url" content="https://ashcreationsglobal.github.io/demos/orderflow/">
 <meta property="og:image" content="https://ashcreationsglobal-netizen.github.io/orderflow-demo/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="OrderFlow — চ্যাট থেকে অর্ডার, সেকেন্ডে">
-<meta property="og:locale" content="bn_BD">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OrderFlow ডেমো — চ্যাট থেকে অর্ডার, সেকেন্ডে">
-<meta name="twitter:description" content="Facebook/WhatsApp চ্যাট পেস্ট করুন, পরিষ্কার অর্ডার কার্ড আর কুরিয়ার লিস্ট পান সেকেন্ডে। সাইনআপ ছাড়াই ডেমো দেখুন।">
-<meta name="twitter:image" content="https://ashcreationsglobal-netizen.github.io/orderflow-demo/og.jpg">
-
 <style>
-:root{--ink:#17201b;--mut:#5f6b63;--line:#e2e0d8;--paper:#f6f4ef;--card:#fff;--acc:#0c5c40;--acc-d:#08452f;--amber:#b45309;--soft:#edf3ef;--red:#b3261e}
-*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
-html[lang=en] body{font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif}
-html[lang=bn] h1,html[lang=bn] h2{font-family:"Noto Serif Bengali","Hind Siliguri",serif;letter-spacing:0}
-header{background:#0d2b20;color:#f4f1e8;padding:64px 20px 40px}
-.hin{max-width:980px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9fc7b4}
-h1{font-size:42px;line-height:1.15;margin:10px 0 12px;font-weight:700}h1 span{color:#e8b34b}
-header p{color:#cfddd3;line-height:1.7;margin:0;max-width:560px}
-.route{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;font-weight:700;color:#cfddd3;flex-wrap:wrap}
-.route i{width:30px;border-top:2px dotted #e8b34b}.route b{color:#fff}
-.hin{perspective:900px}.label{transition:transform .25s ease;will-change:transform;background:#fdfbf5;color:var(--ink);border-radius:12px;padding:20px;transform:rotate(-1.5deg);box-shadow:0 24px 48px rgba(0,0,0,.28);animation:up .6s ease both}
-.label small{color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.label h3{margin:6px 0 2px;font-size:20px}.label .due{color:var(--amber);font-weight:800;font-size:22px}
-.label .bar{height:26px;margin-top:14px;background:repeating-linear-gradient(90deg,#17201b 0 2px,transparent 2px 5px,#17201b 5px 8px,transparent 8px 11px,#17201b 11px 12px,transparent 12px 16px)}
-.wrap{max-width:980px;margin:auto;padding:28px 16px 36px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(23,32,27,.05);animation:up .55s ease both}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-h2{margin:0 0 8px;font-size:22px}.mut{color:var(--mut);line-height:1.65}
-.pkg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.pkg button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px;cursor:pointer;font-family:inherit;transition:border-color .2s,box-shadow .2s,transform .2s;min-height:44px}
-.pkg button:hover{transform:translateY(-2px)}
-.pkg button.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(12,92,64,.14)}
-.pkg b{font-size:17px}.pkg .price{color:var(--acc);font-weight:800}
-.pkg ul{margin:8px 0 0;padding-left:18px;color:var(--mut);line-height:1.7;font-size:14px}
-.pkg .lock{color:var(--amber);font-weight:700}
-textarea{width:100%;min-height:200px;padding:14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;line-height:1.6;background:#fcfbF8;font-family:inherit}
-textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(12,92,64,.13)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-button.act{background:var(--acc);color:#fff;border:0;padding:14px 22px;border-radius:12px;font-weight:800;cursor:pointer;font-size:16px;flex:1;min-width:210px;font-family:inherit;transition:background .2s,transform .15s}
-button.act:hover{background:var(--acc-d)}button:active{transform:scale(.98)}
-button.warn,label.file{background:#fff;border:1.5px solid var(--line);padding:13px 18px;border-radius:12px;font-weight:800;cursor:pointer;color:var(--ink);font-size:15px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
-button.warn:hover,label.file:hover{border-color:var(--acc);color:var(--acc)}
-label.file.locked{opacity:.55;cursor:not-allowed}
-.order{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;margin-bottom:10px;animation:up .45s ease both;background:#fff}
-.order.skip{border-left-color:#d9b23c;opacity:.78}
-.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);color:var(--acc)}
-.tag.cod{background:#fdf0d3;color:#7a5200}
-button.del{float:right;background:#fff;border:1.5px solid #f0c4c4;color:var(--red);padding:8px 14px;border-radius:9px;font-weight:800;cursor:pointer;min-height:40px;font-family:inherit}
-.note{background:#fff8ea;border:1px solid #f0dfae;border-radius:12px;padding:14px 16px;line-height:1.65;color:#5c4a12}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
-.step b.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
-.hidden{display:none!important}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fgrid label{font-weight:700;font-size:14px;display:block}
-.fgrid input,.fgrid select{width:100%;margin-top:5px;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fcfbf8;min-height:48px}
-.fgrid input:focus,.fgrid select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(12,92,64,.13)}
-.full{grid-column:1/-1}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;font-family:inherit;min-height:42px}
-.chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.sw{width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.18)}
-.thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);float:left;margin:2px 12px 6px 0}
-.tag.check{background:#fde8e5;color:#8c1d18}
-a.wa2{display:inline-block;background:#128c4b;color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:800;font-size:14px;margin-top:8px}
-@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
-a.wa{display:block;text-align:center;background:#128c4b;color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-weight:800;font-size:16px}
-.foot{text-align:center;color:var(--mut);font-size:13px;padding:8px 0 24px;line-height:1.7}
-.langtog{position:fixed;top:12px;right:12px;z-index:50;display:flex;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 8px 24px rgba(13,43,32,.18)}
-.langtog button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--mut);font-size:13px;min-height:36px;font-family:inherit}
-.langtog button.on{background:var(--acc);color:#fff}
-@media(max-width:760px){.hin{grid-template-columns:1fr}h1{font-size:32px}.pkg,.steps{grid-template-columns:1fr}.card{padding:18px}.row>*{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-@media print{header,.langtog,.steps,.noprint,.pkg,textarea,#formCard,.note{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}
-body:after{content:"DEMO — OrderFlow";position:fixed;inset:38% 0 auto;text-align:center;font-size:54px;font-weight:800;color:rgba(179,38,30,.16);transform:rotate(-18deg)}}
+:root{--paper:#f2eee3;--sheet:#fbf9f2;--ink:#1d2620;--mut:#68736a;--line:#ddd6c4;--green:#0d3b2a;--green2:#14532d;--stamp:#b3402a;--amber:#c47b12;--soft:#e9efe6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html[lang=en] body{font-family:system-ui,"Hind Siliguri",sans-serif}
+.serif{font-family:"Noto Serif Bengali",serif}html[lang=en] .serif{font-family:"Fraunces",serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green2);outline-offset:1px;border-color:var(--green2)}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:13px 20px;font-weight:700;background:var(--green);color:#f5f1e4;transition:transform .15s,background .15s}
+.btn:hover{background:var(--green2)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.red{background:var(--stamp)}.btn.small{padding:8px 14px;font-size:14px}
+/* demo switcher */
+.switcher{position:sticky;top:0;z-index:50;background:var(--ink);color:#e8e2d2;display:flex;align-items:center;gap:6px;padding:8px 14px;flex-wrap:wrap}
+.switcher .tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a9b3a4;margin-right:6px}
+.switcher button{background:transparent;border:1px solid #3c4740;color:#e8e2d2;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.switcher button.on{background:#e8b34b;border-color:#e8b34b;color:#1d2620}
+.switcher .sp{flex:1}
+.switcher .lang{border-color:#3c4740}
+.view{display:none}.view.on{display:block;animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}*{transition:none!important}}
+/* ===== LOGIN (owner only) ===== */
+.login-wrap{min-height:calc(100vh - 49px);display:grid;grid-template-columns:1.15fr .85fr}
+.login-left{background:var(--green);color:#f2eee3;padding:56px clamp(20px,5vw,72px);position:relative;overflow:hidden}
+.login-left:after{content:"";position:absolute;inset:auto -60px -90px auto;width:340px;height:340px;border:2px dashed rgba(232,179,75,.35);border-radius:50%}
+.who{display:inline-block;border:1.5px solid #e8b34b;color:#e8b34b;border-radius:4px;padding:3px 10px;font-size:13px;font-weight:700;letter-spacing:.05em;transform:rotate(-1.5deg)}
+.login-left h1{font-size:clamp(34px,4.6vw,58px);line-height:1.18;margin:22px 0 16px;font-weight:800}
+.login-left h1 em{font-style:normal;color:#e8b34b}
+.login-left p{color:#c9d8cc;line-height:1.75;max-width:520px;margin:0 0 28px;font-size:17px}
+.route{list-style:none;margin:0;padding:0;max-width:520px}
+.route li{display:flex;gap:14px;padding:13px 0;border-top:1px dashed rgba(242,238,227,.25);align-items:baseline}
+.route b{font-family:"IBM Plex Mono",monospace;color:#e8b34b;font-size:14px}
+.route span{color:#e6e0cd}
+.login-right{padding:56px clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.login-card{background:var(--sheet);border:1.5px solid var(--line);border-radius:6px;padding:30px;box-shadow:8px 8px 0 rgba(29,38,32,.08);position:relative}
+.login-card:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--stamp) 0 18px,#fbf9f2 18px 36px,var(--green) 36px 54px,#fbf9f2 54px 72px)}
+.login-card h2{margin:10px 0 6px;font-size:26px}
+.login-card .sub{color:var(--mut);margin:0 0 22px;line-height:1.65}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border:1.5px solid #c9c2ae;border-radius:10px;padding:15px;font-weight:700;font-size:16px;color:var(--ink);transition:border-color .15s,transform .15s}
+.gbtn:hover{border-color:var(--green)}.gbtn:active{transform:translateY(1px)}
+.glogo{font-family:"Fraunces",serif;font-weight:700;font-size:20px}
+.glogo i{font-style:normal}.g1{color:#4285f4}.g2{color:#ea4335}.g3{color:#fbbc05}.g4{color:#34a853}
+.note{font-size:13px;color:var(--mut);line-height:1.6;margin-top:16px}
+.setup{display:none}.setup.on{display:block}
+.setup .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setup .full{grid-column:1/-1}
+/* ===== DASHBOARD (owner) ===== */
+.dash{max-width:1180px;margin:auto;padding:28px 18px 70px}
+.mast{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:3px double var(--ink);padding-bottom:16px}
+.mast h1{margin:4px 0 2px;font-size:clamp(28px,4vw,42px);line-height:1.15}
+.mast .who{border-color:var(--stamp);color:var(--stamp)}
+.mast .meta{color:var(--mut);font-size:14px}
+.pkg{display:flex;gap:0;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.pkg button{background:transparent;border:0;padding:10px 18px;font-weight:700;color:var(--mut)}
+.pkg button.on{background:var(--ink);color:#f2eee3}
+.linkstrip{margin:20px 0;background:var(--green);color:#f2eee3;border-radius:6px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;box-shadow:6px 6px 0 rgba(29,38,32,.12)}
+.linkstrip .lab{font-size:13px;color:#a9cbb6;font-weight:700;letter-spacing:.04em}
+.linkstrip .url{font-family:"IBM Plex Mono",monospace;font-size:clamp(15px,2.4vw,20px);word-break:break-all}
+.linkstrip .sp{flex:1}
+.ledger{display:grid;grid-template-columns:1.25fr .75fr;gap:0;background:var(--sheet);border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
+.ledger>div{padding:26px}
+.ledger .sell{border-right:1.5px dashed var(--line)}
+.ledger h2{margin:0 0 4px;font-size:20px}
+.big{font-size:clamp(42px,6vw,68px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.big small{font-size:22px;color:var(--mut);font-weight:600}
+.sellrow{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.sellrow div b{display:block;font-size:24px}.sellrow div span{font-size:13px;color:var(--mut)}
+.tally{list-style:none;margin:14px 0 0;padding:0}
+.tally li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:10px 0;border-bottom:1px dotted var(--line)}
+.tally .nm{font-weight:600}.tally .qt{font-family:"IBM Plex Mono",monospace;color:var(--mut);font-size:13px}
+.tally .tk{font-weight:700;text-align:right}
+.bar{grid-column:1/-1;height:7px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green2);border-radius:99px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.tally li:first-child .bar i{background:var(--stamp)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.cols{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+.panel{background:var(--sheet);border:1.5px solid var(--line);border-radius:6px;padding:24px}
+.panel h2{margin:0 0 4px;font-size:21px}.panel .sub{color:var(--mut);margin:0 0 16px;font-size:14px;line-height:1.6}
+.label-strip{border:1.5px solid var(--line);border-left:6px solid var(--green2);border-radius:4px;padding:14px 16px;margin-bottom:12px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:6px 14px;position:relative}
+.label-strip.check{border-left-color:var(--amber)}
+.label-strip .p{font-weight:700;font-size:17px}
+.label-strip .d{color:var(--mut);font-size:14px;line-height:1.6}
+.label-strip .amt{text-align:right;font-weight:800;font-size:18px}
+.label-strip .amt small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.flag{display:inline-block;background:#fdf0e2;color:var(--amber);border:1px solid #ecd3ac;border-radius:4px;font-size:12px;font-weight:700;padding:1px 8px}
+.thumb{width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.strip-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border-top:1px dotted var(--line);padding-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-size:12px;letter-spacing:.04em;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px dotted var(--line)}
+td.r,th.r{text-align:right}
+.locked{position:relative}
+.locked .veil{position:absolute;inset:0;background:rgba(251,249,242,.72);backdrop-filter:blur(3px);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:20px;border-radius:6px}
+.stamp{display:inline-block;border:2.5px solid var(--stamp);color:var(--stamp);font-weight:800;letter-spacing:.08em;padding:4px 14px;border-radius:4px;transform:rotate(-3deg);text-transform:uppercase}
+textarea{min-height:96px;resize:vertical}
+.foot{margin-top:26px;color:var(--mut);font-size:13px;line-height:1.7;border-top:1px dashed var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* ===== CUSTOMER ORDER PAGE ===== */
+.cust{min-height:calc(100vh - 49px);background:linear-gradient(180deg,#e7e0cd,var(--paper) 320px);padding:36px 16px 70px}
+.cust-card{max-width:560px;margin:auto;background:var(--sheet);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 24px 50px rgba(29,38,32,.14);overflow:hidden}
+.cust-head{background:var(--green);color:#f2eee3;padding:28px 28px 22px;text-align:center}
+.cust-head .who{margin-bottom:12px}
+.cust-head h1{margin:0;font-size:32px;line-height:1.2}
+.cust-head p{margin:8px 0 0;color:#c9d8cc}
+.cust-body{padding:26px 28px 30px}
+.cust-body .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cust-body .full{grid-column:1/-1}
+.upload{border:2px dashed #c9c2ae;border-radius:10px;padding:18px;text-align:center;color:var(--mut);cursor:pointer;background:#fff}
+.upload:hover{border-color:var(--green2);color:var(--green)}
+.upload img{max-width:100%;max-height:180px;border-radius:8px}
+.success{display:none;text-align:center;padding:14px 0 4px}.success.on{display:block}
+.success .stamp{font-size:20px;margin:14px 0}
+.paused{display:none;background:#fdf0e2;border:1.5px solid #ecd3ac;color:#7c4a03;border-radius:10px;padding:16px;text-align:center;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#f2eee3;padding:13px 22px;border-radius:10px;font-weight:600;z-index:99;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:860px){
+ .login-wrap{grid-template-columns:1fr}.login-left{padding:38px 20px 30px}.login-right{padding:22px 16px 44px}
+ .ledger,.cols{grid-template-columns:1fr}.ledger .sell{border-right:0;border-bottom:1.5px dashed var(--line)}
+ .setup .grid,.cust-body .grid{grid-template-columns:1fr}
+ .mast{align-items:flex-start;flex-direction:column}
+}
+@media print{body>*{display:none}}
 </style></head><body>
-<div class="langtog"><button id="langEn" onclick="setLang('en')">English</button><button id="langBn" onclick="setLang('bn')">বাংলা</button></div>
-<header><div class="hin"><div>
-<div class="eyebrow">ASH Creations</div>
-<h1>Order<span>Flow</span> <span data-bn="ডেমো" data-en="Demo">ডেমো</span></h1>
-<p data-bn="যেকোনো অনলাইন দোকানের জন্য। কাস্টমার লিংকে নিজে অর্ডার করবে — প্রোডাক্টের নাম আর স্ক্রিনশট দিলেই হবে, হাজার প্রোডাক্ট লিখে বসাতে হবে না। আপনি পাবেন অর্ডার কার্ড, স্লিপ প্রিন্ট আর কুরিয়ার CSV।" data-en="For any online shop. Customers order from your link with the product name and a screenshot — no need to type in thousands of products. You get the order card, slip print and courier CSV.">যেকোনো অনলাইন দোকানের জন্য। কাস্টমার লিংকে নিজে অর্ডার করবে — প্রোডাক্টের নাম আর স্ক্রিনশট দিলেই হবে, হাজার প্রোডাক্ট লিখে বসাতে হবে না। আপনি পাবেন অর্ডার কার্ড, স্লিপ প্রিন্ট আর কুরিয়ার CSV।</p>
-<div class="route"><b data-bn="অর্ডার লিংক" data-en="Order link">অর্ডার লিংক</b><i></i><span data-bn="অর্ডার কার্ড" data-en="Order card">অর্ডার কার্ড</span><i></i><span data-bn="কুরিয়ার" data-en="Courier">কুরিয়ার</span><i></i><b data-bn="ডেলিভারি" data-en="Delivered">ডেলিভারি</b></div>
-</div>
-<div class="label"><small data-bn="পার্সেল লেবেল" data-en="Parcel label">পার্সেল লেবেল</small><h3>Sharmin Akter</h3>
-<div class="mut">Wireless Headphone × 1 · Pathao</div><div class="due" data-bn="বাকি ৳১,৫২০" data-en="Due ৳1,520">বাকি ৳১,৫২০</div><div class="bar"></div></div>
-</div></header>
-<div class="wrap">
 
-<div class="card noprint" id="setupCard"><h2 data-bn="শুরু করা: Gmail সাইনআপ → দোকানের তথ্য → দোকান রেডি" data-en="Start: Gmail signup → shop info → shop ready">শুরু করা: Gmail সাইনআপ → দোকানের তথ্য → দোকান রেডি</h2>
-<p class="mut" data-bn="কারো জন্য অপেক্ষা নেই। Gmail দিয়ে সাইনআপ করেই নিজের দোকানের সব তথ্য দিয়ে চালু করুন। নিচে ডেমোতে করে দেখুন।" data-en="No waiting for anyone. Sign up with Gmail, enter your shop info, start. Try it in this demo.">কারো জন্য অপেক্ষা নেই। Gmail দিয়ে সাইনআপ করেই নিজের দোকানের সব তথ্য দিয়ে চালু করুন। নিচে ডেমোতে করে দেখুন।</p>
-<div class="fgrid">
-<label><span data-bn="Gmail" data-en="Gmail">Gmail</span><input id="suGmail" placeholder="yourshop@gmail.com" autocomplete="email"></label>
-<label><span data-bn="দোকানের নাম" data-en="Shop name">দোকানের নাম</span><input id="suShop" placeholder="Rahim Store"></label>
-<label><span data-bn="দোকানের মোবাইল / WhatsApp" data-en="Shop mobile / WhatsApp">দোকানের মোবাইল / WhatsApp</span><input id="suPhone" placeholder="01712345678" inputmode="tel"></label>
-<label><span data-bn="bKash নম্বর" data-en="bKash number">bKash নম্বর</span><input id="suBkash" placeholder="01712345678" inputmode="tel"></label>
-<label class="full"><span data-bn="দোকানের ঠিকানা" data-en="Shop address">দোকানের ঠিকানা</span><input id="suAddress" placeholder="Mirpur 10, Dhaka"></label>
-<label><span data-bn="কুরিয়ার (ঢাকার ভিতরে)" data-en="Courier (inside Dhaka)">কুরিয়ার (ঢাকার ভিতরে)</span><input id="suCourier" value="Pathao"></label>
-<label><span data-bn="ডেলিভারি চার্জ ভিতরে/বাইরে (৳)" data-en="Delivery charge in/out (৳)">ডেলিভারি চার্জ ভিতরে/বাইরে (৳)</span><input id="suCharge" value="70 / 130"></label>
-<p class="mut full" data-bn="প্রোডাক্টের তালিকা বসাতে হবে না — দোকানে হাজার প্রোডাক্ট থাকলেও চলবে। কাস্টমার নিজে প্রোডাক্টের নাম/কোড আর স্ক্রিনশট দেবে। চাইলে পরে CSV দিয়ে তালিকা আনা যাবে (ঐচ্ছিক)।" data-en="No product list to type in — works even with thousands of products. Customers give the product name/code and a screenshot. A list can be imported by CSV later if you want (optional).">প্রোডাক্টের তালিকা বসাতে হবে না — দোকানে হাজার প্রোডাক্ট থাকলেও চলবে। কাস্টমার নিজে প্রোডাক্টের নাম/কোড আর স্ক্রিনশট দেবে। চাইলে পরে CSV দিয়ে তালিকা আনা যাবে (ঐচ্ছিক)।</p>
-</div>
-<div class="row"><button class="act" onclick="demoSignup()" data-bn="Gmail দিয়ে সাইনআপ করে দোকান চালু করুন (ডেমো)" data-en="Sign up with Gmail and start my shop (demo)">Gmail দিয়ে সাইনআপ করে দোকান চালু করুন (ডেমো)</button></div>
-<p class="mut" id="suMsg" role="status"></p></div>
-<div class="card"><h2 data-bn="কোন প্যাকেজে কী পাবেন — নিজে দেখুন" data-en="See what each package gives you">কোন প্যাকেজে কী পাবেন — নিজে দেখুন</h2>
-<div class="pkg">
-<button id="pkgBasic" onclick="setPkg('basic')"><b>Basic</b> <span class="price" data-bn="৳৫৯৯/মাস" data-en="৳599/month">৳৫৯৯/মাস</span>
-<ul><li data-bn="কাস্টমার অর্ডার ফর্ম লিংক — প্রোডাক্টের নাম + স্ক্রিনশট" data-en="Customer order form link — product name + screenshot">কাস্টমার অর্ডার ফর্ম লিংক — প্রোডাক্টের নাম + স্ক্রিনশট</li>
-<li data-bn="দিনে ২০টা অর্ডার, সব স্লিপ প্রিন্ট, কুরিয়ার CSV ডাউনলোড" data-en="20 orders/day, print all slips, courier CSV download">দিনে ২০টা অর্ডার, সব স্লিপ প্রিন্ট, কুরিয়ার CSV ডাউনলোড</li>
-<li data-bn="WhatsApp কনফার্ম, অর্ডার তালিকা" data-en="WhatsApp confirm, order list">WhatsApp কনফার্ম, অর্ডার তালিকা</li>
-<li class="lock" data-bn="বাল্ক পেস্ট, ফাইল আপলোড, ট্র্যাকিং পেজ নেই" data-en="No bulk paste, file upload or tracking page">বাল্ক পেস্ট, ফাইল আপলোড, ট্র্যাকিং পেজ নেই</li></ul></button>
-<button id="pkgGrowth" class="on" onclick="setPkg('growth')"><b>Growth</b> <span class="price" data-bn="৳১,১৯৯/মাস" data-en="৳1,199/month">৳১,১৯৯/মাস</span>
-<ul><li data-bn="Basic-এর সবকিছু" data-en="Everything in Basic">Basic-এর সবকিছু</li>
-<li data-bn="Smart Bulk — ২০০ চ্যাট একসাথে পেস্ট বা ফাইল আপলোড" data-en="Smart Bulk — 200 chats at once, paste or file upload">Smart Bulk — ২০০ চ্যাট একসাথে পেস্ট বা ফাইল আপলোড</li>
-<li data-bn="দিনের অর্ডার সীমা নেই, ট্র্যাকিং পেজ, পুরনো কাস্টমার চেনে" data-en="No daily order cap, tracking page, repeat customer memory">দিনের অর্ডার সীমা নেই, ট্র্যাকিং পেজ, পুরনো কাস্টমার চেনে</li></ul></button>
-</div>
+<nav class="switcher" aria-label="Demo">
+ <span class="tag" data-bn="ডেমোতে দেখুন" data-en="Demo views">ডেমোতে দেখুন</span>
+ <button id="sw-login" class="on" onclick="show('login')" data-bn="১ · মালিকের Gmail লগইন" data-en="1 · Owner Gmail login">১ · মালিকের Gmail লগইন</button>
+ <button id="sw-dash" onclick="show('dash')" data-bn="২ · মালিকের ড্যাশবোর্ড" data-en="2 · Owner dashboard">২ · মালিকের ড্যাশবোর্ড</button>
+ <button id="sw-cust" onclick="show('cust')" data-bn="৩ · কাস্টমারের অর্ডার পেজ" data-en="3 · Customer order page">৩ · কাস্টমারের অর্ডার পেজ</button>
+ <span class="sp"></span>
+ <button class="lang" onclick="setLang(lang==='bn'?'en':'bn')" id="langBtn">English</button>
+</nav>
 
-<div class="card" id="formCard"><h2 data-bn="১) কাস্টমার যেভাবে অর্ডার করবে — নিজে করে দেখুন (৩০ সেকেন্ড)" data-en="1) How your customer orders — try it (30 seconds)">১) কাস্টমার যেভাবে অর্ডার করবে — নিজে করে দেখুন (৩০ সেকেন্ড)</h2>
-<p class="mut" data-bn="দোকান এই লিংকটা চ্যাটে পাঠাবে। কাস্টমার নিজে নাম, মোবাইল, ঠিকানা আর কোন প্রোডাক্টটা চায় লিখে স্ক্রিনশট দেবে — আপনার কপি-পেস্ট লাগবে না, প্রোডাক্টের তালিকাও বসাতে হবে না।" data-en="The shop sends this link in chat. The customer fills name, mobile, address, which product they want, and a screenshot — no copy-paste for you, no product list to set up.">দোকান এই লিংকটা চ্যাটে পাঠাবে। কাস্টমার নিজে নাম, মোবাইল, ঠিকানা আর কোন প্রোডাক্টটা চায় লিখে স্ক্রিনশট দেবে — আপনার কপি-পেস্ট লাগবে না, প্রোডাক্টের তালিকাও বসাতে হবে না।</p>
-<div class="fgrid">
-<label><span data-bn="আপনার নাম" data-en="Your name">আপনার নাম</span><input id="fName" autocomplete="name" placeholder="Sharmin Akter"></label>
-<label><span data-bn="মোবাইল নম্বর" data-en="Mobile number">মোবাইল নম্বর</span><input id="fPhone" autocomplete="tel" inputmode="tel" placeholder="01812345678"></label>
-<label class="full"><span data-bn="ঠিকানা" data-en="Address">ঠিকানা</span><input id="fAddress" autocomplete="street-address" placeholder="House 8, Road 3, Mohammadpur, Dhaka"></label>
-<label class="full"><span data-bn="কোন প্রোডাক্টটা চান? (নাম বা কোড, চ্যাটে যেভাবে বলতেন)" data-en="Which product? (name or code, as you would say in chat)">কোন প্রোডাক্টটা চান? (নাম বা কোড, চ্যাটে যেভাবে বলতেন)</span><input id="fProduct" placeholder="Wireless Headphone"></label>
-<label class="full"><span data-bn="প্রোডাক্টের স্ক্রিনশট/ছবি দিন — এটাই আসল প্রমাণ" data-en="Add the product screenshot/photo — this is the main proof">প্রোডাক্টের স্ক্রিনশট/ছবি দিন — এটাই আসল প্রমাণ</span><input id="fShot" type="file" accept="image/*" onchange="formShot(this)"></label>
-<label><span data-bn="কয়টা" data-en="Quantity">কয়টা</span><input id="fQty" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
-<label><span data-bn="অপশন (কালার/সাইজ/মডেল — লাগলে)" data-en="Option (colour/size/model — if needed)">অপশন (কালার/সাইজ/মডেল — লাগলে)</span><input id="fOption" placeholder=""></label>
-<label><span data-bn="দাম জানা থাকলে (৳, ঐচ্ছিক)" data-en="Price if you know it (৳, optional)">দাম জানা থাকলে (৳, ঐচ্ছিক)</span><input id="fPrice" type="number" min="0" inputmode="numeric" placeholder=""></label>
-<label><span data-bn="নোট (থাকলে)" data-en="Note (optional)">নোট (থাকলে)</span><input id="fNote" placeholder=""></label>
-</div>
-<p class="mut" id="fTotal"></p>
-<div class="row"><button class="act" onclick="formOrder()" data-bn="অর্ডার করুন" data-en="Place order">অর্ডার করুন</button></div>
-<p class="mut" id="fMsg" role="status"></p></div>
-<h2 style="margin-top:6px" data-bn="২) চ্যাট পেস্ট করলেও অর্ডার হবে" data-en="2) Pasting a chat also makes orders">২) চ্যাট পেস্ট করলেও অর্ডার হবে</h2>
-<p class="mut" data-bn="নিচে ৩টা নমুনা চ্যাট আছে (একটা অসম্পূর্ণ)। নিজের চ্যাট পেস্ট করেও দেখতে পারেন।" data-en="Three sample chats are below (one incomplete). You can paste your own chat too.">নিচে ৩টা নমুনা চ্যাট আছে (একটা অসম্পূর্ণ)। নিজের চ্যাট পেস্ট করেও দেখতে পারেন।</p>
-<textarea id="chats" maxlength="20000"></textarea>
-<div class="row">
-<button class="act" onclick="run()" data-bn="অটো আলাদা করে অর্ডার বানান" data-en="Auto separate + make orders">অটো আলাদা করে অর্ডার বানান</button>
-<label class="file" id="fileLabel"><span data-bn="ফাইল আপলোড (.txt / .csv)" data-en="Upload file (.txt / .csv)">ফাইল আপলোড (.txt / .csv)</span><input type="file" id="fileIn" accept=".txt,.csv,text/plain,text/csv" class="hidden" onchange="loadFile(this)"></label>
-</div>
-<p class="mut" id="result"></p><div id="list"></div>
-<div class="row noprint">
-<button class="warn hidden" id="csvBtn" onclick="csv()" data-bn="কুরিয়ার CSV ডাউনলোড (ডেমো)" data-en="Download courier CSV (demo)">কুরিয়ার CSV ডাউনলোড (ডেমো)</button>
-<button class="warn hidden" id="slipBtn" onclick="window.print()" data-bn="প্যাকিং স্লিপ প্রিন্ট (ডেমো)" data-en="Print packing slips (demo)">প্যাকিং স্লিপ প্রিন্ট (ডেমো)</button>
-</div>
-<div class="note" data-bn="ডেমো সীমা: একবারে সর্বোচ্চ ৫টা অর্ডার, দিনে ৩ বার নিজের চ্যাট টেস্ট। ডেমো CSV-তে ফোন নম্বর আংশিক ঢাকা আর স্লিপে DEMO লেখা থাকে — যাতে ডেমো দিয়েই দোকানের কাজ চালানো না যায়। পুরো সিস্টেমে কোনো সীমা নেই, সব তথ্য আপনার নিজের অ্যাকাউন্টে থাকে।" data-en="Demo limit: max 5 orders at a time, your own chat 3 times a day. Demo CSV masks phone numbers and slips carry a DEMO mark — so the demo cannot run a real shop. The full system has no such limit and all data stays in your own account.">ডেমো সীমা: একবারে সর্বোচ্চ ৫টা অর্ডার, দিনে ৩ বার নিজের চ্যাট টেস্ট। ডেমো CSV-তে ফোন নম্বর আংশিক ঢাকা আর স্লিপে DEMO লেখা থাকে — যাতে ডেমো দিয়েই দোকানের কাজ চালানো না যায়। পুরো সিস্টেমে কোনো সীমা নেই, সব তথ্য আপনার নিজের অ্যাকাউন্টে থাকে।</div>
-</div>
-<div class="steps">
-<div class="step"><b class="num">১</b><h2 style="font-size:17px" data-bn="লিংক পাঠান" data-en="Send the link">লিংক পাঠান</h2><p class="mut" data-bn="কাস্টমার নিজে প্রোডাক্টের নাম আর স্ক্রিনশট দিয়ে অর্ডার করে। চ্যাট পেস্টও চলে।" data-en="Customer orders with product name and screenshot. Chat paste works too.">কাস্টমার নিজে প্রোডাক্টের নাম আর স্ক্রিনশট দিয়ে অর্ডার করে। চ্যাট পেস্টও চলে।</p></div>
-<div class="step"><b class="num">২</b><h2 style="font-size:17px" data-bn="একবার চেক" data-en="Check once">একবার চেক</h2><p class="mut" data-bn="দাম বা অপশন পরিষ্কার না হলে চেক চিহ্ন আসবে, দোকান কনফার্ম করবে — অনুমান করবে না। কুরিয়ার অটো।" data-en="Unclear price or option gets a check flag for the shop to confirm — never a guess. Courier is automatic.">দাম বা অপশন পরিষ্কার না হলে চেক চিহ্ন আসবে, দোকান কনফার্ম করবে — অনুমান করবে না। কুরিয়ার অটো।</p></div>
-<div class="step"><b class="num">৩</b><h2 style="font-size:17px" data-bn="ডেলিভারি রেডি" data-en="Delivery ready">ডেলিভারি রেডি</h2><p class="mut" data-bn="Basic-এও সব স্লিপ প্রিন্ট আর কুরিয়ার CSV ডাউনলোড।" data-en="Even in Basic: print all slips and download courier CSV.">Basic-এও সব স্লিপ প্রিন্ট আর কুরিয়ার CSV ডাউনলোড।</p></div>
-</div>
-<div class="card" style="margin-top:16px"><h2 data-bn="আপনার দোকানে চালু করতে চান?" data-en="Want this in your shop?">আপনার দোকানে চালু করতে চান?</h2>
-<p class="mut" data-bn="প্রতিটা দোকানের আলাদা অ্যাকাউন্ট — আপনার অর্ডার শুধু আপনিই দেখবেন। মাসিক সার্ভিস বন্ধ হলে সিস্টেম pause হবে, কিন্তু আপনার ডেটা কখনো delete হবে না।" data-en="Every shop has its own account — only you see your orders. If the monthly service stops, the system pauses but your data is never deleted.">প্রতিটা দোকানের আলাদা অ্যাকাউন্ট — আপনার অর্ডার শুধু আপনিই দেখবেন। মাসিক সার্ভিস বন্ধ হলে সিস্টেম pause হবে, কিন্তু আপনার ডেটা কখনো delete হবে না।</p>
-<a class="wa" href="https://wa.me/8801918151918?text=Assalamu%20alaikum%2C%20ami%20OrderFlow%20demo%20dekhlam.%20Amar%20business%3A%20___.%20Protidin%20order/customer%3A%20___.%20Ekhon%20jeta%20diye%20chalai%20%28khata/Excel/chat%29%3A%20___.%20Sobcheye%20boro%20somossa%3A%20___.%20Amar%20business%20er%20jonno%2015%20min%20free%20check%20chai." target="_blank" rel="noopener" data-bn="WhatsApp-এ ১৫ মিনিটের ফ্রি চেক বুক করুন" data-en="Book a free 15-min check on WhatsApp">WhatsApp-এ ১৫ মিনিটের ফ্রি চেক বুক করুন</a></div>
-<div class="foot" data-bn="OrderFlow by ASH Creations · এটি ডেমো — এখানে দেওয়া তথ্য কোথাও সেভ হয় না" data-en="OrderFlow by ASH Creations · This is a demo — nothing you enter here is saved">OrderFlow by ASH Creations · এটি ডেমো — এখানে দেওয়া তথ্য কোথাও সেভ হয় না</div>
-</div>
+<!-- ============ 1. OWNER LOGIN ============ -->
+<section class="view on" id="view-login">
+ <div class="login-wrap">
+  <div class="login-left">
+   <span class="who" data-bn="শুধু দোকানের মালিকের জন্য" data-en="For the shop owner only">শুধু দোকানের মালিকের জন্য</span>
+   <h1 class="serif" data-bn="Gmail দিয়ে লগইন করুন — <em>লগইন করলেই আপনার দোকান চালু</em>" data-en="Log in with Gmail — <em>your shop starts the moment you log in</em>">Gmail দিয়ে লগইন করুন — <em>লগইন করলেই আপনার দোকান চালু</em></h1>
+   <p data-bn="কোনো সেটআপের জন্য অপেক্ষা নেই, প্রোডাক্টের লিস্ট লিখে বসাতে হবে না। লগইন, দোকানের তথ্য, ব্যস — অর্ডার নেওয়ার লিংক তৈরি।" data-en="No waiting for setup, no product list to type in. Log in, add your shop info, done — your order link is ready.">কোনো সেটআপের জন্য অপেক্ষা নেই, প্রোডাক্টের লিস্ট লিখে বসাতে হবে না। লগইন, দোকানের তথ্য, ব্যস — অর্ডার নেওয়ার লিংক তৈরি।</p>
+   <ol class="route">
+    <li><b>01</b><span data-bn="Gmail দিয়ে লগইন" data-en="Log in with Gmail">Gmail দিয়ে লগইন</span></li>
+    <li><b>02</b><span data-bn="দোকানের নাম, ফোন, কুরিয়ার, ডেলিভারি চার্জ বসান" data-en="Add shop name, phone, courier, delivery charge">দোকানের নাম, ফোন, কুরিয়ার, ডেলিভারি চার্জ বসান</span></li>
+    <li><b>03</b><span data-bn="কাস্টমারকে অর্ডার লিংক পাঠান, অর্ডার নিজে নিজে ড্যাশবোর্ডে আসবে" data-en="Send customers your order link, orders land in your dashboard">কাস্টমারকে অর্ডার লিংক পাঠান, অর্ডার নিজে নিজে ড্যাশবোর্ডে আসবে</span></li>
+   </ol>
+  </div>
+  <div class="login-right">
+   <div class="login-card" id="loginCard">
+    <h2 class="serif" data-bn="দোকান চালু করুন" data-en="Start your shop">দোকান চালু করুন</h2>
+    <p class="sub" data-bn="এই পেজটা শুধু আপনার। কাস্টমার এই পেজ দেখবে না — কাস্টমার দেখবে আলাদা অর্ডার পেজ।" data-en="This page is only yours. Customers never see it — they see a separate order page.">এই পেজটা শুধু আপনার। কাস্টমার এই পেজ দেখবে না — কাস্টমার দেখবে আলাদা অর্ডার পেজ।</p>
+    <button class="gbtn" onclick="gmailLogin()"><span class="glogo"><i class="g1">G</i></span><span data-bn="Gmail দিয়ে লগইন করুন" data-en="Continue with Gmail">Gmail দিয়ে লগইন করুন</span></button>
+    <p class="note" data-bn="ডেমো: আসল Gmail লগইন হচ্ছে না, বাটনে চাপ দিলে পরের ধাপ দেখবেন। আসল সিস্টেমে Google-এর নিজের লগইন পেজ আসবে, পাসওয়ার্ড আমরা দেখি না।" data-en="Demo: no real Gmail login happens here. In the live system Google's own login page opens; we never see your password.">ডেমো: আসল Gmail লগইন হচ্ছে না, বাটনে চাপ দিলে পরের ধাপ দেখবেন। আসল সিস্টেমে Google-এর নিজের লগইন পেজ আসবে, পাসওয়ার্ড আমরা দেখি না।</p>
+   </div>
+   <div class="login-card setup" id="setupCard">
+    <h2 class="serif" data-bn="দোকানের তথ্য দিন" data-en="Your shop info">দোকানের তথ্য দিন</h2>
+    <p class="sub" data-bn="একবার বসালেই হবে। প্রোডাক্টের লিস্ট লাগবে না — হাজার প্রোডাক্ট থাকলেও।" data-en="Set once. No product list needed — even with thousands of products.">একবার বসালেই হবে। প্রোডাক্টের লিস্ট লাগবে না — হাজার প্রোডাক্ট থাকলেও।</p>
+    <div class="grid">
+     <div class="full"><label data-bn="দোকানের নাম" data-en="Shop name">দোকানের নাম</label><input id="s_name" value="Rahim Store"></div>
+     <div><label data-bn="WhatsApp নম্বর" data-en="WhatsApp number">WhatsApp নম্বর</label><input id="s_phone" value="01712345678" inputmode="tel"></div>
+     <div><label data-bn="কুরিয়ার" data-en="Courier">কুরিয়ার</label><select id="s_courier"><option>Pathao</option><option>Steadfast</option><option>RedX</option><option>Paperfly</option></select></div>
+     <div><label data-bn="ঢাকার ভিতরে চার্জ ৳" data-en="Charge inside Dhaka ৳">ঢাকার ভিতরে চার্জ ৳</label><input id="s_in" type="number" value="60"></div>
+     <div><label data-bn="ঢাকার বাইরে চার্জ ৳" data-en="Charge outside Dhaka ৳">ঢাকার বাইরে চার্জ ৳</label><input id="s_out" type="number" value="120"></div>
+     <div class="full"><label data-bn="দোকানের ঠিকানা" data-en="Shop address">দোকানের ঠিকানা</label><input id="s_addr" value="Mirpur, Dhaka"></div>
+    </div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px" onclick="finishSetup()" data-bn="দোকান চালু করুন → ড্যাশবোর্ডে যান" data-en="Start shop → go to dashboard">দোকান চালু করুন → ড্যাশবোর্ডে যান</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 2. OWNER DASHBOARD ============ -->
+<section class="view" id="view-dash">
+ <div class="dash">
+  <div class="mast">
+   <div>
+    <span class="who" data-bn="মালিকের ড্যাশবোর্ড" data-en="Owner dashboard">মালিকের ড্যাশবোর্ড</span>
+    <h1 class="serif" id="dashShop">Rahim Store</h1>
+    <div class="meta" id="dashMeta"></div>
+   </div>
+   <div class="pkg" role="group" aria-label="Package">
+    <button id="pkg-basic" class="on" onclick="setPkg('basic')">Basic ৳599</button>
+    <button id="pkg-growth" onclick="setPkg('growth')">Growth ৳1,199</button>
+   </div>
+  </div>
+
+  <div class="linkstrip">
+   <div><div class="lab" data-bn="কাস্টমারকে এই লিংক পাঠান — অর্ডার করার জন্য" data-en="Send customers this link — to place orders">কাস্টমারকে এই লিংক পাঠান — অর্ডার করার জন্য</div>
+   <div class="url" id="orderUrl">orderflow.shop/rahim-store</div></div>
+   <span class="sp"></span>
+   <button class="btn ghost" style="color:#f2eee3;border-color:#f2eee3" onclick="copyLink()" data-bn="লিংক কপি করুন" data-en="Copy link">লিংক কপি করুন</button>
+   <button class="btn" style="background:#e8b34b;color:#1d2620" onclick="show('cust')" data-bn="কাস্টমার যা দেখবে →" data-en="See customer page →">কাস্টমার যা দেখবে →</button>
+  </div>
+
+  <div class="ledger">
+   <div class="sell">
+    <h2 class="serif" data-bn="বিক্রির হিসাব" data-en="Sales">বিক্রির হিসাব</h2>
+    <div class="big"><small>৳</small><span id="sellMonth">0</span></div>
+    <div class="meta" style="color:var(--mut)" data-bn="এই মাসের মোট বিক্রি" data-en="Total sales this month">এই মাসের মোট বিক্রি</div>
+    <div class="sellrow">
+     <div><b id="sellToday">৳0</b><span data-bn="আজকের বিক্রি" data-en="Sales today">আজকের বিক্রি</span></div>
+     <div><b id="ordCount">0</b><span data-bn="মোট অর্ডার" data-en="Total orders">মোট অর্ডার</span></div>
+     <div><b id="codDue">৳0</b><span data-bn="ক্যাশ অন ডেলিভারি বাকি" data-en="COD still to collect">ক্যাশ অন ডেলিভারি বাকি</span></div>
+    </div>
+   </div>
+   <div>
+    <h2 class="serif" data-bn="কোন প্রোডাক্ট কত বিক্রি" data-en="What sold, how much">কোন প্রোডাক্ট কত বিক্রি</h2>
+    <ul class="tally" id="tally"></ul>
+   </div>
+  </div>
+
+  <div class="actions">
+   <button class="btn" onclick="printSlips()" data-bn="সব প্যাকিং স্লিপ প্রিন্ট" data-en="Print all packing slips">সব প্যাকিং স্লিপ প্রিন্ট</button>
+   <button class="btn ghost" onclick="downloadCsv()" data-bn="কুরিয়ার CSV ডাউনলোড" data-en="Download courier CSV">কুরিয়ার CSV ডাউনলোড</button>
+   <button class="btn ghost" onclick="document.getElementById('pasteBox').focus()" data-bn="চ্যাট পেস্ট করে অর্ডার" data-en="Paste a chat into an order">চ্যাট পেস্ট করে অর্ডার</button>
+  </div>
+
+  <div class="cols">
+   <div>
+    <div class="panel" style="margin-bottom:22px">
+     <h2 class="serif" data-bn="অর্ডারগুলো" data-en="Orders">অর্ডারগুলো</h2>
+     <p class="sub" data-bn="কাস্টমারের অর্ডার এখানে নিজে নিজে আসে। দাম না থাকলে আপনি বসিয়ে কনফার্ম করবেন।" data-en="Customer orders land here by themselves. If a price is missing, you set it and confirm.">কাস্টমারের অর্ডার এখানে নিজে নিজে আসে। দাম না থাকলে আপনি বসিয়ে কনফার্ম করবেন।</p>
+     <div id="orders"></div>
+    </div>
+    <div class="panel">
+     <h2 class="serif" data-bn="চ্যাট পেস্ট করলেও অর্ডার হবে" data-en="Or paste a chat">চ্যাট পেস্ট করলেও অর্ডার হবে</h2>
+     <p class="sub" id="pasteSub"></p>
+     <textarea id="pasteBox" placeholder="Sharmin Akter, 01712345678, House 5 Road 2 Mirpur Dhaka, Wireless Headphone 2 ta"></textarea>
+     <button class="btn small" style="margin-top:12px" onclick="pasteOrder()" data-bn="অর্ডার বানান" data-en="Make order">অর্ডার বানান</button>
+    </div>
+   </div>
+   <div>
+    <div class="panel locked" id="repeatPanel" style="margin-bottom:22px">
+     <h2 class="serif" data-bn="রিপিট কাস্টমার" data-en="Repeat customers">রিপিট কাস্টমার</h2>
+     <p class="sub" data-bn="কারা বারবার কিনছে, কত টাকার কিনেছে।" data-en="Who buys again, and how much they spent.">কারা বারবার কিনছে, কত টাকার কিনেছে।</p>
+     <div id="repeatBody"></div>
+     <div class="veil" id="repeatVeil">
+      <span class="stamp">Growth</span>
+      <b data-bn="রিপিট কাস্টমারের হিসাব Growth প্যাকেজে" data-en="Repeat customer data is in Growth">রিপিট কাস্টমারের হিসাব Growth প্যাকেজে</b>
+      <button class="btn small" onclick="setPkg('growth')" data-bn="Growth-এ দেখুন" data-en="Preview Growth">Growth-এ দেখুন</button>
+     </div>
+    </div>
+    <div class="panel locked" id="prodPanel">
+     <h2 class="serif" data-bn="প্রোডাক্টের পুরো হিসাব" data-en="Full product report">প্রোডাক্টের পুরো হিসাব</h2>
+     <p class="sub" data-bn="প্রতি প্রোডাক্টে বিক্রি, বাকি আর ফেরত।" data-en="Sales, dues and returns per product.">প্রতি প্রোডাক্টে বিক্রি, বাকি আর ফেরত।</p>
+     <div id="prodBody"></div>
+     <div class="veil" id="prodVeil">
+      <span class="stamp">Growth</span>
+      <b data-bn="প্রোডাক্টের পুরো হিসাব Growth প্যাকেজে" data-en="Full product report is in Growth">প্রোডাক্টের পুরো হিসাব Growth প্যাকেজে</b>
+      <button class="btn small" onclick="setPkg('growth')" data-bn="Growth-এ দেখুন" data-en="Preview Growth">Growth-এ দেখুন</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="foot">
+   <span data-bn="Basic ৳599/মাস: অর্ডার লিংক, দিনে ২০ অর্ডার, স্লিপ প্রিন্ট, কুরিয়ার CSV, বিক্রির হিসাব। Growth ৳1,199: সীমা নেই, Smart Bulk, রিপিট কাস্টমার + প্রোডাক্ট হিসাব। Agency ৳2,499: Growth + সেটআপ করে দেওয়া। ডেমোতে সর্বোচ্চ ৫টা নতুন অর্ডার, CSV-তে নম্বর আংশিক ঢাকা, স্লিপে DEMO লেখা।" data-en="Basic ৳599/mo: order link, 20 orders/day, slip print, courier CSV, sales totals. Growth ৳1,199: no cap, Smart Bulk, repeat customers + product report. Agency ৳2,499: Growth + done-for-you setup. Demo caps: 5 new orders, masked CSV numbers, DEMO slips.">Basic ৳599/মাস: অর্ডার লিংক, দিনে ২০ অর্ডার, স্লিপ প্রিন্ট, কুরিয়ার CSV, বিক্রির হিসাব। Growth ৳1,199: সীমা নেই, Smart Bulk, রিপিট কাস্টমার + প্রোডাক্ট হিসাব। Agency ৳2,499: Growth + সেটআপ করে দেওয়া। ডেমোতে সর্বোচ্চ ৫টা নতুন অর্ডার, CSV-তে নম্বর আংশিক ঢাকা, স্লিপে DEMO লেখা।</span>
+   <button class="btn ghost small" id="pauseBtn" onclick="togglePause()"></button>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 3. CUSTOMER ORDER PAGE ============ -->
+<section class="view" id="view-cust">
+ <div class="cust">
+  <div class="cust-card">
+   <div class="cust-head">
+    <span class="who" data-bn="কাস্টমারের অর্ডার পেজ" data-en="Customer order page">কাস্টমারের অর্ডার পেজ</span>
+    <h1 class="serif" id="custShop">Rahim Store</h1>
+    <p data-bn="নিচে তথ্য দিয়ে অর্ডার করুন। টাকা ডেলিভারির সময় দিলেই হবে।" data-en="Fill this in to order. Pay when your parcel arrives.">নিচে তথ্য দিয়ে অর্ডার করুন। টাকা ডেলিভারির সময় দিলেই হবে।</p>
+   </div>
+   <div class="cust-body">
+    <div class="paused" id="pausedBox" data-bn="দোকান এখন অর্ডার নিচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।" data-en="This shop is not taking orders right now. Please try again later.">দোকান এখন অর্ডার নিচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>
+    <form id="custForm" onsubmit="return submitOrder(event)">
+     <div class="grid">
+      <div class="full"><label data-bn="কোন প্রোডাক্ট চান? নাম বা কোড লিখুন" data-en="Which product? Write its name or code">কোন প্রোডাক্ট চান? নাম বা কোড লিখুন</label><input id="c_product" required placeholder="Wireless Headphone"></div>
+      <div class="full"><label data-bn="প্রোডাক্টের স্ক্রিনশট দিন (থাকলে)" data-en="Add a screenshot of the product (if you have one)">প্রোডাক্টের স্ক্রিনশট দিন (থাকলে)</label>
+       <div class="upload" id="uploadBox" onclick="document.getElementById('c_shot').click()"><span id="uploadTxt" data-bn="ছবি বাছতে এখানে চাপ দিন" data-en="Tap here to choose a photo">ছবি বাছতে এখানে চাপ দিন</span></div>
+       <input id="c_shot" type="file" accept="image/*" hidden onchange="shotChosen(event)"></div>
+      <div><label data-bn="কয়টা?" data-en="How many?">কয়টা?</label><input id="c_qty" type="number" min="1" value="1"></div>
+      <div><label data-bn="কালার / সাইজ / মডেল (লাগলে)" data-en="Colour / size / model (if needed)">কালার / সাইজ / মডেল (লাগলে)</label><input id="c_option" placeholder="Black"></div>
+      <div><label data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label><input id="c_name" required></div>
+      <div><label data-bn="মোবাইল নম্বর" data-en="Mobile number">মোবাইল নম্বর</label><input id="c_phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="full"><label data-bn="ডেলিভারির ঠিকানা" data-en="Delivery address">ডেলিভারির ঠিকানা</label><input id="c_addr" required></div>
+      <div class="full"><label data-bn="দাম জানা থাকলে লিখুন (না জানলে খালি রাখুন)" data-en="Price if you know it (leave blank if not)">দাম জানা থাকলে লিখুন (না জানলে খালি রাখুন)</label><input id="c_price" type="number" min="0" placeholder="৳"></div>
+     </div>
+     <button class="btn" style="width:100%;justify-content:center;margin-top:20px;font-size:17px" data-bn="অর্ডার করুন" data-en="Place order">অর্ডার করুন</button>
+    </form>
+    <div class="success" id="successBox">
+     <span class="stamp" data-bn="অর্ডার হয়েছে" data-en="Order placed">অর্ডার হয়েছে</span>
+     <p id="successTxt" style="color:var(--mut);line-height:1.7"></p>
+     <button class="btn ghost small" onclick="show('dash')" data-bn="ডেমো: মালিকের ড্যাশবোর্ডে অর্ডারটা দেখুন →" data-en="Demo: see it in the owner dashboard →">ডেমো: মালিকের ড্যাশবোর্ডে অর্ডারটা দেখুন →</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const SAMPLE=`Assalamu alaikum, amar nam Sharmin Akter
-product: Wireless Headphone, black model, 1 ta lagbe, price 1450 tk
-address: House 8, Road 3, Mohammadpur, Dhaka
-phone 01812345678, advance 200 tk bkash diyechi
-
-নাম: মোঃ রাকিব হোসেন, product: Electric Kettle 1.8L, 1 ta, dam 1250 taka
-thikana: Block D, Mirpur 12, Dhaka, mobile: 01912345678
-
-Hello, my name is Nadia Rahman. I want School Bag, price 850 tk.
-Address: House 21, Road 7, Chattogram. Phone: 01712345678, advance 450 paid
-
-Hi, dam koto? pore janabo.`;
-document.getElementById('chats').value=SAMPLE;
-let ORDERS=[],PKG='growth',LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('of_lang')||'bn';
-const MAX_ORDERS=5,MAX_RUNS=3,MAX_FILE=200*1024;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bnNum=n=>LANG==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
-const taka=n=>'৳'+bnNum(Number(n||0).toLocaleString('en-IN'));
-const T={del:['মুছে ফেলুন','Delete'],due:['বাকি','Due'],total:['মোট','Total'],delivery:['ডেলিভারি','delivery'],advance:['অগ্রিম','advance'],
-skip:['অসম্পূর্ণ চ্যাট — বাদ','Incomplete chat — skipped'],noPhone:['ফোন নম্বর নেই, তাই অর্ডার হয়নি:','No phone number, so no order was made:'],
-noname:['(নাম নেই)','(no name)'],noprod:['(প্রোডাক্ট নেই)','(no product)']};
-const t=k=>T[k][LANG==='bn'?0:1];
-function pick(x,re){const m=x.match(re);return m?m[1].trim():''}
-function parse(text){
- const bn='০১২৩৪৫৬৭৮৯';text=text.replace(/[০-৯]/g,d=>bn.indexOf(d));
- return text.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(p=>{
-  const phone=pick(p,/(01[3-9]\d{8})/);if(!phone)return{valid:false,raw:p};
-  const name=pick(p,/(?:amar nam|my name is|নাম[:\s]*|name[:\s]*)\s*([A-Za-z\u0980-\u09FF ]{3,40})/i).replace(/\s*(product|phone|address).*$/i,'');
-  const product=pick(p,/product[:\s]*([^,\n]+)/i)||pick(p,/want\s+([^,\n]+)/i);
-  const qty=parseInt(pick(p,/(\d+)\s*(?:ta|ti|pcs)\b/i))||1;
-  const price=parseInt(pick(p,/(?:price|dam)\s*[:\s]*(\d+)/i))||0;
-  const adv=parseInt(pick(p,/advance\s*(\d+)/i))||0;
-  const address=pick(p,/(?:address|thikana)[:\s]*([^\n]+)/i).replace(/,?\s*(phone|mobile).*$/i,'');
-  const inside=/dhaka/i.test(address),delivery=inside?70:130,courier=inside?'Pathao':'Steadfast';
-  const total=price*qty+delivery;
-  const v=variantOf(p,product);
-  return{valid:true,name:name||t('noname'),phone,product:product||t('noprod'),code:v.code,option:v.option,note:'',check:v.check||!price,qty,price,advance:adv,address,delivery,courier,total,due:Math.max(0,total-adv)};
- });
-}
-const COLORS=[['lal','লাল','Red'],['kalo','কালো','Black'],['nil','নীল','Blue'],['sobuj','সবুজ','Green'],['holud','হলুদ','Yellow'],['sada','সাদা','White'],['golapi','গোলাপি','Pink'],['beguni','বেগুনি','Purple']];
-function variantOf(text,product){
- const low=String(text||'').toLowerCase();
- const code=(low.match(/\b[a-z]-\d{2,4}\b/i)||[''])[0].toUpperCase();
- const parts=[];
- for(const c of COLORS){if(new RegExp('\\b'+c[0]+'\\b').test(low)||low.includes(c[1])||new RegExp('\\b'+c[2].toLowerCase()+'\\b').test(low)){parts.push(c[2]);break}}
- const sm=low.match(/\b(?:size|sz)\s*[:\-]?\s*(xs|s|m|l|xl|xxl)\b/)||low.match(/\b(xl|xxl)\b/);
- if(sm)parts.push('Size '+sm[1].toUpperCase());
- const om=String(text||'').match(/(?:option|model)\s*[:\-]\s*([^,\n]+)/i);
- if(om)parts.push(om[1].trim());
- return{code,option:parts.join(', '),check:!product};
-}
-let F_SHOT='';
-function formProduct(){
- const price=Math.max(0,parseInt(document.getElementById('fPrice').value)||0);
- const qty=Math.max(1,parseInt(document.getElementById('fQty').value)||1);
- document.getElementById('fTotal').textContent=price
-  ?((LANG==='bn'?'মোট: ':'Total: ')+taka(price*qty)+(LANG==='bn'?' + ডেলিভারি চার্জ ঠিকানা অনুযায়ী। দোকান কনফার্ম করে জানাবে।':' + delivery charge by address. The shop will confirm.'))
-  :(LANG==='bn'?'দাম না দিলেও অর্ডার হবে — দোকান দাম কনফার্ম করে জানাবে।':'No price is fine — the shop will confirm the price.');
-}
-function formShot(input){const f=input.files[0];F_SHOT='';if(!f)return;
- if(!/^image\//.test(f.type)||f.size>2*1024*1024){alert(LANG==='bn'?'শুধু ছবি, সর্বোচ্চ ২MB।':'Images only, max 2MB.');input.value='';return}
- const r=new FileReader();r.onload=()=>{F_SHOT=r.result};r.readAsDataURL(f);}
-function formOrder(){
- const bn='০১২৩৪৫৬৭৮৯';
- const phone=document.getElementById('fPhone').value.replace(/[০-৯]/g,d=>bn.indexOf(d)).replace(/\D/g,'').replace(/^880/,'0');
- const name=document.getElementById('fName').value.trim(),address=document.getElementById('fAddress').value.trim();
- const product=document.getElementById('fProduct').value.trim();
- const option=document.getElementById('fOption').value.trim(),note=document.getElementById('fNote').value.trim();
- const price=Math.max(0,parseInt(document.getElementById('fPrice').value)||0);
- const qty=Math.min(20,Math.max(1,parseInt(document.getElementById('fQty').value)||1));
- const msg=document.getElementById('fMsg');
- if(!/^01[3-9]\d{8}$/.test(phone)){msg.textContent=LANG==='bn'?'সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ সংখ্যা)।':'Enter a valid mobile number (starts 01, 11 digits).';return}
- if(!name||!address||!product){msg.textContent=LANG==='bn'?'নাম, ঠিকানা আর প্রোডাক্টের নাম লাগবে।':'Name, address and product name are required.';return}
- if(ORDERS.filter(o=>o.valid).length>=MAX_ORDERS){msg.textContent=LANG==='bn'?'ডেমোতে একবারে সর্বোচ্চ ৫টা অর্ডার। পুরো সিস্টেমে Basic-এ দিনে ২০টা, Growth-এ সীমা নেই।':'Demo shows max 5 orders at a time. Full system: Basic 20/day, Growth no cap.';return}
- const inside=/dhaka|ঢাকা/i.test(address),delivery=inside?70:130,total=price*qty+delivery;
- ORDERS.unshift({valid:true,form:true,name,phone,product,code:'',option,note,
-  check:!price,shot:F_SHOT,qty,price,advance:0,address,delivery,courier:inside?'Pathao':'Steadfast',total,due:total});
- F_SHOT='';document.getElementById('fShot').value='';
- msg.textContent=LANG==='bn'?'অর্ডার হয়ে গেছে — নিচে অর্ডার কার্ড দেখুন, স্লিপ প্রিন্ট আর CSV দুটোই চলবে।':'Order placed — see the order card below; slip print and CSV both work.';
- render();document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function demoSignup(){
- const gmail=document.getElementById('suGmail').value.trim().toLowerCase();
- const shop=document.getElementById('suShop').value.trim();
- const msg=document.getElementById('suMsg');
- if(!/^[^@\s]+@gmail\.com$/.test(gmail)){msg.textContent=LANG==='bn'?'সঠিক Gmail দিন (name@gmail.com)।':'Enter a valid Gmail (name@gmail.com).';return}
- if(!shop){msg.textContent=LANG==='bn'?'দোকানের নাম দিন।':'Enter your shop name.';return}
- const slug=shop.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'your-shop';
- msg.innerHTML=(LANG==='bn'
-  ?'✅ ডেমো: <b>'+esc(shop)+'</b> চালু হয়ে গেছে। আপনার অর্ডার ফর্ম লিংক: <b>orderflow.app/order/'+slug+'</b> — কাস্টমারকে এই লিংক পাঠালেই নিচের ফর্মে অর্ডার আসবে। পুরো সিস্টেমে Gmail সাইনআপের পরপরই আসল লিংক তৈরি হয়, অপেক্ষা নেই।'
-  :'✅ Demo: <b>'+esc(shop)+'</b> is live. Your order form link: <b>orderflow.app/order/'+slug+'</b> — send it to customers and orders arrive in the form below. In the full system the real link is created right after Gmail signup, no waiting.');
- document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function runsToday(){try{const r=JSON.parse(localStorage.getItem('of_demo_runs')||'{}');
- return r.date===new Date().toDateString()?r.count:0}catch(e){return 0}}
-function bumpRun(){localStorage.setItem('of_demo_runs',JSON.stringify({date:new Date().toDateString(),count:runsToday()+1}))}
-function setPkg(p){PKG=p;document.getElementById('pkgBasic').classList.toggle('on',p==='basic');
- document.getElementById('pkgGrowth').classList.toggle('on',p==='growth');
- document.getElementById('fileLabel').classList.toggle('locked',p==='basic');
- document.getElementById('fileIn').disabled=p==='basic';if(ORDERS.length)render();}
-async function loadFile(input){const f=input.files[0];input.value='';if(!f)return;
- if(PKG==='basic'){alert(LANG==='bn'?'ফাইল আপলোড Growth প্যাকেজে।':'File upload is in the Growth package.');return}
- if(!/\.(txt|csv)$/i.test(f.name)||f.size>MAX_FILE){alert(LANG==='bn'?'শুধু .txt / .csv ফাইল, সর্বোচ্চ ২০০KB।':'Only .txt / .csv files, max 200KB.');return}
- document.getElementById('chats').value=(await f.text()).slice(0,20000);run();}
-function run(){
- const text=document.getElementById('chats').value;
- if(text.trim()!==SAMPLE.trim()){
-  if(runsToday()>=MAX_RUNS){document.getElementById('result').textContent=LANG==='bn'
-   ?'আজকের ডেমো টেস্ট শেষ (দিনে ৩ বার)। পুরো সিস্টেমে সীমা নেই — WhatsApp-এ মেসেজ করুন।'
-   :'Today\'s demo tests are done (3 per day). The full system has no limit — message on WhatsApp.';return}
-  bumpRun();
- }
- let all=parse(text);
- if(PKG==='basic'){const first=all.find(o=>o.valid);all=first?[first]:all.slice(0,1);}
- ORDERS=all.slice(0,MAX_ORDERS);render();
-}
-function delOrder(i){ORDERS.splice(i,1);render();}
+let lang='bn', pkg='basic', paused=false, newOrders=0, shotData='';
+const shop={name:'Rahim Store',phone:'01712345678',courier:'Pathao',chargeIn:60,chargeOut:120};
+const today=new Date().toISOString().slice(0,10);
+let orders=[
+ {name:'Sharmin Akter',phone:'01712345678',addr:'House 5, Road 2, Mirpur, Dhaka',product:'Wireless Headphone',qty:2,price:850,option:'Black',date:today,status:'Confirmed'},
+ {name:'Tanvir Hasan',phone:'01898765432',addr:'Chawkbazar, Chattogram',product:'Electric Kettle',qty:1,price:1450,option:'',date:today,status:'Confirmed'},
+ {name:'Sharmin Akter',phone:'01712345678',addr:'House 5, Road 2, Mirpur, Dhaka',product:'Travel Bag',qty:1,price:1200,option:'',date:'2026-12-20',status:'Delivered'},
+ {name:'Ruma Begum',phone:'01911223344',addr:'Uttara Sector 11, Dhaka',product:'Wireless Headphone',qty:1,price:850,option:'White',date:'2026-12-19',status:'Delivered'},
+ {name:'Arif Chowdhury',phone:'01655667788',addr:'Sylhet Sadar',product:'Smart Watch',qty:3,price:2100,option:'',date:'2026-12-18',status:'Confirmed'},
+ {name:'Tanvir Hasan',phone:'01898765432',addr:'Chawkbazar, Chattogram',product:'Wireless Headphone',qty:1,price:850,option:'Black',date:'2026-12-15',status:'Delivered'},
+ {name:'Nusrat Jahan',phone:'01544332211',addr:'Banani, Dhaka',product:'Travel Bag',qty:2,price:1200,option:'',date:'2026-12-12',status:'Returned'},
+ {name:'Arif Chowdhury',phone:'01655667788',addr:'Sylhet Sadar',product:'Electric Kettle',qty:2,price:1450,option:'',date:'2026-12-10',status:'Delivered'}
+];
+const T={
+ bn:{meta:(c)=>`${c} · Gmail লগইন করা · ডেমো ডেটা`,pasteBasic:'Basic: একটা চ্যাট পেস্ট করুন। নাম, নম্বর, ঠিকানা, প্রোডাক্ট নিজে আলাদা হবে।',pasteGrowth:'Growth Smart Bulk: অনেক চ্যাট একসাথে পেস্ট করুন, নম্বর ধরে নিজে আলাদা হবে।',check:'দাম বসান — কাস্টমার দাম দেয়নি',due:'বাকি',wa:'WhatsApp-এ কনফার্ম',del:'মুছুন',priceSet:'দাম বসান ৳',confirm:'কনফার্ম',copied:'লিংক কপি হয়েছে',cap:'ডেমোতে ৫টা নতুন অর্ডার শেষ। আসল সিস্টেমে Basic দিনে ২০টা।',badPhone:'মোবাইল নম্বর ঠিক নয়। 01 দিয়ে ১১ সংখ্যার নম্বর দিন।',success:(p)=>`ধন্যবাদ। ${p} অর্ডার ${shop.name}-এ পৌঁছে গেছে। দোকান থেকে ফোন/WhatsApp-এ কনফার্ম করা হবে।`,pause:'ডেমো: ASH কন্ট্রোল — দোকান Pause করুন',activate:'ডেমো: দোকান আবার চালু করুন',pausedMsg:'দোকান Pause করা হয়েছে — কাস্টমার পেজ বন্ধ, ডেটা মুছেনি',activeMsg:'দোকান আবার চালু',times:'বার',total:'মোট কেনা',product:'প্রোডাক্ট',sold:'বিক্রি',returns:'ফেরত',customer:'কাস্টমার',orders:'অর্ডার',pcs:'টা',noOrders:'এখনো অর্ডার নেই',pasteDone:'চ্যাট থেকে অর্ডার হয়েছে',pasteFail:'নম্বর পাইনি — চ্যাটে মোবাইল নম্বর থাকতে হবে'},
+ en:{meta:(c)=>`${c} · logged in with Gmail · demo data`,pasteBasic:'Basic: paste one chat. Name, number, address and product split out by themselves.',pasteGrowth:'Growth Smart Bulk: paste many chats at once, split by phone number automatically.',check:'Set price — customer did not give one',due:'due',wa:'Confirm on WhatsApp',del:'Delete',priceSet:'Set price ৳',confirm:'Confirm',copied:'Link copied',cap:'Demo limit of 5 new orders reached. Live Basic allows 20/day.',badPhone:'Mobile number looks wrong. Use 11 digits starting with 01.',success:(p)=>`Thank you. Your ${p} order reached ${shop.name}. The shop will confirm by phone/WhatsApp.`,pause:'Demo: ASH control — pause this shop',activate:'Demo: reactivate shop',pausedMsg:'Shop paused — customer page off, data kept',activeMsg:'Shop active again',times:'orders',total:'Total spent',product:'Product',sold:'Sold',returns:'Returns',customer:'Customer',orders:'Orders',pcs:'pcs',noOrders:'No orders yet',pasteDone:'Order made from chat',pasteFail:'No phone number found in that chat'}
+};
+const $=id=>document.getElementById(id);
+const taka=n=>'৳'+Number(n||0).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)}
+function show(v){['login','dash','cust'].forEach(x=>{$('view-'+x).classList.toggle('on',x===v);$('sw-'+x).classList.toggle('on',x===v)});window.scrollTo({top:0});if(v==='dash')render()}
+function setLang(l){lang=l;document.documentElement.lang=l;$('langBtn').textContent=l==='bn'?'English':'বাংলা';
+ document.querySelectorAll('[data-bn]').forEach(el=>{el.innerHTML=el.dataset[l]});render()}
+function gmailLogin(){$('loginCard').style.display='none';$('setupCard').classList.add('on');$('s_name').focus()}
+function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my-shop'}
+function finishSetup(){shop.name=$('s_name').value.trim()||shop.name;shop.phone=$('s_phone').value.trim();shop.courier=$('s_courier').value;
+ shop.chargeIn=+$('s_in').value||60;shop.chargeOut=+$('s_out').value||120;
+ $('dashShop').textContent=shop.name;$('custShop').textContent=shop.name;
+ $('orderUrl').textContent='orderflow.shop/'+slug(shop.name);show('dash');
+ toast(lang==='bn'?'দোকান চালু। কাস্টমারকে অর্ডার লিংক পাঠান।':'Shop is live. Send customers your order link.')}
+function setPkg(p){pkg=p;$('pkg-basic').classList.toggle('on',p==='basic');$('pkg-growth').classList.toggle('on',p==='growth');render()}
+function charge(o){return /dhaka|ঢাকা/i.test(o.addr)?shop.chargeIn:shop.chargeOut}
+function total(o){return (o.price||0)*o.qty+charge(o)}
 function render(){
- const ok=ORDERS.filter(o=>o.valid);
- document.getElementById('result').textContent=LANG==='bn'
-  ?bnNum(ok.length)+'টা অর্ডার তৈরি, '+bnNum(ORDERS.length-ok.length)+'টা অসম্পূর্ণ বাদ।'+(PKG==='basic'?' Basic-এ চ্যাট একটা একটা, ফর্ম লিংকে অর্ডার সরাসরি আসে — বাল্ক Growth-এ।':' কুরিয়ার আর ডেলিভারি চার্জ অটো বসেছে।')
-  :ok.length+' orders created, '+(ORDERS.length-ok.length)+' incomplete skipped.'+(PKG==='basic'?' Basic: one chat at a time, form orders come direct — bulk is in Growth.':' Courier and delivery charge assigned automatically.');
- document.getElementById('list').innerHTML=ORDERS.map((o,i)=>o.valid?
-  `<div class="order"><button class="del" onclick="delOrder(${i})">${t('del')}</button>${o.shot?`<img class="thumb" src="${o.shot}" alt="">`:''}<b>${esc(o.name)}</b> <span class="tag">${esc(o.courier)}</span> <span class="tag cod">${t('due')} ${taka(o.due)}</span>${o.check?` <span class="tag check">${LANG==='bn'?'দাম/অপশন চেক করুন':'Check price/option'}</span>`:''}
-   <div class="mut">${esc(o.phone)} · ${o.code?esc(o.code)+' · ':''}${esc(o.product)}${o.option?' · '+esc(o.option):''} × ${bnNum(o.qty)} · ${t('total')} ${taka(o.total)} (${t('delivery')} ${taka(o.delivery)}) · ${t('advance')} ${taka(o.advance)}<br>${esc(o.address)}</div>
-   <a class="wa2 noprint" target="_blank" rel="noopener" href="https://wa.me/88${o.phone}?text=${encodeURIComponent((LANG==='bn'?'আসসালামু আলাইকুম ':'Assalamu alaikum ')+o.name+', '+(LANG==='bn'?'আপনার অর্ডার কনফার্ম হয়েছে: ':'your order is confirmed: ')+(o.code?o.code+' ':'')+ +o.product+(o.option?' ('+o.option+')':'')+' × '+o.qty+', '+(LANG==='bn'?'ডেলিভারিতে বাকি ':'due on delivery ')+taka(o.due))}">${LANG==='bn'?'WhatsApp কনফার্ম পাঠান':'Send WhatsApp confirm'}</a></div>`:
-  `<div class="order skip"><button class="del" onclick="delOrder(${i})">${t('del')}</button><b>${t('skip')}</b><div class="mut">${t('noPhone')} “${esc(o.raw.slice(0,60))}…”</div></div>`).join('');
- document.getElementById('csvBtn').classList.toggle('hidden',!ok.length);
- document.getElementById('slipBtn').classList.toggle('hidden',!ok.length);
+ $('dashMeta').textContent=T[lang].meta(shop.courier);
+ $('pasteSub').textContent=pkg==='growth'?T[lang].pasteGrowth:T[lang].pasteBasic;
+ $('pauseBtn').textContent=paused?T[lang].activate:T[lang].pause;
+ const live=orders.filter(o=>o.status!=='Returned');
+ $('sellMonth').textContent=live.reduce((s,o)=>s+total(o),0).toLocaleString('en-IN');
+ $('sellToday').textContent=taka(live.filter(o=>o.date===today).reduce((s,o)=>s+total(o),0));
+ $('ordCount').textContent=orders.length;
+ $('codDue').textContent=taka(orders.filter(o=>o.status==='Confirmed').reduce((s,o)=>s+total(o),0));
+ // product tally
+ const byP={};live.forEach(o=>{byP[o.product]=byP[o.product]||{qty:0,taka:0};byP[o.product].qty+=o.qty;byP[o.product].taka+=(o.price||0)*o.qty});
+ const rows=Object.entries(byP).sort((a,b)=>b[1].taka-a[1].taka),max=rows.length?rows[0][1].taka:1;
+ $('tally').innerHTML=rows.map(([n,v])=>`<li><span class="nm">${esc(n)} <span class="qt">× ${v.qty} ${T[lang].pcs}</span></span><span class="tk">${taka(v.taka)}</span><span class="bar"><i style="width:${Math.round(v.taka/max*100)}%"></i></span></li>`).join('');
+ // orders
+ $('orders').innerHTML=orders.length?orders.map((o,i)=>`
+  <div class="label-strip ${o.price?'':'check'}">
+   <div style="display:flex;gap:12px">${o.shot?`<img class="thumb" src="${o.shot}" alt="">`:''}<div>
+    <div class="p">${esc(o.product)} × ${o.qty}${o.option?' · '+esc(o.option):''}</div>
+    <div class="d">${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.addr)} · ${esc(o.date)} · ${esc(o.status)}</div>
+    ${o.price?'':`<span class="flag">${T[lang].check}</span>`}
+   </div></div>
+   <div class="amt">${o.price?taka(total(o)):'—'}<small>${T[lang].due} ${o.price?taka(total(o)):'—'}</small></div>
+   <div class="strip-actions">
+    ${o.price?'':`<input type="number" min="0" placeholder="${T[lang].priceSet}" id="price-${i}" style="width:150px;padding:8px 10px"><button class="btn small" onclick="setPrice(${i})">${T[lang].confirm}</button>`}
+    <a class="btn ghost small" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/88${esc(o.phone)}?text=${encodeURIComponent((lang==='bn'?'আসসালামু আলাইকুম ':'Hello ')+o.name+', '+shop.name+': '+o.product+' x'+o.qty+(o.price?', '+T[lang].due+' '+taka(total(o)):'')+'.')}">${T[lang].wa}</a>
+    <button class="btn ghost small" onclick="delOrder(${i})">${T[lang].del}</button>
+   </div>
+  </div>`).join(''):`<p style="color:var(--mut)">${T[lang].noOrders}</p>`;
+ // repeat customers (growth)
+ const byC={};orders.forEach(o=>{byC[o.phone]=byC[o.phone]||{name:o.name,n:0,taka:0};byC[o.phone].n++;if(o.status!=='Returned')byC[o.phone].taka+=total(o)});
+ const reps=Object.entries(byC).filter(([,v])=>v.n>1).sort((a,b)=>b[1].taka-a[1].taka);
+ $('repeatBody').innerHTML=`<table><tr><th>${T[lang].customer}</th><th class="r">${T[lang].orders}</th><th class="r">${T[lang].total}</th></tr>${reps.map(([ph,v])=>`<tr><td><b>${esc(v.name)}</b><br><span class="mono" style="color:var(--mut);font-size:12px">${esc(ph)}</span></td><td class="r">${v.n} ${T[lang].times}</td><td class="r"><b>${taka(v.taka)}</b></td></tr>`).join('')}</table>`;
+ // product report (growth)
+ const byR={};orders.forEach(o=>{byR[o.product]=byR[o.product]||{qty:0,taka:0,ret:0};if(o.status==='Returned')byR[o.product].ret+=o.qty;else{byR[o.product].qty+=o.qty;byR[o.product].taka+=(o.price||0)*o.qty}});
+ $('prodBody').innerHTML=`<table><tr><th>${T[lang].product}</th><th class="r">${T[lang].sold}</th><th class="r">${T[lang].returns}</th></tr>${Object.entries(byR).sort((a,b)=>b[1].taka-a[1].taka).map(([n,v])=>`<tr><td><b>${esc(n)}</b></td><td class="r">${v.qty} ${T[lang].pcs}<br><b>${taka(v.taka)}</b></td><td class="r">${v.ret} ${T[lang].pcs}</td></tr>`).join('')}</table>`;
+ $('repeatVeil').style.display=pkg==='growth'?'none':'flex';
+ $('prodVeil').style.display=pkg==='growth'?'none':'flex';
 }
-function maskPhone(p){return p.slice(0,3)+'*****'+p.slice(-3)}
-function csv(){
- const rows=[['DEMO - OrderFlow demo export - phone masked'],['Name','Phone','Address','Code','Product','Option','Note','Qty','Total','Advance','Due','Courier','Check']];
- ORDERS.filter(o=>o.valid).forEach(o=>rows.push([o.name,maskPhone(o.phone),o.address,o.code||'',o.product,o.option||'',o.note||'',o.qty,o.total,o.advance,o.due,o.courier,o.check?'CHECK PRICE/OPTION':'']));
- const text=rows.map(r=>r.map(x=>{x=String(x);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}).join(',')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));
- a.download='orderflow-DEMO-courier.csv';a.click();URL.revokeObjectURL(a.href);
-}
-function setLang(l){LANG=l;localStorage.setItem('of_lang',l);document.documentElement.lang=l;
- document.title=l==='en'?'OrderFlow Demo — Chat to Order':'OrderFlow ডেমো — চ্যাট থেকে অর্ডার';
- document.querySelectorAll('[data-bn]').forEach(el=>el.textContent=el.dataset[l]);
- document.getElementById('langEn').classList.toggle('on',l==='en');
- document.getElementById('langBn').classList.toggle('on',l==='bn');
- document.querySelectorAll('.step .num').forEach((el,i)=>el.textContent=bnNum(i+1));
- formProduct();if(ORDERS.length)render();}
-setLang(LANG);formProduct();document.getElementById('fQty').addEventListener('input',formProduct);document.getElementById('fPrice').addEventListener('input',formProduct);run();
-(function tiltLabel(){const l=document.querySelector('.label');if(!l||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches)return;
-l.addEventListener('pointermove',e=>{const r=l.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;l.style.transform=`rotate(-1.5deg) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
-l.addEventListener('pointerleave',()=>l.style.transform='rotate(-1.5deg)');})();
-</script>
-</body></html>
+function setPrice(i){const v=+$('price-'+i).value;if(v>0){orders[i].price=v;orders[i].status='Confirmed';render()}}
+function delOrder(i){orders.splice(i,1);render()}
+function copyLink(){navigator.clipboard&&navigator.clipboard.writeText('https://'+$('orderUrl').textContent);toast(T[lang].copied)}
+function togglePause(){paused=!paused;$('pausedBox').style.display=paused?'block':'none';$('custForm').style.display=paused?'none':'block';render();toast(paused?T[lang].pausedMsg:T[lang].activeMsg)}
+function shotChosen(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{shotData=r.result;$('uploadBox').innerHTML=`<img src="${shotData}" alt="">`};r.readAsDataURL(f)}
+function validPhone(p){return /^01[3-9]\d{8}$/.test(p.replace(/[\s-]/g,''))}
+function submitOrder(e){e.preventDefault();
+ if(newOrders>=5){toast(T[lang].cap);return false}
+ const phone=$('c_phone').value.replace(/[\s-]/g,'');
+ if(!validPhone(phone)){toast(T[lang].badPhone);return false}
+ const o={name:$('c_name').value.trim(),phone,addr:$('c_addr').value.trim(),product:$('c_product').value.trim(),qty:Math.max(1,+$('c_qty').value||1),option:$('c_option').value.trim(),price:+$('c_price').value||0,date:today,status:'New',shot:shotData};
+ orders.unshift(o);newOrders++;shotData='';
+ $('custForm').reset();$('uploadBox').innerHTML=`<span>${lang==='bn'?'ছবি বাছতে এখানে চাপ দিন':'Tap here to choose a photo'}</span>`;
+ $('successTxt').textContent=T[lang].success(o.product);$('successBox').classList.add('on');
+ render();return false}
+function pasteOrder(){const raw=$('pasteBox').value.trim();if(!raw)return;
+ const chunks=pkg==='growth'?raw.split(/(?=01[3-9]\d{8})/).filter(s=>s.trim()):[raw];
+ let made=0;
+ chunks.forEach(chunk=>{
+  const ph=chunk.match(/01[3-9]\d{8}/);if(!ph)return;
+  if(newOrders>=5)return;
+  const qtyM=chunk.match(/(\d+)\s*(ta|টি|টা|pcs|x)/i);
+  const parts=chunk.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
+  const name=parts.find(p=>!/\d{5,}/.test(p)&&p.length>2)||'Customer';
+  const product=parts[parts.length-1].replace(/\d+\s*(ta|টি|টা|pcs)/i,'').trim()||'Product';
+  const addr=parts.slice(1,-1).join(', ')||'Dhaka';
+  orders.unshift({name,phone:ph[0],addr,product,qty:qtyM?+qtyM[1]:1,option:'',price:0,date:today,status:'New'});
+  newOrders++;made++;
+ });
+ if(made){$('pasteBox').value='';render();toast(T[lang].pasteDone)}else toast(newOrders>=5?T[lang].cap:T[lang].pasteFail)}
+function downloadCsv(){
+ const mask=p=>p.slice(0,3)+'*****'+p.slice(-3);
+ const rows=[['DEMO - OrderFlow courier list'],['name','phone','address','product','qty','cod_due','courier'],
+  ...orders.filter(o=>o.status!=='Returned').map(o=>[o.name,mask(o.phone),o.addr,o.product,o.qty,o.price?total(o):'',shop.courier])];
+ const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='orderflow-courier-demo.csv';a.click()}
+function printSlips(){
+ const w=window.open('','_blank');if(!w)return;
+ w.document.write(`<html><head><title>Packing slips</title><style>body{font-family:sans-serif}.slip{border:2px dashed #333;padding:18px;margin:14px;position:relative;page-break-inside:avoid}.wm{position:absolute;right:14px;top:10px;color:#b3402a;border:2px solid #b3402a;padding:2px 10px;font-weight:800;transform:rotate(-4deg)}</style></head><body>`+
+ orders.filter(o=>o.status!=='Returned').map(o=>`<div class="slip"><span class="wm">DEMO</span><h2>${esc(shop.name)}</h2><p><b>${esc(o.name)}</b> · ${esc(o.phone)}<br>${esc(o.addr)}</p><p>${esc(o.product)} × ${o.qty}${o.option?' · '+esc(o.option):''}</p><p><b>COD due: ${o.price?taka(total(o)):'price to confirm'}</b> · ${esc(shop.courier)}</p></div>`).join('')+'</body></html>');
+ w.document.close();w.focus();w.print()}
+render();
+const q=new URLSearchParams(location.search);if(q.get('lang')==='en')setLang('en');if(q.get('pkg')==='growth')setPkg('growth');if(['login','dash','cust'].includes(q.get('view')))show(q.get('view'));
+</script></body></html>
