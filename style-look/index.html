@@ -269,7 +269,7 @@ applyLang();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 /* hero gold rings + particles */
-const cv=$("#rings"),ctx=cv.getContext("2d");let W,H,mx=.5,my=.5,t=0;
+const cv=$("#rings");if(cv){const ctx=cv.getContext("2d");let W,H,mx=.5,my=.5,t=0;
 function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}size();addEventListener("resize",size);
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
 const dots=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.0006+.0002}));
@@ -278,7 +278,7 @@ for(let i=0;i<4;i++){ctx.beginPath();ctx.strokeStyle=`rgba(212,175,55,${.34-i*.0
 ctx.ellipse(W*.78+(mx-.5)*36,H*.42+(my-.5)*26,120+i*64+Math.sin(t+i)*10,190+i*92+Math.cos(t+i)*12,-.35,0,Math.PI*2);ctx.stroke()}
 dots.forEach(d=>{d.y-=d.s;if(d.y<0)d.y=1;ctx.beginPath();ctx.fillStyle="rgba(240,210,122,.75)";
 ctx.arc(d.x*W+(mx-.5)*18,d.y*H,d.r,0,7);ctx.fill()});
-requestAnimationFrame(draw)})();
+requestAnimationFrame(draw)})();}
 </script>
 <script>
 (function(){var c=document.getElementById('bg3d'),gl=c.getContext('webgl');if(!gl)return;
@@ -304,5 +304,68 @@ function rs(){c.width=innerWidth*Math.min(devicePixelRatio,1.5);c.height=innerHe
 var t0=performance.now();(function loop(n){mx+=(tx-mx)*.05;my+=(ty-my)*.05;
 gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(n-t0)/1000);gl.uniform2f(uM,mx,my);
 gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop)})(t0)})();
+</script>
+
+<script>
+/* Mobile 3D motion: touch + gyroscope + idle/scroll fallback (ASH, 23 Dec) */
+(function(){
+"use strict";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var tx=0,ty=0,cx=0,cy=0,lastInput=0,gyroOn=false,touching=false,baseG=null,baseB=null,lastSend=0,lastX=99,lastY=99;
+function now(){return performance.now()}
+function setTarget(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));lastInput=now()}
+/* Touch drag (passive: scroll block hobe na) */
+addEventListener("touchstart",function(e){touching=true;var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
+addEventListener("touchmove",function(e){var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
+addEventListener("touchend",function(){touching=false},{passive:true});
+addEventListener("touchcancel",function(){touching=false},{passive:true});
+/* Gyroscope: phone tilt */
+function onGyro(e){
+  if(e.gamma===null||e.beta===null)return;
+  if(baseG===null){baseG=e.gamma;baseB=e.beta}
+  /* baseline dhire dhire adapt, jate dhore rakha angle e atke na thake */
+  baseG+=(e.gamma-baseG)*0.002;baseB+=(e.beta-baseB)*0.002;
+  setTarget((e.gamma-baseG)/22,-(e.beta-baseB)/22);
+}
+function startGyro(){if(gyroOn)return;gyroOn=true;addEventListener("deviceorientation",onGyro)}
+var needsPerm=typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function";
+if(typeof DeviceOrientationEvent!=="undefined"&&!needsPerm)startGyro();
+if(needsPerm){
+  /* iOS: choto elegant pill, tap e permission */
+  var btn=document.createElement("button");
+  btn.textContent="✦ 3D Motion";
+  btn.setAttribute("aria-label","Enable 3D motion");
+  btn.style.cssText="position:fixed;right:16px;bottom:16px;z-index:90;padding:10px 16px;border-radius:999px;border:1px solid rgba(243,217,139,.55);background:rgba(5,35,28,.72);color:#f3d98b;font:700 12px Manrope,sans-serif;letter-spacing:.06em;backdrop-filter:blur(8px);cursor:pointer";
+  btn.onclick=function(){
+    DeviceOrientationEvent.requestPermission().then(function(r){
+      if(r==="granted")startGyro();
+      btn.remove();
+    }).catch(function(){btn.remove()});
+  };
+  document.body.appendChild(btn);
+  setTimeout(function(){if(btn.parentNode)btn.remove()},15000);
+}
+/* Main loop: smooth + idle/scroll fallback, existing pointermove handlers ke feed kore */
+function frame(t){
+  requestAnimationFrame(frame);
+  if(document.hidden)return;
+  var idle=now()-lastInput>2500&&!touching;
+  if(idle){
+    var s=t/1000,scrollP=Math.min(scrollY/innerHeight,1);
+    tx=Math.sin(s*0.45)*0.38;
+    ty=Math.cos(s*0.34)*0.26-scrollP*0.35;
+  }
+  cx+=(tx-cx)*0.06;cy+=(ty-cy)*0.06;
+  if(t-lastSend<33)return;
+  if(Math.abs(cx-lastX)<0.003&&Math.abs(cy-lastY)<0.003)return;
+  lastSend=t;lastX=cx;lastY=cy;
+  var ev;
+  try{ev=new PointerEvent("pointermove",{clientX:(cx+1)/2*innerWidth,clientY:(1-cy)/2*innerHeight,bubbles:true})}
+  catch(e){ev=document.createEvent("MouseEvents");ev.initMouseEvent("pointermove",true,false,window,0,0,0,(cx+1)/2*innerWidth,(1-cy)/2*innerHeight,false,false,false,false,0,null)}
+  dispatchEvent(ev);
+}
+requestAnimationFrame(frame);
+window.__slMotion={touch:true,gyro:function(){return gyroOn}};
+})();
 </script>
 </body></html>
