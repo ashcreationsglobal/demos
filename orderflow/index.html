@@ -366,7 +366,7 @@ function render(){
    <div style="display:flex;gap:12px">${o.shot?`<img class="thumb" src="${o.shot}" alt="">`:''}<div>
     <div class="p">${esc(o.product)} × ${o.qty}${o.option?' · '+esc(o.option):''}</div>
     <div class="d">${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.addr)} · ${esc(o.date)} · ${esc(o.status)}</div>
-    ${o.price?'':`<span class="flag">${T[lang].check}</span>`}
+    ${o.price?'':`<span class="flag">${T[lang].check}</span>`}${o.check?` <span class="flag">${esc(o.check)}</span>`:''}
    </div></div>
    <div class="amt">${o.price?taka(total(o)):'—'}<small>${T[lang].due} ${o.price?taka(total(o)):'—'}</small></div>
    <div class="strip-actions">
@@ -400,20 +400,48 @@ function submitOrder(e){e.preventDefault();
  $('custForm').reset();$('uploadBox').innerHTML=`<span>${lang==='bn'?'ছবি বাছতে এখানে চাপ দিন':'Tap here to choose a photo'}</span>`;
  $('successTxt').textContent=T[lang].success(o.product);$('successBox').classList.add('on');
  render();return false}
+const ADDR_W=['house','road','block','sector','flat','holding','village','para','bari','lane','avenue'];
+const CITY_W=['dhaka','chattogram','chittagong','sylhet','khulna','rajshahi','barishal','cumilla','gazipur','narayanganj','mymensingh','rangpur','bogura','jessore','tangail','savar','keraniganj','mirpur','uttara','dhanmondi','gulshan','banani','mohammadpur','badda','rampura','jatrabari','motijheel','farmgate','khilgaon','shyamoli','pallabi'];
+function bnD(s){return String(s||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d))}
+function unglue(s){s=bnD(s).replace(/([a-z\u0980-\u09FF])([A-Z])/g,'$1 $2').replace(/([A-Za-z\u0980-\u09FF])(\d)/g,'$1 $2').replace(/(\d)([A-Za-z\u0980-\u09FF])/g,'$1 $2');
+ [...ADDR_W,...CITY_W].sort((a,b)=>b.length-a.length).forEach(w=>{s=s.replace(new RegExp('(?<=[A-Za-z])('+w+')(?=[A-Za-z0-9 ]|$)','gi'),' $1').replace(new RegExp('\\b('+w+')(?=[A-Za-z])','gi'),'$1 ')});
+ return s.replace(/\s+/g,' ').replace(/^[\s:.,|-]+|[\s:.,|-]+$/g,'')}
+function parsePaste(chunk){const t=bnD(chunk);
+ const m=t.match(/(?:\+?880|0)1[3-9]\d{8}/)||t.match(/(?:\+?880|0)[\s-]?1[3-9](?:[\s-]?\d){8}/);if(!m)return null;
+ let digits=m[0].replace(/\D/g,'');const phone=digits.startsWith('880')?'0'+digits.slice(3):digits;
+ const checks=[];let after=t.slice(m.index+m[0].length);
+ const extra=after.match(/^\d+/);if(extra){checks.push((lang==='bn'?'চেক করুন: নম্বরের পরের সংখ্যা ':'CHECK extra number ')+extra[0]);after=after.slice(extra[0].length)}
+ let b=unglue(t.slice(0,m.index).replace(/\b(name|naam|nam|customer|phone|mobile|number|amar|my|is|hello|hi|assalamu|alaikum|apu|vai|bhai)\b\s*[:\-]?/gi,' ')).replace(/[^A-Za-z\u0980-\u09FF .]/g,' ');
+ const words=b.split(/\s+/).filter(w=>w.length>1);let name=words.slice(-3).join(' ');
+ if(name&&name===name.toLowerCase())name=name.replace(/\b\w/g,c=>c.toUpperCase());
+ let a=unglue(after),qty=1;const qm=a.match(/\b(\d{1,3})\s*(?:ta|ti|pcs|pieces?|টি|টা)\b/i);
+ if(qm){qty=Math.max(1,+qm[1]);a=(a.slice(0,qm.index)+' '+a.slice(qm.index+qm[0].length)).replace(/\s+/g,' ').trim()}
+ a=a.replace(/\b(product|item|order|address|thikana|ঠিকানা|পণ্য)\s*[:\-]/gi,' ').replace(/\s+/g,' ').trim();
+ const tokens=a?a.split(' '):[],low=tokens.map(x=>x.toLowerCase().replace(/[,.]/g,''));
+ const ai=low.findIndex(x=>ADDR_W.includes(x));let addr='',product='';
+ if(ai<0){let i=0;while(i<tokens.length&&(CITY_W.includes(low[i])||low[i]==='sadar'))i++;
+  if(i>0&&i<tokens.length){addr=tokens.slice(0,i).join(' ');product=tokens.slice(i).join(' ')}
+  else{const ci=low.findIndex(x=>CITY_W.includes(x));
+   if(ci>0&&/(bazar|para|mor|bari)$/.test(low[ci-1])&&ci+1<tokens.length){addr=tokens.slice(ci-1,ci+1).join(' ');product=tokens.slice(ci+1).join(' ')}
+   else{product=a;if(a&&!low.some(x=>CITY_W.includes(x)))checks.push(lang==='bn'?'চেক করুন: ঠিকানা নেই':'CHECK address missing')}}}
+ else{if(ai>0)product=tokens.slice(0,ai).join(' ');let i=ai;const at=[];
+  while(i<tokens.length){const x=low[i];at.push(tokens[i]);i++;
+   if(ADDR_W.includes(x)){if(i<tokens.length&&( /^\d+$/.test(tokens[i])||!ADDR_W.includes(low[i]))){at.push(tokens[i]);i++}continue}
+   if(CITY_W.includes(x)){while(i<tokens.length&&CITY_W.includes(low[i])){at.push(tokens[i]);i++}break}
+   if(i<tokens.length&&!ADDR_W.includes(low[i])&&!CITY_W.includes(low[i])&&!/^\d+$/.test(tokens[i]))break}
+  addr=at.join(' ');
+  if(product&&product.split(' ').every(x=>CITY_W.includes(x.toLowerCase()))){addr=product+' '+addr;product=''}
+  const rest=tokens.slice(i).join(' ');if(rest)product=(product?product+' ':'')+rest}
+ product=product.replace(/\b(lagbe|chai|nibo|want)\b/gi,' ').replace(/\s+/g,' ').trim();
+ if(!name){name='Customer';checks.push(lang==='bn'?'চেক করুন: নাম নেই':'CHECK name missing')}
+ if(!product){product='Product';checks.push(lang==='bn'?'চেক করুন: প্রোডাক্ট':'CHECK product')}
+ return{name,phone,addr:(addr||'—').replace(/[,.\s]+$/,''),product,qty,check:checks.join(' · ')}}
 function pasteOrder(){const raw=$('pasteBox').value.trim();if(!raw)return;
- const chunks=pkg==='growth'?raw.split(/(?=01[3-9]\d{8})/).filter(s=>s.trim()):[raw];
+ const lines=raw.split(/\n/).map(s=>s.trim()).filter(Boolean);
+ const chunks=pkg==='growth'?(lines.length>1&&lines.every(l=>/(?:\+?880|0)1[3-9]/.test(bnD(l)))?lines:raw.split(/(?=(?:\+?880|0)1[3-9]\d{8})/).filter(s=>s.trim())):[raw];
  let made=0;
- chunks.forEach(chunk=>{
-  const ph=chunk.match(/01[3-9]\d{8}/);if(!ph)return;
-  if(newOrders>=5)return;
-  const qtyM=chunk.match(/(\d+)\s*(ta|টি|টা|pcs|x)/i);
-  const parts=chunk.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
-  const name=parts.find(p=>!/\d{5,}/.test(p)&&p.length>2)||'Customer';
-  const product=parts[parts.length-1].replace(/\d+\s*(ta|টি|টা|pcs)/i,'').trim()||'Product';
-  const addr=parts.slice(1,-1).join(', ')||'Dhaka';
-  orders.unshift({name,phone:ph[0],addr,product,qty:qtyM?+qtyM[1]:1,option:'',price:0,date:today,status:'New'});
-  newOrders++;made++;
- });
+ chunks.forEach(chunk=>{if(newOrders>=5)return;const o=parsePaste(chunk);if(!o)return;
+  orders.unshift({...o,option:'',price:0,date:today,status:'New'});newOrders++;made++});
  if(made){$('pasteBox').value='';render();toast(T[lang].pasteDone)}else toast(newOrders>=5?T[lang].cap:T[lang].pasteFail)}
 function downloadCsv(){
  const mask=p=>p.slice(0,3)+'*****'+p.slice(-3);
