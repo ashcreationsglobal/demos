@@ -99,6 +99,21 @@ body:after{content:"DEMO — OrderFlow";position:fixed;inset:38% 0 auto;text-ali
 <div class="mut">Cotton Kurti × 2 · Pathao</div><div class="due" data-bn="বাকি ৳১,৮৭০" data-en="Due ৳1,870">বাকি ৳১,৮৭০</div><div class="bar"></div></div>
 </div></header>
 <div class="wrap">
+
+<div class="card noprint" id="setupCard"><h2 data-bn="শুরু করা: Gmail সাইনআপ → দোকানের তথ্য → দোকান রেডি" data-en="Start: Gmail signup → shop info → shop ready">শুরু করা: Gmail সাইনআপ → দোকানের তথ্য → দোকান রেডি</h2>
+<p class="mut" data-bn="কারো জন্য অপেক্ষা নেই। Gmail দিয়ে সাইনআপ করেই নিজের দোকানের সব তথ্য দিয়ে চালু করুন। নিচে ডেমোতে করে দেখুন।" data-en="No waiting for anyone. Sign up with Gmail, enter your shop info, start. Try it in this demo.">কারো জন্য অপেক্ষা নেই। Gmail দিয়ে সাইনআপ করেই নিজের দোকানের সব তথ্য দিয়ে চালু করুন। নিচে ডেমোতে করে দেখুন।</p>
+<div class="fgrid">
+<label><span data-bn="Gmail" data-en="Gmail">Gmail</span><input id="suGmail" placeholder="yourshop@gmail.com" autocomplete="email"></label>
+<label><span data-bn="দোকানের নাম" data-en="Shop name">দোকানের নাম</span><input id="suShop" placeholder="Rina Fashion"></label>
+<label><span data-bn="দোকানের মোবাইল / WhatsApp" data-en="Shop mobile / WhatsApp">দোকানের মোবাইল / WhatsApp</span><input id="suPhone" placeholder="01712345678" inputmode="tel"></label>
+<label><span data-bn="bKash নম্বর" data-en="bKash number">bKash নম্বর</span><input id="suBkash" placeholder="01712345678" inputmode="tel"></label>
+<label class="full"><span data-bn="দোকানের ঠিকানা" data-en="Shop address">দোকানের ঠিকানা</span><input id="suAddress" placeholder="Mirpur 10, Dhaka"></label>
+<label><span data-bn="কুরিয়ার (ঢাকার ভিতরে)" data-en="Courier (inside Dhaka)">কুরিয়ার (ঢাকার ভিতরে)</span><input id="suCourier" value="Pathao"></label>
+<label><span data-bn="ডেলিভারি চার্জ ভিতরে/বাইরে (৳)" data-en="Delivery charge in/out (৳)">ডেলিভারি চার্জ ভিতরে/বাইরে (৳)</span><input id="suCharge" value="70 / 130"></label>
+<label class="full"><span data-bn="প্রোডাক্ট (কোড | নাম | দাম | কালার | সাইজ)" data-en="Product (code | name | price | colours | sizes)">প্রোডাক্ট (কোড | নাম | দাম | কালার | সাইজ)</span><input id="suProduct" value="D-102 | Cotton Kurti | 950 | lal,kalo,nil | M,L,XL"></label>
+</div>
+<div class="row"><button class="act" onclick="demoSignup()" data-bn="Gmail দিয়ে সাইনআপ করে দোকান চালু করুন (ডেমো)" data-en="Sign up with Gmail and start my shop (demo)">Gmail দিয়ে সাইনআপ করে দোকান চালু করুন (ডেমো)</button></div>
+<p class="mut" id="suMsg" role="status"></p></div>
 <div class="card"><h2 data-bn="কোন প্যাকেজে কী পাবেন — নিজে দেখুন" data-en="See what each package gives you">কোন প্যাকেজে কী পাবেন — নিজে দেখুন</h2>
 <div class="pkg">
 <button id="pkgBasic" onclick="setPkg('basic')"><b>Basic</b> <span class="price" data-bn="৳৫৯৯/মাস" data-en="৳599/month">৳৫৯৯/মাস</span>
@@ -244,6 +259,18 @@ function formOrder(){
  F_SHOT='';document.getElementById('fShot').value='';
  msg.textContent=LANG==='bn'?'অর্ডার হয়ে গেছে — নিচে অর্ডার কার্ড দেখুন, স্লিপ প্রিন্ট আর CSV দুটোই চলবে।':'Order placed — see the order card below; slip print and CSV both work.';
  render();document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function demoSignup(){
+ const gmail=document.getElementById('suGmail').value.trim().toLowerCase();
+ const shop=document.getElementById('suShop').value.trim();
+ const msg=document.getElementById('suMsg');
+ if(!/^[^@\s]+@gmail\.com$/.test(gmail)){msg.textContent=LANG==='bn'?'সঠিক Gmail দিন (name@gmail.com)।':'Enter a valid Gmail (name@gmail.com).';return}
+ if(!shop){msg.textContent=LANG==='bn'?'দোকানের নাম দিন।':'Enter your shop name.';return}
+ const slug=shop.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'your-shop';
+ msg.innerHTML=(LANG==='bn'
+  ?'✅ ডেমো: <b>'+esc(shop)+'</b> চালু হয়ে গেছে। আপনার অর্ডার ফর্ম লিংক: <b>orderflow.app/order/'+slug+'</b> — কাস্টমারকে এই লিংক পাঠালেই নিচের ফর্মে অর্ডার আসবে। পুরো সিস্টেমে Gmail সাইনআপের পরপরই আসল লিংক তৈরি হয়, অপেক্ষা নেই।'
+  :'✅ Demo: <b>'+esc(shop)+'</b> is live. Your order form link: <b>orderflow.app/order/'+slug+'</b> — send it to customers and orders arrive in the form below. In the full system the real link is created right after Gmail signup, no waiting.');
+ document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function runsToday(){try{const r=JSON.parse(localStorage.getItem('of_demo_runs')||'{}');
  return r.date===new Date().toDateString()?r.count:0}catch(e){return 0}}
