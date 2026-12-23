@@ -369,7 +369,7 @@ function render(){
  // orders
  $('orders').innerHTML=orders.length?orders.map((o,i)=>`
   <div class="label-strip ${o.price?'':'check'}">
-   <div style="display:flex;gap:12px">${o.shot?`<img class="thumb" src="${o.shot}" alt="">`:''}<div>
+   <div style="display:flex;gap:12px">${o.shot?`<img decoding="async" class="thumb" src="${o.shot}" alt="">`:''}<div>
     <div class="p">${esc(o.product)} × ${o.qty}${o.option?' · '+esc(o.option):''}</div>
     <div class="d">${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.addr)} · ${esc(o.date)} · ${esc(o.status)}</div>
     ${o.price?'':`<span class="flag">${T[lang].check}</span>`}${o.check?` <span class="flag">${esc(o.check)}</span>`:''}
@@ -395,7 +395,7 @@ function setPrice(i){const v=+$('price-'+i).value;if(v>0){orders[i].price=v;orde
 function delOrder(i){orders.splice(i,1);render()}
 function copyLink(){navigator.clipboard&&navigator.clipboard.writeText('https://'+$('orderUrl').textContent);toast(T[lang].copied)}
 function togglePause(){paused=!paused;$('pausedBox').style.display=paused?'block':'none';$('custForm').style.display=paused?'none':'block';render();toast(paused?T[lang].pausedMsg:T[lang].activeMsg)}
-function shotChosen(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{shotData=r.result;$('uploadBox').innerHTML=`<img src="${shotData}" alt="">`};r.readAsDataURL(f)}
+function shotChosen(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{shotData=r.result;$('uploadBox').innerHTML=`<img loading="lazy" decoding="async" src="${shotData}" alt="">`};r.readAsDataURL(f)}
 function validPhone(p){return /^01[3-9]\d{8}$/.test(p.replace(/[\s-]/g,''))}
 function submitOrder(e){e.preventDefault();
  if(newOrders>=5){toast(T[lang].cap);return false}
