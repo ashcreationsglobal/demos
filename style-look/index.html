@@ -334,23 +334,36 @@ function onGyro(e){
   baseG+=(e.gamma-baseG)*0.002;baseB+=(e.beta-baseB)*0.002;
   setTarget((e.gamma-baseG)/22,-(e.beta-baseB)/22);
 }
-function startGyro(){if(gyroOn)return;gyroOn=true;addEventListener("deviceorientation",onGyro)}
-var needsPerm=typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function";
-if(typeof DeviceOrientationEvent!=="undefined"&&!needsPerm)startGyro();
-if(needsPerm){
-  /* iOS: choto elegant pill, tap e permission */
-  var btn=document.createElement("button");
+var gyroSeen=false,btn=null;
+function startGyro(){if(gyroOn)return;gyroOn=true;addEventListener("deviceorientation",function(e){
+  if(e.gamma!==null&&e.beta!==null){gyroSeen=true;if(btn&&btn.parentNode)btn.remove()}
+  onGyro(e);
+})}
+var hasGyro=typeof DeviceOrientationEvent!=="undefined";
+var needsPerm=hasGyro&&typeof DeviceOrientationEvent.requestPermission==="function";
+var isTouch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+if(hasGyro&&!needsPerm)startGyro(); /* purano iOS/Android: permission charai */
+if(isTouch){
+  /* Sob touch phone e pill: motion sotti kaj korle nije sore jabe.
+     Age sudhu iOS13+ e dekhato + 15s e gayeb, tai 6s e dekha jaito na. */
+  btn=document.createElement("button");
   btn.textContent="✦ 3D Motion";
   btn.setAttribute("aria-label","Enable 3D motion");
-  btn.style.cssText="position:fixed;right:16px;bottom:16px;z-index:90;padding:10px 16px;border-radius:999px;border:1px solid rgba(243,217,139,.55);background:rgba(5,35,28,.72);color:#f3d98b;font:700 12px Manrope,sans-serif;letter-spacing:.06em;backdrop-filter:blur(8px);cursor:pointer";
+  btn.style.cssText="position:fixed;right:16px;bottom:16px;z-index:90;padding:10px 16px;border-radius:999px;border:1px solid rgba(243,217,139,.55);background:rgba(5,35,28,.72);color:#f3d98b;font:700 12px Manrope,sans-serif;letter-spacing:.06em;backdrop-filter:blur(8px);cursor:pointer;-webkit-tap-highlight-color:transparent";
   btn.onclick=function(){
-    DeviceOrientationEvent.requestPermission().then(function(r){
-      if(r==="granted")startGyro();
-      btn.remove();
-    }).catch(function(){btn.remove()});
+    function check(){setTimeout(function(){
+      if(!gyroSeen&&btn.parentNode)btn.textContent="✦ Settings → Safari → Motion ON";
+    },1800)}
+    if(needsPerm){
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if(r==="granted"){startGyro();check()}
+        else btn.textContent="✦ Settings → Safari → Motion ON";
+      }).catch(function(){startGyro();check()});
+    }else{startGyro();check()}
   };
   document.body.appendChild(btn);
-  setTimeout(function(){if(btn.parentNode)btn.remove()},15000);
+  /* gyro nije thekei cholle pill dorkar nai */
+  setTimeout(function(){if(gyroSeen&&btn.parentNode)btn.remove()},2500);
 }
 /* Main loop: smooth + idle/scroll fallback, existing pointermove handlers ke feed kore */
 function frame(t){
