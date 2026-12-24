@@ -106,7 +106,7 @@ h2{font-size:clamp(32px,4.6vw,52px)!important;line-height:1.08!important}
 .navin .btn{min-height:46px;padding:12px 22px!important}
 .card{backdrop-filter:blur(14px);transform-style:preserve-3d}
 .hero{perspective:1200px;overflow:hidden}
-.arch{position:absolute;right:4%;top:8%;width:min(340px,42vw);aspect-ratio:.62;border:2px solid rgba(243,217,139,.65);border-radius:999px 999px 18px 18px;background:linear-gradient(160deg,rgba(243,217,139,.20),rgba(20,83,45,.12) 45%,rgba(0,0,0,.35));box-shadow:0 40px 90px #0009,inset 0 0 60px rgba(243,217,139,.18);transform:rotateY(-14deg) rotateX(4deg);transform-style:preserve-3d;pointer-events:none}
+.arch{position:absolute;right:4%;top:8%;width:min(340px,42vw);aspect-ratio:.62;border:2px solid rgba(243,217,139,.65);border-radius:999px 999px 18px 18px;background:linear-gradient(160deg,rgba(243,217,139,.20),rgba(20,83,45,.12) 45%,rgba(0,0,0,.35));box-shadow:0 40px 90px #0009,inset 0 0 60px rgba(243,217,139,.18);transform:rotateY(-14deg) rotateX(4deg);transform-style:preserve-3d;pointer-events:none;will-change:transform;transition:none}
 .arch:before,.arch:after{content:"";position:absolute;border:1px solid rgba(243,217,139,.35);border-radius:inherit;inset:14px;transform:translateZ(28px)}
 .arch:after{inset:30px;transform:translateZ(52px);background:radial-gradient(circle at 50% 18%,rgba(255,236,170,.75),transparent 34%)}
 @media(max-width:760px){.navin .btn{display:none!important}.logo{font-size:12px!important}.lang{margin-left:auto}.hero h1{font-size:33px!important;line-height:1.12!important}.hero p{font-size:14.5px!important}.cta{display:flex;gap:10px}.cta .btn{white-space:nowrap;font-size:14px!important;padding:14px 12px!important}.arch{opacity:.45;right:-16%}.cta .btn{flex:1}.btn{padding:15px 20px!important}}
@@ -253,7 +253,7 @@ function renderBranches(){$("#branchGrid").innerHTML=BRANCHES.map(b=>`<article c
 <div class="row"><a class="call" href="tel:+88${b.phone.replace(/-/g,"")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>${lang==="bn"?"কল করুন":"Call Now"}</span></a>
 <a class="wa" target="_blank" rel="noopener" href="${wa(b,(lang==="bn"?"আসসালামু আলাইকুম, আমি ":"Assalamu alaikum, I want to book at ")+(lang==="bn"?b.bn:b.name)+(lang==="bn"?" ব্রাঞ্চে বুকিং দিতে চাই।":" branch."))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.3-2.8 2C10.5 15.7 7.3 12.5 6.5 8.8 6.2 7.3 7 6.3 8.5 6L9.5 8.5z" stroke-width="1.3"/></svg><span>${lang==="bn"?"WhatsApp বুকিং":"Book via WhatsApp"}</span></a></div></article>`).join("");
 document.querySelectorAll(".branch").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-c.style.transform=`rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
+c.style.transform=`rotateY(${(x-.5)*6}deg) rotateX(${(.5-y)*6}deg)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
 c.addEventListener("pointerleave",()=>c.style.transform="")});
 $("#fBranch").innerHTML=BRANCHES.map((b,i)=>`<option value="${i}">${lang==="bn"?b.bn:b.name}</option>`).join("");
 $("#footBranches").innerHTML=BRANCHES.map(b=>`<div>${lang==="bn"?b.bn:b.name} · ${b.phone}</div>`).join("");}
@@ -271,9 +271,9 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 /* hero gold rings + particles */
 const cv=$("#rings");if(cv){const ctx=cv.getContext("2d");let W,H,mx=.5,my=.5,t=0;
 function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}size();addEventListener("resize",size);
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+/* smoothed motion theke pore, raw pointermove na */
 const dots=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.0006+.0002}));
-(function draw(){t+=.008;ctx.clearRect(0,0,W,H);
+(function draw(){t+=.008;if(window.__slCX!==undefined){mx=(window.__slCX+1)/2;my=(1-window.__slCY)/2}ctx.clearRect(0,0,W,H);
 for(let i=0;i<4;i++){ctx.beginPath();ctx.strokeStyle=`rgba(212,175,55,${.34-i*.07})`;ctx.lineWidth=1.4;
 ctx.ellipse(W*.78+(mx-.5)*36,H*.42+(my-.5)*26,120+i*64+Math.sin(t+i)*10,190+i*92+Math.cos(t+i)*12,-.35,0,Math.PI*2);ctx.stroke()}
 dots.forEach(d=>{d.y-=d.s;if(d.y<0)d.y=1;ctx.beginPath();ctx.fillStyle="rgba(240,210,122,.75)";
@@ -298,10 +298,9 @@ var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachS
 var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
 var uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t'),uM=gl.getUniformLocation(pr,'m'),mx=0,my=0,tx=0,ty=0;
-addEventListener('pointermove',function(e){tx=e.clientX/innerWidth*2-1;ty=-(e.clientY/innerHeight*2-1);
-var a=document.getElementById('arch');if(a)a.style.transform='rotateY('+(-14+tx*10)+'deg) rotateX('+(4-ty*6)+'deg) translateZ(0)'});
+/* arch + bg ekhon single damped controller theke chole (nicher script) */
 function rs(){c.width=innerWidth*Math.min(devicePixelRatio,1.5);c.height=innerHeight*Math.min(devicePixelRatio,1.5);gl.viewport(0,0,c.width,c.height)}addEventListener('resize',rs);rs();
-var t0=performance.now();(function loop(n){mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+var t0=performance.now();(function loop(n){tx=window.__slCX||0;ty=window.__slCY||0;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
 gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(n-t0)/1000);gl.uniform2f(uM,mx,my);
 gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop)})(t0)})();
 </script>
@@ -313,7 +312,15 @@ gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop)})(t0)})();
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var tx=0,ty=0,cx=0,cy=0,lastInput=0,gyroOn=false,touching=false,baseG=null,baseB=null,lastSend=0,lastX=99,lastY=99;
 function now(){return performance.now()}
-function setTarget(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));lastInput=now()}
+function setTarget(x,y){x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
+if(Math.abs(x)<0.04)x=0;if(Math.abs(y)<0.04)y=0; /* center deadzone */
+if(Math.abs(x-tx)<0.004&&Math.abs(y-ty)<0.004)return; /* tiny jitter ignore */
+tx=x;ty=y;lastInput=now()}
+/* Mouse: sudhu target set, transform loop e damped */
+var lastPX=-99,lastPY=-99;
+addEventListener("pointermove",function(e){if(e.pointerType&&e.pointerType!=="mouse")return;
+if(Math.abs(e.clientX-lastPX)<2&&Math.abs(e.clientY-lastPY)<2)return;lastPX=e.clientX;lastPY=e.clientY;
+setTarget(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true});
 /* Touch drag (passive: scroll block hobe na) */
 addEventListener("touchstart",function(e){touching=true;var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
 addEventListener("touchmove",function(e){var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
@@ -348,21 +355,18 @@ if(needsPerm){
 /* Main loop: smooth + idle/scroll fallback, existing pointermove handlers ke feed kore */
 function frame(t){
   requestAnimationFrame(frame);
-  if(document.hidden)return;
+  /* rAF hidden tab e nijei theme, alada check lagbe na */
   var idle=now()-lastInput>2500&&!touching;
   if(idle){
     var s=t/1000,scrollP=Math.min(scrollY/innerHeight,1);
     tx=Math.sin(s*0.45)*0.38;
     ty=Math.cos(s*0.34)*0.26-scrollP*0.35;
   }
-  cx+=(tx-cx)*0.06;cy+=(ty-cy)*0.06;
-  if(t-lastSend<33)return;
-  if(Math.abs(cx-lastX)<0.003&&Math.abs(cy-lastY)<0.003)return;
-  lastSend=t;lastX=cx;lastY=cy;
-  var ev;
-  try{ev=new PointerEvent("pointermove",{clientX:(cx+1)/2*innerWidth,clientY:(1-cy)/2*innerHeight,bubbles:true})}
-  catch(e){ev=document.createEvent("MouseEvents");ev.initMouseEvent("pointermove",true,false,window,0,0,0,(cx+1)/2*innerWidth,(1-cy)/2*innerHeight,false,false,false,false,0,null)}
-  dispatchEvent(ev);
+  cx+=(tx-cx)*0.06;cy+=(ty-cy)*0.06; /* damping: smooth, shake nai */
+  if(Math.abs(tx-cx)<0.0005)cx=tx;if(Math.abs(ty-cy)<0.0005)cy=ty;
+  window.__slCX=cx;window.__slCY=cy;
+  var a=document.getElementById("arch");
+  if(a)a.style.transform="translate3d(0,0,0) rotateY("+(-14+cx*5).toFixed(3)+"deg) rotateX("+(4-cy*3).toFixed(3)+"deg)";
 }
 requestAnimationFrame(frame);
 window.__slMotion={touch:true,gyro:function(){return gyroOn}};
