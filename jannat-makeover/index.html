@@ -104,15 +104,33 @@ details p{color:#d9c48d;line-height:1.75;margin-top:12px;max-width:720px}
 .steps{grid-template-columns:1fr}.book .cols{grid-template-columns:1fr}
 h1{font-size:clamp(42px,12.5vw,60px)}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Jannat hero: centered bridal composition, alada Style&Look theke */
+.logo .mark.wing{width:54px;height:40px;border:0;border-radius:0;background:none;box-shadow:none}
+.logo .mark.wing svg{width:54px;height:34px}
+.hero{flex-direction:column;justify-content:center;text-align:center;padding-top:150px}
+.hero .wrap{max-width:900px}
+.hero h1{max-width:none;margin:auto}
+.hero p.lead{margin:26px auto 34px}
+.hero .cta{justify-content:center}
+.arch{display:none}
+.medallion{width:150px;height:150px;margin:0 auto 30px;border:1.5px solid rgba(242,208,107,.75);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(242,208,107,.28),rgba(10,7,3,.85) 70%);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 40px rgba(212,175,55,.25);position:relative;z-index:2}
+.medallion svg{width:104px;height:66px}
+.medallion:before{content:"";position:absolute;inset:10px;border:1px dashed rgba(242,208,107,.45);border-radius:50%}
+.curtain{position:absolute;top:0;bottom:0;width:120px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(212,175,55,.16) 0 2px,transparent 2px 18px);mask-image:linear-gradient(#000,transparent 85%)}
+.curtain.l{left:0}.curtain.r{right:0;transform:scaleX(-1)}
+.hero .demonote{margin-top:26px}
+@media(max-width:820px){.curtain{width:52px}.medallion{width:118px;height:118px}.medallion svg{width:82px}}
 </style></head><body>
 <canvas id="bg3d"></canvas><div class="grain"></div>
-<nav><div class="logo"><span class="mark">J</span><span>Jannat <b>Makeover</b></span></div>
+<nav><div class="logo"><span class="mark wing"><svg viewBox="0 0 64 40" fill="none" stroke="#f2d06b" stroke-width="2.4" stroke-linecap="round"><path d="M32 30 C22 28 12 20 6 6 C16 10 26 18 32 26 C38 18 48 10 58 6 C52 20 42 28 32 30Z"/><path d="M14 32 C22 35 42 35 50 32"/></svg></span><span>Jannat <b>Makeover</b></span></div>
 <div class="navlinks"><a href="#about" data-en="About" data-bn="সম্পর্কে"></a><a href="#services" data-en="Services" data-bn="সার্ভিস"></a><a href="#price" data-en="Price" data-bn="দাম"></a><a href="#gallery" data-en="Gallery" data-bn="গ্যালারি"></a><a href="#book" data-en="Booking" data-bn="বুকিং"></a>
 <span class="lang"><button id="en" class="on" onclick="setLang('en')">EN</button><button id="bn" onclick="setLang('bn')">বাংলা</button></span>
 <a class="bookbtn" href="#book" data-en="Book Date" data-bn="তারিখ বুক করুন"></a></div></nav>
 <main>
 <header class="hero"><canvas id="rings"></canvas>
-<div class="arch" id="arch"><span class="mono">J</span><span class="cap" data-en="Bridal · Khilgaon" data-bn="ব্রাইডাল · খিলগাঁও"></span></div>
+<div class="curtain l"></div><div class="curtain r"></div>
+<div class="medallion" id="arch"><svg viewBox="0 0 64 40" fill="none" stroke="#f2d06b" stroke-width="2.4" stroke-linecap="round"><path d="M32 30 C22 28 12 20 6 6 C16 10 26 18 32 26 C38 18 48 10 58 6 C52 20 42 28 32 30Z"/><path d="M14 32 C22 35 42 35 50 32"/></svg></div>
 <div class="wrap">
 <div class="eyebrow" data-en="Only for Ladies · Khilgaon, Dhaka" data-bn="শুধুমাত্র মহিলাদের জন্য · খিলগাঁও, ঢাকা"></div>
 <h1 data-en="Your day,<br><em>beautifully</em> yours." data-bn="আপনার দিন,<br><em>সুন্দরভাবে</em> আপনার।"></h1>
@@ -271,6 +289,6 @@ cx+=(tx-cx)*0.06;cy+=(ty-cy)*0.06;
 if(Math.abs(tx-cx)<0.0005)cx=tx;if(Math.abs(ty-cy)<0.0005)cy=ty;
 window.__jmCX=cx;window.__jmCY=cy;
 var a=document.getElementById("arch");
-if(a)a.style.transform="translate3d(0,0,0) rotateY("+(-14+cx*5).toFixed(3)+"deg) rotateX("+(4-cy*3).toFixed(3)+"deg)"}
+if(a)a.style.transform="translate3d(0,0,0) rotateY("+(cx*8).toFixed(3)+"deg) rotateX("+(-cy*5).toFixed(3)+"deg)"}
 requestAnimationFrame(frame)})();
 </script></body></html>
