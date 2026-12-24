@@ -144,7 +144,7 @@ background:radial-gradient(circle at 50% 16%,rgba(255,236,170,.55),rgba(243,217,
 .card:before,.branch .row a:before{top:0;left:0;right:0;bottom:0}
 nav,.card,.btn.ghost,.branch .call,.branch .wa{-webkit-backdrop-filter:blur(12px)}
 .hero{touch-action:pan-y}
-body{background:radial-gradient(900px 560px at 82% -10%,rgba(212,175,55,.16),transparent 60%),linear-gradient(180deg,#07302a,#05231c 45%,#041a15)}
+html{background:radial-gradient(900px 560px at 82% -10%,rgba(212,175,55,.16),transparent 60%),linear-gradient(180deg,#07302a,#05231c 45%,#041a15)}body{background:transparent}
 @media(max-width:760px){.arch{opacity:.8;right:-10%;width:46vw;height:74.2vw}}
 </style></head><body>
 <nav><div class="navin">
@@ -154,7 +154,7 @@ body{background:radial-gradient(900px 560px at 82% -10%,rgba(212,175,55,.16),tra
 <a class="btn" href="#book" data-en="Book Visit" data-bn="বুক করুন">Book Visit</a>
 </div></nav>
 
-<canvas id="bg3d"></canvas><header class="hero"><div class="arch" id="arch"></div><div class="wrap">
+<canvas id="bg3d"></canvas><header class="hero"><canvas id="rings"></canvas><div class="arch" id="arch"></div><div class="wrap">
 <div class="eyebrow" data-en="Men's Grooming · 6 Branches" data-bn="পুরুষদের গ্রুমিং · ৬টি ব্রাঞ্চ">Men's Grooming · 6 Branches</div>
 <h1 data-en="Sharp Hair. Clean Beard. — <em>Men's Grooming</em> Across 6 Locations" data-bn="শার্প হেয়ার। ক্লিন বিয়ার্ড। — <em>৬টি ব্রাঞ্চে</em> পুরুষদের গ্রুমিং">Sharp Hair. Clean Beard. — <em>Men's Grooming</em> Across 6 Locations</h1>
 <p data-en="Men's haircut, beard, facial and groom packages from ৳300. Pick your branch, book on WhatsApp, walk in looking sharp." data-bn="মাত্র ৩০০ টাকা থেকে পুরুষদের হেয়ারকাট, বিয়ার্ড, ফেশিয়াল আর গ্রুম প্যাকেজ। ব্রাঞ্চ বেছে WhatsApp-এ বুক করুন।">Men's haircut, beard, facial and groom packages from ৳300. Pick your branch, book on WhatsApp, walk in looking sharp.</p>
@@ -298,11 +298,17 @@ var fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
 float arch(vec2 u,vec2 c,float w,float h){vec2 q=abs(u-c);float d=max(q.x-w,q.y-h);float top=length(u-vec2(c.x,c.y+h))-w;return min(d,top);}
 void main(){vec2 u=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);vec2 par=m*.06;
 vec3 col=mix(vec3(.012,.09,.07),vec3(.03,.20,.15),u.y*.5+.5);
-for(int i=0;i<3;i++){float fi=float(i);float sc=1.-fi*.22;vec2 c=vec2(.62-fi*.34,-.15+fi*.12)+par*(1.+fi);
-float d=arch(u/sc,c,.34,.62);float glow=exp(-abs(d)*14.)*(.55-fi*.13);
+/* liquid gold-green wave, time diye bhase */
+float w1=sin(u.x*2.2+u.y*1.4+t*.35)*sin(u.y*2.6-t*.27);
+float w2=sin(length(u-vec2(.55,.35))*4.5-t*.6);
+col+=vec3(.10,.16,.08)*(.5+.5*w1)*.35;
+col+=vec3(.79,.63,.15)*exp(-abs(w2)*2.6)*.17;
+col+=vec3(.05,.30,.20)*exp(-length(u-vec2(-.75+sin(t*.18)*.25,-.55+cos(t*.14)*.2))*1.6)*.35;
+for(int i=0;i<3;i++){float fi=float(i);float sc=1.-fi*.22;vec2 c=vec2(.62-fi*.34,-.15+fi*.12+sin(t*.4+fi*1.7)*.07)+par*(1.+fi);
+float d=arch(u/sc,c,.34,.62);float glow=exp(-abs(d)*14.)*(.55-fi*.13)*(.82+.18*sin(t*.8+fi*2.1));
 col+=vec3(.79,.63,.15)*glow*.45;col+=vec3(.05,.25,.17)*exp(-max(d,0.)*3.)*.30;}
-for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2(-.9+fi*.3,.75-sin(fi*2.1)*.18)+par*(2.+fi*.5);
-float d=length(u-c);col+=vec3(1.,.85,.45)*exp(-d*d*90.)*.45;col+=vec3(.9,.7,.25)*exp(-d*7.)*.06;}
+for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2(-.9+fi*.3+sin(t*.3+fi*1.3)*.07,.75-sin(fi*2.1+t*.22)*.18)+par*(2.+fi*.5);
+float d=length(u-c);col+=vec3(1.,.85,.45)*exp(-d*d*90.)*(.35+.25*sin(t*1.1+fi*2.4));col+=vec3(.9,.7,.25)*exp(-d*7.)*.06;}
 float vig=1.-length(u)*.28;gl_FragColor=vec4(col*vig,1.);}`;
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){c.remove();return null}return o}
 var vsh=sh(gl.VERTEX_SHADER,vs),fsh=sh(gl.FRAGMENT_SHADER,fs);if(!vsh||!fsh)return;var pr=gl.createProgram();gl.attachShader(pr,vsh);gl.attachShader(pr,fsh);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){c.remove();return}gl.useProgram(pr);
