@@ -134,6 +134,18 @@ body.bn .branch .row a{letter-spacing:.02em;text-transform:none;font-size:13px!i
 footer .logo img{height:68px!important}
 footer .logo{font-size:17px}
 @media(max-width:760px){.logo{gap:9px}.logo img{height:52px!important}footer .logo img{height:60px!important}footer .logo{font-size:15px}}
+
+/* old-device fallback: aspect-ratio/inset/backdrop purano Safari te nai (6s blank fix) */
+#bg3d,#rings{top:0;left:0;right:0;bottom:0}
+.arch{width:340px;height:548px;width:min(340px,42vw);height:min(548px,67.8vw);pointer-events:auto;touch-action:pan-y;
+background:radial-gradient(circle at 50% 16%,rgba(255,236,170,.55),rgba(243,217,139,.14) 34%,transparent 58%),radial-gradient(ellipse at 50% 88%,rgba(201,162,39,.28),transparent 55%),linear-gradient(160deg,rgba(243,217,139,.26),rgba(20,83,45,.30) 45%,rgba(0,0,0,.45))}
+.arch:before{top:14px;left:14px;right:14px;bottom:14px}
+.arch:after{top:30px;left:30px;right:30px;bottom:30px}
+.card:before,.branch .row a:before{top:0;left:0;right:0;bottom:0}
+nav,.card,.btn.ghost,.branch .call,.branch .wa{-webkit-backdrop-filter:blur(12px)}
+.hero{touch-action:pan-y}
+body{background:radial-gradient(900px 560px at 82% -10%,rgba(212,175,55,.16),transparent 60%),linear-gradient(180deg,#07302a,#05231c 45%,#041a15)}
+@media(max-width:760px){.arch{opacity:.8;right:-10%;width:46vw;height:74.2vw}}
 </style></head><body>
 <nav><div class="navin">
 <div class="logo"><img decoding="async" src="logo-1-17734bd8.png" alt="Style &amp; Look Salon logo" onerror="this.remove()"><span>STYLE <b>&amp;</b> LOOK SALON</span></div>
@@ -266,8 +278,7 @@ $("#bookForm").onsubmit=e=>{e.preventDefault();const b=BRANCHES[+$("#fBranch").v
 const msg=(lang==="bn"?"আসসালামু আলাইকুম, বুকিং: ":"Assalamu alaikum, booking: ")+$("#fService").value+" | "+(lang==="bn"?b.bn:b.name)+" | "+$("#fName").value+" | "+$("#fPhone").value+" | "+$("#fDate").value+" "+$("#fTime").value;
 window.open(wa(b,msg),"_blank")};
 applyLang();
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
 /* hero gold rings + particles */
 const cv=$("#rings");if(cv){const ctx=cv.getContext("2d");let W,H,mx=.5,my=.5,t=0;
 function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}size();addEventListener("resize",size);
@@ -281,9 +292,9 @@ ctx.arc(d.x*W+(mx-.5)*18,d.y*H,d.r,0,7);ctx.fill()});
 requestAnimationFrame(draw)})();}
 </script>
 <script>
-(function(){var c=document.getElementById('bg3d'),gl=c.getContext('webgl');if(!gl)return;
+(function(){var c=document.getElementById('bg3d'),gl=null;try{gl=c.getContext('webgl')||c.getContext('experimental-webgl')}catch(e){}if(!gl){c.remove();return}
 var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-var fs=`precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+var fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
 float arch(vec2 u,vec2 c,float w,float h){vec2 q=abs(u-c);float d=max(q.x-w,q.y-h);float top=length(u-vec2(c.x,c.y+h))-w;return min(d,top);}
 void main(){vec2 u=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);vec2 par=m*.06;
 vec3 col=mix(vec3(.012,.09,.07),vec3(.03,.20,.15),u.y*.5+.5);
@@ -293,13 +304,13 @@ col+=vec3(.79,.63,.15)*glow*.45;col+=vec3(.05,.25,.17)*exp(-max(d,0.)*3.)*.30;}
 for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2(-.9+fi*.3,.75-sin(fi*2.1)*.18)+par*(2.+fi*.5);
 float d=length(u-c);col+=vec3(1.,.85,.45)*exp(-d*d*90.)*.45;col+=vec3(.9,.7,.25)*exp(-d*7.)*.06;}
 float vig=1.-length(u)*.28;gl_FragColor=vec4(col*vig,1.);}`;
-function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
-var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){c.remove();return null}return o}
+var vsh=sh(gl.VERTEX_SHADER,vs),fsh=sh(gl.FRAGMENT_SHADER,fs);if(!vsh||!fsh)return;var pr=gl.createProgram();gl.attachShader(pr,vsh);gl.attachShader(pr,fsh);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){c.remove();return}gl.useProgram(pr);
 var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
 var uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t'),uM=gl.getUniformLocation(pr,'m'),mx=0,my=0,tx=0,ty=0;
 /* arch + bg ekhon single damped controller theke chole (nicher script) */
-function rs(){c.width=innerWidth*Math.min(devicePixelRatio,1.5);c.height=innerHeight*Math.min(devicePixelRatio,1.5);gl.viewport(0,0,c.width,c.height)}addEventListener('resize',rs);rs();
+function rs(){var d=Math.min(devicePixelRatio||1,innerWidth<760?1.25:1.5);c.width=innerWidth*d;c.height=innerHeight*d;gl.viewport(0,0,c.width,c.height)}addEventListener('resize',rs);rs();
 var t0=performance.now();(function loop(n){tx=window.__slCX||0;ty=window.__slCY||0;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
 gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(n-t0)/1000);gl.uniform2f(uM,mx,my);
 gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop)})(t0)})();
@@ -310,7 +321,7 @@ gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop)})(t0)})();
 (function(){
 "use strict";
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var tx=0,ty=0,cx=0,cy=0,lastInput=0,gyroOn=false,touching=false,baseG=null,baseB=null,lastSend=0,lastX=99,lastY=99;
+var tx=0,ty=0,cx=0,cy=0,lastInput=0,gyroOn=false,touching=false,touchHoldUntil=0,baseG=null,baseB=null,lastSend=0,lastX=99,lastY=99;
 function now(){return performance.now()}
 function setTarget(x,y){x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
 if(Math.abs(x)<0.04)x=0;if(Math.abs(y)<0.04)y=0; /* center deadzone */
@@ -324,10 +335,13 @@ setTarget(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true}
 /* Touch drag (passive: scroll block hobe na) */
 addEventListener("touchstart",function(e){touching=true;var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
 addEventListener("touchmove",function(e){var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
-addEventListener("touchend",function(){touching=false},{passive:true});
-addEventListener("touchcancel",function(){touching=false},{passive:true});
+addEventListener("touchend",function(){touching=false;touchHoldUntil=now()+1500;lastInput=now()},{passive:true});
+addEventListener("touchcancel",function(){touching=false;touchHoldUntil=now()+1500;lastInput=now()},{passive:true});
+var heroEl=document.querySelector(".hero");
+if(heroEl){["touchstart","touchmove"].forEach(function(ev){heroEl.addEventListener(ev,function(e){touching=true;var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true})})}
 /* Gyroscope: phone tilt */
 function onGyro(e){
+  if(touching||now()<touchHoldUntil)return; /* touch drag er somoy gyro target overwrite korbe na */
   if(e.gamma===null||e.beta===null)return;
   if(baseG===null){baseG=e.gamma;baseB=e.beta}
   /* baseline dhire dhire adapt, jate dhore rakha angle e atke na thake */
