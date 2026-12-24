@@ -1,84 +1,246 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jannat Makeover Beauty Salon — Khilgaon</title><meta name="description" content="Bridal and party makeup in Khilgaon, Dhaka. See packages and book on WhatsApp.">
 <meta property="og:title" content="Jannat Makeover Beauty Salon — Khilgaon"><meta property="og:description" content="Bridal · Party Makeup · Hair & Skin. Book your date on WhatsApp."><meta property="og:image" content="https://ashcreationsglobal.github.io/demos/jannat-makeover/og.png"><meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&family=Noto+Serif+Bengali:wght@600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;700;800&family=Noto+Serif+Bengali:wght@500;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:Manrope,sans-serif;background:#0d0b08;color:#f7efdd;overflow-x:hidden}
-body.bn{font-family:'Hind Siliguri',sans-serif}h1,h2{font-family:Fraunces,serif}body.bn h1,body.bn h2{font-family:'Noto Serif Bengali',serif}
-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(13,11,8,.85);backdrop-filter:blur(10px)}
-.logo{font-family:Fraunces,serif;font-size:20px}.logo b{color:#d4af37}
-button{cursor:pointer;border:1px solid #d4af37;background:transparent;color:#f7efdd;padding:8px 14px;border-radius:999px;font-weight:700}
-button.on{background:#d4af37;color:#0d0b08}
-main{position:relative;z-index:1;max-width:1080px;margin:auto;padding:0 20px 90px}
-.hero{min-height:82svh;display:grid;align-content:center;text-align:center;gap:18px;padding:50px 0}
-.eyebrow{letter-spacing:.35em;text-transform:uppercase;color:#d4af37;font-size:12px}
-h1{font-size:clamp(44px,9vw,92px);line-height:.98;font-weight:500}h1 em{color:#f2d06b}
-.hero p{max-width:620px;margin:auto;color:#e6d9bd;font-size:18px;line-height:1.6}
-.arch{width:min(340px,80vw);height:430px;margin:10px auto;border:1px solid #d4af37;border-radius:190px 190px 18px 18px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a2c10,#171208 70%);transition:transform .3s ease-out;will-change:transform}
-.arch span{font-family:Fraunces,serif;font-size:96px;color:#f2d06b}
-.cta{display:inline-block;background:#1faa59;color:#fff;text-decoration:none;font-weight:800;padding:16px 28px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.ghost{display:inline-block;border:1px solid #d4af37;color:#f7efdd;text-decoration:none;padding:15px 26px;border-radius:999px;font-weight:700;margin-left:8px}
-section{padding:56px 0}h2{font-size:clamp(30px,5vw,48px);font-weight:500;margin-bottom:8px}.sub{color:#cbb98f;margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:26px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-5px);border-color:#d4af37}.card h3{font-family:Fraunces,serif;font-size:24px;margin-bottom:10px;color:#f2d06b}
-.card p{color:#e0d2ae;line-height:1.6}.card a{color:#8ee6b0;font-weight:800;text-decoration:none;display:inline-block;margin-top:16px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.steps div{padding:22px;border-left:2px solid #d4af37;background:rgba(212,175,55,.05)}
-.book{background:linear-gradient(135deg,#241a0a,#0d0b08);border:1px solid #d4af37;border-radius:28px;padding:36px;text-align:center}
-input,select{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#14100a;color:#fff;margin:6px 0;font:inherit}
-form{max-width:520px;margin:20px auto;text-align:left}
-footer{text-align:center;color:#b8a678;padding:30px}.demo{position:fixed;bottom:14px;right:14px;z-index:6;background:#d4af37;color:#0d0b08;font-weight:800;padding:7px 12px;border-radius:999px;font-size:12px}
-.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
-@media(max-width:640px){.ghost{margin:10px 0 0}.arch{height:360px}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Manrope,sans-serif;background:#070503;color:#f5ead2;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.bn{font-family:'Hind Siliguri',sans-serif}
+h1,h2,.serif{font-family:Fraunces,serif}body.bn h1,body.bn h2,body.bn .serif{font-family:'Noto Serif Bengali',serif}
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;background:radial-gradient(ellipse at 78% 8%,rgba(242,208,107,.14),transparent 46%),radial-gradient(ellipse at 8% 92%,rgba(212,175,55,.10),transparent 50%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,4vw,54px);background:linear-gradient(rgba(7,5,3,.88),rgba(7,5,3,.55) 70%,transparent);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:12px;letter-spacing:.22em;font-size:13px;font-weight:800;text-transform:uppercase}
+.logo .mark{width:42px;height:42px;border:1.5px solid #d4af37;border-radius:999px 999px 8px 8px;display:grid;place-items:center;font-family:Fraunces,serif;font-size:22px;color:#f2d06b;background:radial-gradient(circle at 50% 22%,rgba(242,208,107,.45),rgba(20,14,4,.9) 68%);box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 18px rgba(212,175,55,.35)}
+.logo b{color:#f2d06b;font-weight:800}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.08em}
+.navlinks a{color:#e8d9b4;text-decoration:none}.navlinks a:hover{color:#f2d06b}
+.lang{border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px;display:flex;gap:2px;background:rgba(10,7,3,.7)}
+.lang button{border:0;background:transparent;color:#e8d9b4;padding:7px 13px;border-radius:999px;font-weight:800;cursor:pointer;font:inherit;font-size:13px}
+.lang button.on{background:linear-gradient(135deg,#a97e1c,#f2d06b);color:#171002}
+.bookbtn{background:linear-gradient(135deg,#a97e1c,#f2d06b);color:#171002!important;padding:13px 24px;border-radius:999px;font-weight:800;box-shadow:0 14px 34px rgba(212,175,55,.28)}
+main{position:relative;z-index:2}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(20px,4vw,54px)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;touch-action:pan-y;perspective:1100px}
+#rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{width:100%;position:relative}
+.eyebrow{letter-spacing:.42em;text-transform:uppercase;color:#d4af37;font-size:12px;font-weight:800;margin-bottom:24px}
+h1{font-size:clamp(46px,7.4vw,96px);line-height:1.02;font-weight:600;max-width:11ch;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+h1 em{color:#f2d06b;font-style:italic}
+.hero p.lead{margin:26px 0 34px;max-width:520px;color:#e3d3ab;font-size:17px;line-height:1.75}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:17px 32px;border-radius:999px;font-size:15px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(135deg,#a97e1c,#f2d06b);color:#171002;box-shadow:0 18px 42px rgba(212,175,55,.30)}
+.btn.ghost{border:1px solid rgba(242,208,107,.6);color:#f5ead2;background:rgba(12,8,3,.45);backdrop-filter:blur(6px)}
+.demonote{display:inline-block;margin-top:26px;border:1px dashed rgba(212,175,55,.5);border-radius:999px;padding:9px 18px;font-size:12.5px;color:#d9c48d;background:rgba(10,7,3,.5)}
+.arch{position:absolute;right:4%;top:9%;width:min(360px,42vw);height:min(580px,67.8vw);border:2px solid rgba(242,208,107,.7);border-radius:999px 999px 18px 18px;background:linear-gradient(165deg,rgba(242,208,107,.22),rgba(40,28,8,.25) 45%,rgba(0,0,0,.55));box-shadow:0 50px 110px rgba(0,0,0,.75),inset 0 0 70px rgba(212,175,55,.20);transform:rotateY(-14deg) rotateX(4deg);transform-style:preserve-3d;pointer-events:none;will-change:transform}
+.arch:before,.arch:after{content:"";position:absolute;border:1px solid rgba(242,208,107,.4);border-radius:inherit}
+.arch:before{inset:15px;transform:translateZ(30px)}
+.arch:after{inset:32px;transform:translateZ(56px);background:radial-gradient(circle at 50% 16%,rgba(255,238,175,.85),rgba(242,208,107,.18) 34%,transparent 58%)}
+.arch .mono{position:absolute;inset:0;display:grid;place-items:center;transform:translateZ(78px);font-family:Fraunces,serif;font-style:italic;font-size:clamp(90px,12vw,150px);color:rgba(255,240,190,.92);text-shadow:0 0 44px rgba(242,208,107,.75),0 18px 40px rgba(0,0,0,.6)}
+.arch .cap{position:absolute;left:0;right:0;bottom:34px;text-align:center;transform:translateZ(78px);letter-spacing:.4em;font-size:10.5px;font-weight:800;color:#f2d06b;text-transform:uppercase}
+.strip{border-top:1px solid rgba(212,175,55,.35);border-bottom:1px solid rgba(212,175,55,.35);background:rgba(10,7,3,.62);backdrop-filter:blur(10px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:30px;padding-bottom:30px;text-align:center}
+.strip b{display:block;font-family:Fraunces,serif;font-size:clamp(20px,2.6vw,30px);color:#f2d06b;font-weight:600;margin-bottom:6px}
+body.bn .strip b{font-family:'Noto Serif Bengali',serif}
+.strip span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#cbb98f;font-weight:700}
+section{padding:clamp(70px,10vw,120px) 0}
+.kicker{letter-spacing:.42em;text-transform:uppercase;color:#d4af37;font-size:11.5px;font-weight:800;margin-bottom:16px}
+h2{font-size:clamp(34px,5vw,58px);font-weight:600;line-height:1.08;max-width:16ch}h2 em{color:#f2d06b;font-style:italic}
+.sub{color:#d9c48d;margin:18px 0 44px;max-width:560px;line-height:1.75;font-size:16px}
+.rows{border-top:1px solid rgba(212,175,55,.3)}
+.row{display:grid;grid-template-columns:84px 1fr auto;gap:clamp(14px,3vw,40px);align-items:center;padding:34px 6px;border-bottom:1px solid rgba(212,175,55,.3);transition:background .3s,padding-left .3s}
+.row:hover{background:linear-gradient(90deg,rgba(212,175,55,.10),transparent 70%);padding-left:18px}
+.row .no{font-family:Fraunces,serif;font-style:italic;font-size:30px;color:rgba(242,208,107,.75)}
+.row h3{font-family:Fraunces,serif;font-size:clamp(24px,3.4vw,38px);font-weight:600;margin-bottom:8px}
+body.bn .row h3{font-family:'Noto Serif Bengali',serif}
+.row p{color:#d9c48d;line-height:1.7;max-width:560px}
+.row a{white-space:nowrap;color:#171002;background:linear-gradient(135deg,#a97e1c,#f2d06b);text-decoration:none;font-weight:800;padding:14px 24px;border-radius:999px;font-size:14px;box-shadow:0 12px 30px rgba(212,175,55,.22)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid rgba(212,175,55,.35);border-radius:26px;padding:34px 28px;background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(10,7,3,.55));backdrop-filter:blur(8px);transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-6px);border-color:#d4af37}
+.step b{font-family:Fraunces,serif;font-style:italic;font-size:44px;color:#f2d06b;display:block;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:8px}.step p{color:#d9c48d;line-height:1.7}
+.book{position:relative;border:1px solid rgba(242,208,107,.55);border-radius:34px;padding:clamp(34px,6vw,64px);background:linear-gradient(150deg,rgba(58,42,14,.55),rgba(8,5,2,.82) 60%);box-shadow:0 50px 120px rgba(0,0,0,.65),inset 0 0 80px rgba(212,175,55,.12);overflow:hidden}
+.book:before{content:"";position:absolute;right:-90px;top:-150px;width:340px;height:520px;border:1.5px solid rgba(242,208,107,.4);border-radius:999px 999px 20px 20px;background:radial-gradient(circle at 50% 18%,rgba(255,238,175,.5),transparent 55%);pointer-events:none}
+.book .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);position:relative}
+.addr{color:#e3d3ab;line-height:1.85;margin-top:20px}
+.addr a{color:#f2d06b;text-decoration:none;font-weight:800}
+form{display:grid;gap:12px}
+label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#d4af37;font-weight:800}
+input,select{width:100%;padding:16px 18px;border-radius:16px;border:1px solid rgba(212,175,55,.5);background:rgba(7,5,3,.75);color:#f5ead2;font:inherit;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#f2d06b;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+form button{border:0;cursor:pointer;background:linear-gradient(135deg,#a97e1c,#f2d06b);color:#171002;font-weight:800;padding:17px;border-radius:999px;font:inherit;font-size:15px;box-shadow:0 16px 38px rgba(212,175,55,.28)}
+footer{padding:44px 0 90px;text-align:center;color:#b8a678;border-top:1px solid rgba(212,175,55,.25);background:rgba(7,5,3,.6)}
+footer .serif{font-size:22px;color:#f2d06b;margin-bottom:10px}
+.demo{position:fixed;bottom:16px;left:16px;z-index:30;background:#f2d06b;color:#171002;font-weight:800;padding:8px 14px;border-radius:999px;font-size:11.5px;letter-spacing:.14em;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.navlinks a:not(.bookbtn){display:none}.bookbtn{display:none}
+.hero{padding-top:118px}.arch{opacity:.5;right:-14%;top:6%}
+.strip .wrap{grid-template-columns:repeat(2,1fr);gap:22px 10px}
+.row{grid-template-columns:52px 1fr}.row a{grid-column:2;justify-self:start}
+.steps{grid-template-columns:1fr}.book .cols{grid-template-columns:1fr}
+h1{font-size:clamp(42px,12.5vw,60px)}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style></head><body>
-<canvas id="c"></canvas>
-<nav><div class="logo">Jannat <b>Makeover</b></div><div><button id="en" class="on" onclick="setLang('en')">English</button> <button id="bn" onclick="setLang('bn')">বাংলা</button></div></nav>
+<canvas id="bg3d"></canvas><div class="grain"></div>
+<nav><div class="logo"><span class="mark">J</span><span>Jannat <b>Makeover</b></span></div>
+<div class="navlinks"><a href="#packages" data-en="Packages" data-bn="প্যাকেজ"></a><a href="#book" data-en="Booking" data-bn="বুকিং"></a>
+<span class="lang"><button id="en" class="on" onclick="setLang('en')">EN</button><button id="bn" onclick="setLang('bn')">বাংলা</button></span>
+<a class="bookbtn" href="#book" data-en="Book Date" data-bn="তারিখ বুক করুন"></a></div></nav>
 <main>
-<div class="hero"><div class="eyebrow" data-en="Only for Ladies · Khilgaon, Dhaka" data-bn="শুধুমাত্র মহিলাদের জন্য · খিলগাঁও, ঢাকা"></div>
+<header class="hero"><canvas id="rings"></canvas>
+<div class="arch" id="arch"><span class="mono">J</span><span class="cap" data-en="Bridal · Khilgaon" data-bn="ব্রাইডাল · খিলগাঁও"></span></div>
+<div class="wrap">
+<div class="eyebrow" data-en="Only for Ladies · Khilgaon, Dhaka" data-bn="শুধুমাত্র মহিলাদের জন্য · খিলগাঁও, ঢাকা"></div>
 <h1 data-en="Your day,<br><em>beautifully</em> yours." data-bn="আপনার দিন,<br><em>সুন্দরভাবে</em> আপনার।"></h1>
-<div class="arch" id="arch"><span>J</span></div>
-<p data-en="Your beauty is yours — bringing it out is our responsibility. Bridal makeover, manicure, pedicure and Hydrafacial in Khilgaon." data-bn="রূপ আপনার, সৌন্দর্য ফুটিয়ে তোলার দায়িত্ব আমাদের। ব্রাইডাল মেকওভার, ম্যানিকিউর, পেডিকিউর ও হাইড্রাফেসিয়াল — খিলগাঁওয়ে।"></p>
-<div><a class="cta" id="wa1" target="_blank" data-en="Book on WhatsApp" data-bn="WhatsApp-এ বুক করুন"></a><a class="ghost" href="#packages" data-en="See packages" data-bn="প্যাকেজ দেখুন"></a></div></div>
+<p class="lead" data-en="Your beauty is yours — bringing it out is our responsibility. Bridal makeover, party glam, Hydrafacial, manicure &amp; pedicure, in the heart of Khilgaon." data-bn="রূপ আপনার, সৌন্দর্য ফুটিয়ে তোলার দায়িত্ব আমাদের। ব্রাইডাল মেকওভার, পার্টি গ্ল্যাম, হাইড্রাফেসিয়াল, ম্যানিকিউর ও পেডিকিউর — খিলগাঁওয়ের প্রাণকেন্দ্রে।"></p>
+<div class="cta"><a class="btn gold" id="wa1" target="_blank" data-en="Book on WhatsApp" data-bn="WhatsApp-এ বুক করুন"></a>
+<a class="btn ghost" href="#packages" data-en="See Packages" data-bn="প্যাকেজ দেখুন"></a></div>
+<div><span class="demonote" data-en="Demo website — final price confirmed on WhatsApp" data-bn="ডেমো ওয়েবসাইট — চূড়ান্ত দাম WhatsApp-এ নিশ্চিত করা হয়"></span></div>
+</div></header>
 
-<section id="packages" class="reveal"><h2 data-en="Packages" data-bn="প্যাকেজ"></h2><p class="sub" data-en="Price depends on your look and date — ask on WhatsApp, we reply with the exact price." data-bn="দাম আপনার লুক ও তারিখের ওপর নির্ভর করে — WhatsApp-এ জিজ্ঞেস করুন, সঠিক দাম জানিয়ে দেব।"></p>
-<div class="grid" id="cards"></div></section>
+<div class="strip"><div class="wrap">
+<div><b data-en="Bridal" data-bn="ব্রাইডাল"></b><span data-en="Signature Makeover" data-bn="সিগনেচার মেকওভার"></span></div>
+<div><b data-en="Ladies Only" data-bn="শুধু মহিলা"></b><span data-en="Private &amp; Comfortable" data-bn="প্রাইভেট ও আরামদায়ক"></span></div>
+<div><b data-en="Khilgaon" data-bn="খিলগাঁও"></b><span data-en="Taltola Road, Dhaka" data-bn="তালতলা রোড, ঢাকা"></span></div>
+<div><b>WhatsApp</b><span data-en="Fast Date Booking" data-bn="দ্রুত তারিখ বুকিং"></span></div>
+</div></div>
 
-<section class="reveal"><h2 data-en="Booking is simple" data-bn="বুকিং সহজ"></h2><p class="sub"></p>
-<div class="steps">
-<div><b>1</b><p data-en="Pick a package" data-bn="প্যাকেজ বাছুন"></p></div>
-<div><b>2</b><p data-en="Send date on WhatsApp" data-bn="WhatsApp-এ তারিখ পাঠান"></p></div>
-<div><b>3</b><p data-en="We confirm your slot" data-bn="আমরা স্লট নিশ্চিত করি"></p></div>
+<section id="packages"><div class="wrap reveal">
+<div class="kicker" data-en="The Packages" data-bn="প্যাকেজসমূহ"></div>
+<h2 data-en="Looks made for <em>your</em> celebration." data-bn="আপনার <em>অনুষ্ঠানের</em> জন্য সাজানো লুক।"></h2>
+<p class="sub" data-en="Price depends on your look and date — ask on WhatsApp and we reply with the exact price. No guessing, no surprise." data-bn="দাম আপনার লুক ও তারিখের ওপর নির্ভর করে — WhatsApp-এ জিজ্ঞেস করুন, সঠিক দাম জানিয়ে দেব। অনুমান নয়, চমকও নয়।"></p>
+<div class="rows" id="rows"></div>
 </div></section>
 
-<section class="reveal"><div class="book"><h2 data-en="Book your date" data-bn="তারিখ বুক করুন"></h2>
-<p data-en="Tasty Treat, 2nd Floor, Khilgaon Chowrasta, Taltola Road, Dhaka" data-bn="টেস্টি ট্রিট, ২য় তলা, খিলগাঁও চৌরাস্তা, তালতলা রোড, ঢাকা"></p>
+<section style="padding-top:0"><div class="wrap reveal">
+<div class="kicker" data-en="How Booking Works" data-bn="বুকিং যেভাবে হয়"></div>
+<h2 data-en="Three steps. <em>Done.</em>" data-bn="তিন ধাপ। <em>শেষ।</em>"></h2>
+<p class="sub"></p>
+<div class="steps">
+<div class="step"><b>01</b><h3 data-en="Pick your package" data-bn="প্যাকেজ বাছুন"></h3><p data-en="Bridal, party, hair &amp; skin, or hand &amp; foot care — choose what your day needs." data-bn="ব্রাইডাল, পার্টি, চুল ও ত্বক, কিংবা হাত-পায়ের যত্ন — আপনার দিনের প্রয়োজন অনুযায়ী বাছুন।"></p></div>
+<div class="step"><b>02</b><h3 data-en="Send your date" data-bn="তারিখ পাঠান"></h3><p data-en="One WhatsApp message with your name, package and date. That is all we need." data-bn="নাম, প্যাকেজ আর তারিখসহ একটি WhatsApp মেসেজ। এটুকুই যথেষ্ট।"></p></div>
+<div class="step"><b>03</b><h3 data-en="We confirm your slot" data-bn="স্লট নিশ্চিত করি"></h3><p data-en="We reply with your confirmed time and exact price, so your day is locked in." data-bn="নিশ্চিত সময় ও সঠিক দাম জানিয়ে দিই, যাতে আপনার দিনটি নিশ্চিন্ত থাকে।"></p></div>
+</div></div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap reveal"><div class="book"><div class="cols">
+<div><div class="kicker" data-en="Reserve Your Date" data-bn="তারিখ সংরক্ষণ করুন"></div>
+<h2 data-en="Book your <em>beautiful</em> day." data-bn="আপনার <em>সুন্দর</em> দিনটি বুক করুন।"></h2>
+<p class="addr" data-en="Tasty Treat, 2nd Floor<br>Khilgaon Chowrasta, Taltola Road, Dhaka<br><br><a href='tel:+8801767386942'>01767-386942</a> · <a href='tel:+8801757972723'>01757-972723</a>" data-bn="টেস্টি ট্রিট, ২য় তলা<br>খিলগাঁও চৌরাস্তা, তালতলা রোড, ঢাকা<br><br><a href='tel:+8801767386942'>01767-386942</a> · <a href='tel:+8801757972723'>01757-972723</a>"></p></div>
 <form onsubmit="return send(event)">
-<input id="nm" required><input id="dt" type="date" required><select id="pk"></select>
-<button class="cta" style="width:100%;border:0" data-en="Send booking on WhatsApp" data-bn="WhatsApp-এ বুকিং পাঠান"></button></form>
-<p><a href="tel:+8801767386942" style="color:#f2d06b">01767-386942</a> · <a href="tel:+8801757972723" style="color:#f2d06b">01757-972723</a></p></div></section>
-</main><footer>Jannat Makeover Beauty Salon · Khilgaon</footer><div class="demo">DEMO</div>
+<div><label data-en="Your Name" data-bn="আপনার নাম"></label><input id="nm" required></div>
+<div><label data-en="Package" data-bn="প্যাকেজ"></label><select id="pk"></select></div>
+<div><label data-en="Date" data-bn="তারিখ"></label><input id="dt" type="date" required></div>
+<button data-en="Send Booking on WhatsApp" data-bn="WhatsApp-এ বুকিং পাঠান"></button>
+</form>
+</div></div></div></section>
+</main>
+<footer><div class="serif">Jannat Makeover Beauty Salon</div><div data-en="Only for Ladies · Khilgaon, Dhaka" data-bn="শুধুমাত্র মহিলাদের জন্য · খিলগাঁও, ঢাকা"></div></footer>
+<div class="demo">DEMO</div>
 <script>
 const WA='8801767386942';let lang='en';
-const PK=[['Bridal Makeup','ব্রাইডাল মেকআপ','Your full bridal look, planned around your outfit and venue.','আপনার পোশাক ও ভেন্যু অনুযায়ী সম্পূর্ণ ব্রাইডাল লুক।'],
-['Party Makeup','পার্টি মেকআপ','Glam for holud, reception and every celebration in between.','হলুদ, রিসেপশনসহ সব অনুষ্ঠানের জন্য গ্ল্যাম লুক।'],
-['Hair & Skin','চুল ও ত্বক','Hair styling, Hydrafacial and skin care before your big day.','বড় দিনের আগে চুলের স্টাইল, হাইড্রাফেসিয়াল ও ত্বকের যত্ন।'],
-['Manicure & Pedicure','ম্যানিকিউর ও পেডিকিউর','Complete hand and foot care for your celebration look.','আপনার অনুষ্ঠানের লুকের জন্য সম্পূর্ণ হাত ও পায়ের যত্ন।']];
+const PK=[['Bridal Makeup','ব্রাইডাল মেকআপ','Your complete bridal look, planned around your outfit, jewellery and venue — so you shine in every photo.','আপনার পোশাক, গয়না ও ভেন্যু অনুযায়ী সম্পূর্ণ ব্রাইডাল লুক — যাতে প্রতিটি ছবিতে আপনি ঝলমল করেন।'],
+['Party Makeup','পার্টি মেকআপ','Glam for holud, reception and every celebration in between, matched to your dress and the light.','হলুদ, রিসেপশনসহ সব অনুষ্ঠানের জন্য গ্ল্যাম লুক, আপনার পোশাক ও আলোর সঙ্গে মানানসই।'],
+['Hair & Skin','চুল ও ত্বক','Hair styling, Hydrafacial and skin care before your big day, so makeup sits flawlessly.','বড় দিনের আগে চুলের স্টাইল, হাইড্রাফেসিয়াল ও ত্বকের যত্ন, যাতে মেকআপ হয় নিখুঁত।'],
+['Manicure & Pedicure','ম্যানিকিউর ও পেডিকিউর','Complete hand and foot care to finish your celebration look, down to the last detail.','আপনার অনুষ্ঠানের লুক সম্পূর্ণ করতে হাত ও পায়ের পূর্ণ যত্ন, শেষ খুঁটিনাটি পর্যন্ত।']];
 function render(){document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset[lang]);
-document.getElementById('cards').innerHTML=PK.map(p=>`<div class="card"><h3>${lang=='en'?p[0]:p[1]}</h3><p>${lang=='en'?p[2]:p[3]}</p><a target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent((lang=='en'?'Assalamu alaikum, I want the price for ':'আসসালামু আলাইকুম, আমি দাম জানতে চাই: ')+(lang=='en'?p[0]:p[1]))}">${lang=='en'?'Ask price on WhatsApp →':'WhatsApp-এ দাম জানুন →'}</a></div>`).join('');
+document.getElementById('rows').innerHTML=PK.map((p,i)=>`<div class="row"><span class="no">0${i+1}</span><div><h3>${lang=='en'?p[0]:p[1]}</h3><p>${lang=='en'?p[2]:p[3]}</p></div><a target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent((lang=='en'?'Assalamu alaikum, I want the price for ':'আসসালামু আলাইকুম, আমি দাম জানতে চাই: ')+(lang=='en'?p[0]:p[1]))}">${lang=='en'?'Ask Price →':'দাম জানুন →'}</a></div>`).join('');
 document.getElementById('pk').innerHTML=PK.map(p=>`<option>${lang=='en'?p[0]:p[1]}</option>`).join('');
-document.getElementById('nm').placeholder=lang=='en'?'Your name':'আপনার নাম';
+document.getElementById('nm').placeholder=lang=='en'?'e.g. Fatema Akter':'যেমন: ফাতেমা আক্তার';
 document.getElementById('wa1').href=`https://wa.me/${WA}?text=${encodeURIComponent(lang=='en'?'Assalamu alaikum, I want to book a makeup date.':'আসসালামু আলাইকুম, আমি মেকআপের তারিখ বুক করতে চাই।')}`;}
 function setLang(l){lang=l;document.body.classList.toggle('bn',l=='bn');document.documentElement.lang=l;
 document.getElementById('en').classList.toggle('on',l=='en');document.getElementById('bn').classList.toggle('on',l=='bn');render();}
 function send(e){e.preventDefault();const t=`Assalamu alaikum, ami ${nm.value}. ${pk.value} booking chai, date: ${dt.value}.`;
 window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');return false;}
 render();
-const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-let tx=0,ty=0,cx=0,cy=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*10;ty=(e.clientY/innerHeight-.5)*-8});
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,ps=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:innerWidth<640?26:50},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,s:Math.random()*.35+.12}))}
-rs();addEventListener('resize',rs);
-(function loop(){cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;arch.style.transform=`perspective(800px) rotateY(${cx}deg) rotateX(${cy}deg)`;
-ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(242,208,107,.55)';ps.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=H;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});requestAnimationFrame(loop)})();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}else document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
+/* hero gold rings + dust */
+const cv=document.getElementById('rings');if(cv){const ctx=cv.getContext('2d');let W,H,mx=.5,my=.5,t=0;
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}size();addEventListener('resize',size);
+const dots=Array.from({length:innerWidth<640?40:80},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.9+.4,s:Math.random()*.0006+.0002}));
+(function draw(){t+=.008;if(window.__jmCX!==undefined){mx=(window.__jmCX+1)/2;my=(1-window.__jmCY)/2}ctx.clearRect(0,0,W,H);
+for(let i=0;i<4;i++){ctx.beginPath();ctx.strokeStyle=`rgba(212,175,55,${.30-i*.06})`;ctx.lineWidth=1.4;
+ctx.ellipse(W*.80+(mx-.5)*40,H*.44+(my-.5)*28,110+i*62+Math.sin(t+i)*10,180+i*90+Math.cos(t+i)*12,-.35,0,Math.PI*2);ctx.stroke()}
+dots.forEach(d=>{d.y-=d.s;if(d.y<0)d.y=1;ctx.beginPath();ctx.fillStyle='rgba(242,208,107,.75)';
+ctx.arc(d.x*W+(mx-.5)*20,d.y*H,d.r,0,7);ctx.fill()});
+requestAnimationFrame(draw)})();}
+/* WebGL black-gold arch depth background */
+(function(){var c=document.getElementById('bg3d'),gl=null;try{gl=c.getContext('webgl')||c.getContext('experimental-webgl')}catch(e){}if(!gl){c.remove();return}
+var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+var fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+float arch(vec2 u,vec2 c,float w,float h){vec2 q=abs(u-c);float d=max(q.x-w,q.y-h);float top=length(u-vec2(c.x,c.y+h))-w;return min(d,top);}
+void main(){vec2 u=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);vec2 par=m*.06;
+vec3 col=mix(vec3(.016,.011,.006),vec3(.055,.038,.014),u.y*.5+.5);
+float w1=sin(u.x*2.2+u.y*1.4+t*.35)*sin(u.y*2.6-t*.27);
+float w2=sin(length(u-vec2(.55,.35))*4.5-t*.6);
+col+=vec3(.16,.11,.03)*(.5+.5*w1)*.38;
+col+=vec3(.83,.66,.20)*exp(-abs(w2)*2.6)*.16;
+col+=vec3(.30,.20,.05)*exp(-length(u-vec2(-.75+sin(t*.18)*.25,-.55+cos(t*.14)*.2))*1.6)*.4;
+for(int i=0;i<3;i++){float fi=float(i);float sc=1.-fi*.22;vec2 c=vec2(.62-fi*.34,-.15+fi*.12+sin(t*.4+fi*1.7)*.07)+par*(1.+fi);
+float d=arch(u/sc,c,.34,.62);float glow=exp(-abs(d)*14.)*(.55-fi*.13)*(.82+.18*sin(t*.8+fi*2.1));
+col+=vec3(.83,.66,.20)*glow*.5;col+=vec3(.22,.15,.04)*exp(-max(d,0.)*3.)*.35;}
+for(int i=0;i<7;i++){float fi=float(i);vec2 c=vec2(-.9+fi*.3+sin(t*.3+fi*1.3)*.07,.75-sin(fi*2.1+t*.22)*.18)+par*(2.+fi*.5);
+float d=length(u-c);col+=vec3(1.,.86,.46)*exp(-d*d*90.)*(.35+.25*sin(t*1.1+fi*2.4));col+=vec3(.9,.7,.25)*exp(-d*7.)*.06;}
+float vig=1.-length(u)*.30;gl_FragColor=vec4(col*vig,1.);}`;
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){c.remove();return null}return o}
+var vsh=sh(gl.VERTEX_SHADER,vs),fsh=sh(gl.FRAGMENT_SHADER,fs);if(!vsh||!fsh)return;var pr=gl.createProgram();gl.attachShader(pr,vsh);gl.attachShader(pr,fsh);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){c.remove();return}gl.useProgram(pr);
+var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+var uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t'),uM=gl.getUniformLocation(pr,'m'),mx=0,my=0;
+function rs(){var d=Math.min(devicePixelRatio||1,innerWidth<760?1.25:1.5);c.width=innerWidth*d;c.height=innerHeight*d;gl.viewport(0,0,c.width,c.height)}addEventListener('resize',rs);rs();
+var t0=performance.now();(function loop(n){mx+=((window.__jmCX||0)-mx)*.05;my+=((window.__jmCY||0)-my)*.05;
+gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(n-t0)/1000);gl.uniform2f(uM,mx,my);
+gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop)})(t0)})();
+/* Smooth motion: mouse + touch + gyro + idle, damped, no shake (sob phone) */
+(function(){"use strict";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var tx=0,ty=0,cx=0,cy=0,lastInput=0,gyroOn=false,touching=false,touchHoldUntil=0,baseG=null,baseB=null;
+function now(){return performance.now()}
+function setTarget(x,y){x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
+if(Math.abs(x)<0.04)x=0;if(Math.abs(y)<0.04)y=0;
+if(Math.abs(x-tx)<0.004&&Math.abs(y-ty)<0.004)return;
+tx=x;ty=y;lastInput=now()}
+var lastPX=-99,lastPY=-99;
+addEventListener("pointermove",function(e){if(e.pointerType&&e.pointerType!=="mouse")return;
+if(Math.abs(e.clientX-lastPX)<2&&Math.abs(e.clientY-lastPY)<2)return;lastPX=e.clientX;lastPY=e.clientY;
+setTarget(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))},{passive:true});
+addEventListener("touchstart",function(e){touching=true;var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
+addEventListener("touchmove",function(e){var t=e.touches[0];if(t)setTarget(t.clientX/innerWidth*2-1,-(t.clientY/innerHeight*2-1))},{passive:true});
+addEventListener("touchend",function(){touching=false;touchHoldUntil=now()+1500;lastInput=now()},{passive:true});
+addEventListener("touchcancel",function(){touching=false;touchHoldUntil=now()+1500;lastInput=now()},{passive:true});
+function onGyro(e){if(touching||now()<touchHoldUntil)return;
+if(e.gamma===null||e.beta===null)return;
+if(baseG===null){baseG=e.gamma;baseB=e.beta}
+baseG+=(e.gamma-baseG)*0.002;baseB+=(e.beta-baseB)*0.002;
+setTarget((e.gamma-baseG)/22,-(e.beta-baseB)/22)}
+var gyroSeen=false,btn=null;
+function startGyro(){if(gyroOn)return;gyroOn=true;addEventListener("deviceorientation",function(e){
+if(e.gamma!==null&&e.beta!==null){gyroSeen=true;if(btn&&btn.parentNode)btn.remove()}
+onGyro(e)})}
+var hasGyro=typeof DeviceOrientationEvent!=="undefined";
+var needsPerm=hasGyro&&typeof DeviceOrientationEvent.requestPermission==="function";
+var isTouch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+if(hasGyro&&!needsPerm)startGyro();
+if(isTouch){btn=document.createElement("button");btn.textContent="✦ 3D Motion";
+btn.setAttribute("aria-label","Enable 3D motion");
+btn.style.cssText="position:fixed;right:16px;bottom:16px;z-index:90;padding:10px 16px;border-radius:999px;border:1px solid rgba(242,208,107,.55);background:rgba(20,14,4,.78);color:#f2d06b;font:700 12px Manrope,sans-serif;letter-spacing:.06em;backdrop-filter:blur(8px);cursor:pointer;-webkit-tap-highlight-color:transparent";
+btn.onclick=function(){function check(){setTimeout(function(){if(!gyroSeen&&btn.parentNode)btn.textContent="✦ Settings → Safari → Motion ON"},1800)}
+if(needsPerm){DeviceOrientationEvent.requestPermission().then(function(r){
+if(r==="granted"){startGyro();check()}else btn.textContent="✦ Settings → Safari → Motion ON";
+}).catch(function(){startGyro();check()})}else{startGyro();check()}};
+document.body.appendChild(btn);
+setTimeout(function(){if(gyroSeen&&btn.parentNode)btn.remove()},2500)}
+function frame(t){requestAnimationFrame(frame);
+var idle=now()-lastInput>2500&&!touching;
+if(idle){var s=t/1000,scrollP=Math.min(scrollY/innerHeight,1);
+tx=Math.sin(s*0.45)*0.38;ty=Math.cos(s*0.34)*0.26-scrollP*0.35}
+cx+=(tx-cx)*0.06;cy+=(ty-cy)*0.06;
+if(Math.abs(tx-cx)<0.0005)cx=tx;if(Math.abs(ty-cy)<0.0005)cy=ty;
+window.__jmCX=cx;window.__jmCY=cy;
+var a=document.getElementById("arch");
+if(a)a.style.transform="translate3d(0,0,0) rotateY("+(-14+cx*5).toFixed(3)+"deg) rotateX("+(4-cy*3).toFixed(3)+"deg)"}
+requestAnimationFrame(frame)})();
 </script></body></html>
