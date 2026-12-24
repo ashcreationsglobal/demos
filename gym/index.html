@@ -145,6 +145,20 @@ form input:focus,form select:focus{outline:3px solid var(--volt);outline-offset:
 .cta:active{transform:scale(.98)}
 .note{color:var(--muted);font-size:13px;text-align:center;margin:0 0 44px}
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.surfaces{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 10px}
+@media(max-width:640px){.surfaces{grid-template-columns:1fr}}
+.surface{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--chalk);border-radius:18px;padding:22px;transition:transform .18s,border-color .18s}
+.surface:hover{border-color:var(--volt)}.surface:active{transform:scale(.98)}
+.surface b{font-family:var(--font-d);font-size:21px;display:block;margin-bottom:4px}
+.surface span{color:var(--muted);font-size:14px;display:block}
+.surface .who-tag{display:inline-block;margin-bottom:12px;padding:4px 11px;border:1px solid var(--volt);color:var(--volt);border-radius:99px;font-size:12px;font-weight:700}
+.bar-top{display:none;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
+.bar-top.on{display:flex}
+.bar-top .where{font-weight:800;font-family:var(--font-d)}
+.gate-card{max-width:430px;margin:26px auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+.gate-card h2{margin:0 0 6px}.gate-card .sub{color:var(--muted);margin:0 0 8px}
+.demo-pin{background:var(--iron2);border:1px dashed var(--volt);color:var(--volt);border-radius:12px;padding:12px 14px;font-weight:700;text-align:center;margin-top:16px}
+.hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -160,12 +174,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
   <h1 id="h1"></h1>
   <p id="heroP"></p>
  </div>
- <nav class="tabs" id="tabs" aria-label="Demo views"></nav>
+ <nav class="surfaces" id="surfaces" aria-label="Choose surface"></nav>
+ <div class="bar-top" id="barTop">
+  <button class="mini ghost" id="backBtn" onclick="goHome()"></button>
+  <span class="where" id="whereLabel"></span>
+  <button class="mini ghost" id="logoutBtn" onclick="logout()"></button>
+ </div>
 </header>
 
 <main>
  <!-- OWNER -->
- <section class="view on" id="v-owner">
+ <section class="view" id="v-owner"><div class="gate-card" id="ownerGate"></div><div id="ownerBody" class="hidden">
   <h2 id="ownH"></h2><p class="sub" id="ownSub"></p>
   <div class="kpis" id="kpis"></div>
   <div class="grid2">
@@ -179,10 +198,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
     <div id="liveList"></div>
    </div>
   </div>
- </section>
-
+ </div></section>
  <!-- ENTRY -->
- <section class="view" id="v-entry">
+ <section class="view" id="v-entry"><div class="gate-card" id="entryGate"></div><div id="entryBody" class="hidden">
   <h2 id="entH"></h2><p class="sub" id="entSub"></p>
   <div class="gate">
    <div class="scanbox">
@@ -196,10 +214,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
     <div class="hist" id="entryLog"></div>
    </div>
   </div>
- </section>
-
+ </div></section>
  <!-- MEMBER -->
- <section class="view" id="v-member">
+ <section class="view" id="v-member"><div class="gate-card" id="memberGate"></div><div id="memberBody" class="hidden">
   <h2 id="memH"></h2><p class="sub" id="memSub"></p>
   <div class="phone">
    <b>Arif Rahman</b>
@@ -211,8 +228,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
    <button class="bigbtn" id="freezeBtn" onclick="freeze()"></button>
    <div class="result" id="freezeResult" aria-live="polite"></div>
   </div>
- </section>
-
+ </div></section>
  <!-- WEBSITE -->
  <section class="view" id="v-site">
   <h2 id="siteH"></h2><p class="sub" id="siteSub"></p>
@@ -256,8 +272,17 @@ let entryLog=[];
 const T={
 bn:{brandSub:'জিম সিস্টেম ডেমো',demoTag:'লাইভ ডেমো · নমুনা তথ্য',
  h1:'জিমের পুরো হিসাব, <span class="v">এক ফোনে।</span>',
- heroP:'কে ঢুকলো, কার ফি বাকি, আজ কত টাকা উঠলো — খাতা ছাড়াই সব দেখুন। নিচের চারটা অংশ নিজে চাপ দিয়ে দেখুন।',
+ heroP:'রেস্টুরেন্ট সিস্টেমের মতোই আলাদা আলাদা লিংক — মালিকের ফোনে ড্যাশবোর্ড, রিসেপশনে স্ক্যান, মেম্বারের ফোনে নিজের পোর্টাল, আর সবার জন্য ওয়েবসাইট।',
  tabs:[['মালিক','আয় ও বকেয়া'],['এন্ট্রি','QR স্ক্যান'],['মেম্বার','নিজের পোর্টাল'],['ওয়েবসাইট','ফ্রি ট্রায়াল']],
+ chooseH:'কার ফোনে কোনটা?',back:'← সব লিংক',logout:'লগআউট',
+ surfaces:[['মালিকের লিংক','মালিকের ড্যাশবোর্ড','শুধু মালিক Gmail দিয়ে ঢুকবেন। আয়, বকেয়া, লিড — সব এখানে।'],
+ ['রিসেপশনের লিংক','QR এন্ট্রি স্ক্যান','রিসেপশনের ফোন/ট্যাবলেটে থাকবে। মেম্বার QR দেখাবে, স্ক্যান হবে।'],
+ ['মেম্বারের লিংক','মেম্বার পোর্টাল','প্রতিটা মেম্বার নিজের লিংকে ঢুকবে। নিজের QR, হিসাব, freeze।'],
+ ['সবার জন্য','জিমের ওয়েবসাইট','লগইন লাগবে না। নতুন মানুষ ফ্রি ট্রায়াল বুক করবে।']],
+ where:{owner:'মালিকের ড্যাশবোর্ড',entry:'রিসেপশন · QR এন্ট্রি',member:'মেম্বার পোর্টাল',site:'জিমের ওয়েবসাইট'},
+ gates:{owner:['মালিক লগইন','শুধু জিমের মালিকের জন্য। মেম্বার বা রিসেপশন এখানে ঢুকতে পারবে না।','Gmail','পাসওয়ার্ড','ড্যাশবোর্ডে ঢুকুন','ডেমো: যেকোনো Gmail + পাসওয়ার্ড দিলেই ঢুকবে'],
+ entry:['রিসেপশন লগইন','এই লিংকটা রিসেপশনের ফোনে থাকবে। মালিকের হিসাব এখানে দেখা যাবে না।','রিসেপশন PIN','ঢুকুন','ডেমো PIN: 1234'],
+ member:['মেম্বার লগইন','নিজের মোবাইল নম্বর দিয়ে ঢুকুন। শুধু নিজের হিসাবই দেখবেন।','মোবাইল নম্বর','PIN','আমার পোর্টালে ঢুকুন','ডেমো: যেকোনো নম্বর + PIN 1234']},
  ownH:'মালিকের ড্যাশবোর্ড',ownSub:'সকালে ফোন খুললেই বুঝবেন — আজ কত উঠলো, কার কাছে কত বাকি, জিমে এখন কে কে আছে।',
  kpis:[['এই মাসের আয়','c'],['মোট বকেয়া','d'],['সক্রিয় মেম্বার','212'],['আজ জিমে এসেছে','87']],
  duesH:'ফি বাকি — অ্যালার্ট',duesHint:'মেয়াদ শেষ হওয়ার আগেই সিস্টেম জানিয়ে দেয়। টাকা পেলে চাপ দিন, হিসাব নিজে মিলে যাবে।',
@@ -288,8 +313,17 @@ bn:{brandSub:'জিম সিস্টেম ডেমো',demoTag:'লাই�
  footNote:'নমুনা ডেমো · আসল সিস্টেম আপনার জিম অনুযায়ী বানানো হবে'},
 en:{brandSub:'Gym system demo',demoTag:'Live demo · Sample data',
  h1:'Your whole gym, <span class="v">on one phone.</span>',
- heroP:'Who entered, whose fee is due, how much came in today — see it all without the register book. Tap through the four parts below.',
+ heroP:'Separate links, like the restaurant system — dashboard on the owner phone, scan at reception, own portal on the member phone, and a website for everyone.',
  tabs:[['Owner','Income and dues'],['Entry','QR scan'],['Member','Own portal'],['Website','Free trial']],
+ chooseH:'Which link for whose phone?',back:'← All links',logout:'Log out',
+ surfaces:[['Owner link','Owner dashboard','Only the owner signs in with Gmail. Income, dues, leads — all here.'],
+ ['Reception link','QR entry scan','Lives on the reception phone/tablet. Member shows QR, reception scans.'],
+ ['Member link','Member portal','Every member opens their own link. Own QR, history, freeze.'],
+ ['For everyone','Gym website','No login. New people book a free trial.']],
+ where:{owner:'Owner dashboard',entry:'Reception · QR entry',member:'Member portal',site:'Gym website'},
+ gates:{owner:['Owner login','For the gym owner only. Members and reception cannot enter here.','Gmail','Password','Enter dashboard','Demo: any Gmail + password works'],
+ entry:['Reception login','This link stays on the reception phone. Owner accounts are not visible here.','Reception PIN','Enter','Demo PIN: 1234'],
+ member:['Member login','Sign in with your mobile number. You see only your own account.','Mobile number','PIN','Enter my portal','Demo: any number + PIN 1234']},
  ownH:'Owner dashboard',ownSub:'Open your phone in the morning and know: how much came in, who owes what, and who is inside the gym right now.',
  kpis:[['Collected this month','c'],['Total dues','d'],['Active members','212'],['Came in today','87']],
  duesH:'Fee dues alert',duesHint:'The system warns you before a membership expires. Tap when paid and the accounts update themselves.',
@@ -330,7 +364,10 @@ function render(){
  $('brandSub').textContent=t.brandSub;$('demoTag').textContent=t.demoTag;
  $('h1').innerHTML=t.h1;$('heroP').textContent=t.heroP;
  const views=['owner','entry','member','site'];
- $('tabs').innerHTML=t.tabs.map((x,i)=>'<button class="tab'+(i==cur?' on':'')+'" onclick="show('+i+')">'+x[0]+'<small>'+x[1]+'</small></button>').join('');
+ $('surfaces').innerHTML=t.surfaces.map((x,i)=>'<button class="surface" onclick="openSurface(\''+views[i]+'\')"><span class="who-tag">'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('');
+ $('backBtn').textContent=t.back;$('logoutBtn').textContent=t.logout;
+ if(curSurface)$('whereLabel').textContent=t.where[curSurface];
+ gateHTML('owner');gateHTML('entry');gateHTML('member');
  $('ownH').textContent=t.ownH;$('ownSub').textContent=t.ownSub;
  $('kpis').innerHTML=t.kpis.map((k,i)=>{
    const v=k[1]=='c'?money(collection):k[1]=='d'?money(duesTotal):k[1];
@@ -368,8 +405,38 @@ function render(){
  $('cta').textContent=t.cta;$('note').textContent=t.note;$('footNote').textContent=t.footNote;
  qr($('gateQr'),seed);qr($('memQr'),seed+99);
 }
-let cur=0;
-function show(i){cur=i;['owner','entry','member','site'].forEach((v,j)=>$('v-'+v).classList.toggle('on',i==j));render()}
+let curSurface=null;const authed={owner:false,entry:false,member:false};
+function gateHTML(v){
+ const g=T[L].gates[v];const el=$(v+'Gate');if(!el)return;
+ const fields=v=='entry'
+  ?'<label>'+g[2]+'</label><input id="'+v+'Pin" inputmode="numeric" placeholder="1234">'
+  :'<label>'+g[2]+'</label><input id="'+v+'Id" '+(v=='owner'?'type="email" placeholder="owner@gmail.com"':'inputmode="tel" placeholder="01XXXXXXXXX"')+'>'
+   +'<label>'+g[3]+'</label><input id="'+v+'Pin" type="password" placeholder="••••">';
+ const btn=v=='entry'?g[3]:g[4];const demo=v=='entry'?g[4]:g[5];
+ el.innerHTML='<h2>'+g[0]+'</h2><p class="sub">'+g[1]+'</p><form onsubmit="return login(event,\''+v+'\')">'+fields
+  +'<button class="bigbtn" type="submit">'+btn+'</button></form>'
+  +'<div class="demo-pin">'+demo+'</div><div class="result" id="'+v+'GateErr" aria-live="polite"></div>';
+ el.classList.toggle('hidden',authed[v]);
+ $(v+'Body').classList.toggle('hidden',!authed[v]);
+}
+function login(e,v){e.preventDefault();
+ const pin=$(v+'Pin').value.trim();
+ if((v=='entry'||v=='member')&&pin!=='1234'){$ (v+'GateErr').textContent=L=='bn'?'PIN ভুল। ডেমো PIN: 1234':'Wrong PIN. Demo PIN: 1234';return false}
+ if(v=='owner'&&!$(v+'Id').value.trim()){$(v+'GateErr').textContent=L=='bn'?'Gmail দিন।':'Enter Gmail.';return false}
+ authed[v]=true;render();window.scrollTo({top:0});return false}
+function openSurface(v){curSurface=v;location.hash=v;applySurface()}
+function applySurface(){
+ ['owner','entry','member','site'].forEach(v=>$('v-'+v).classList.toggle('on',v==curSurface));
+ $('surfaces').classList.toggle('hidden',!!curSurface);
+ document.querySelector('.hero').classList.toggle('hidden',!!curSurface);
+ $('barTop').classList.toggle('on',!!curSurface);
+ $('logoutBtn').style.display=(curSurface&&curSurface!=='site')?'':'none';
+ render();window.scrollTo({top:0});
+}
+function goHome(){curSurface=null;history.replaceState(null,'',location.pathname);applySurface()}
+function logout(){if(curSurface&&authed[curSurface]!==undefined)authed[curSurface]=false;goHome()}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);
+ if(['owner','entry','member','site'].includes(h)){curSurface=h;applySurface()}});
 function setL(l){L=l;localStorage.setItem('ash-lang',l);render()}
 function pay(i){const m=members[i];collection+=m.due;duesTotal-=m.due;m.due=0;m.state='g';
  m.note=['Paid just now','এইমাত্র পেমেন্ট হয়েছে'];render();
@@ -392,7 +459,8 @@ $('trialForm').addEventListener('submit',e=>{e.preventDefault();
 let secs=30;
 setInterval(()=>{secs--;if(secs<0){secs=30;seed+=7;qr($('memQr'),seed+99)}
  $('count').textContent=secs;$('countBar').style.width=(secs/30*100)+'%'},1000);
-render();
+const _h=location.hash.slice(1);if(['owner','entry','member','site'].includes(_h))curSurface=_h;
+applySurface();
 </script>
 </body>
 </html>
