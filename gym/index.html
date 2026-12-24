@@ -462,5 +462,82 @@ setInterval(()=>{secs--;if(secs<0){secs=30;seed+=7;qr($('memQr'),seed+99)}
 const _h=location.hash.slice(1);if(['owner','entry','member','site'].includes(_h))curSurface=_h;
 applySurface();
 </script>
+
+<!-- ash-tour -->
+<style>
+#ashTourRing{position:fixed;z-index:99998;pointer-events:none;border:2.5px solid #e8b64c;border-radius:16px;box-shadow:0 0 0 9999px rgba(5,5,8,.66),0 0 24px rgba(232,182,76,.55);transition:all .45s cubic-bezier(.22,1,.36,1)}
+#ashTourArrow{position:fixed;z-index:99999;pointer-events:none;font-size:30px;color:#e8b64c;text-shadow:0 2px 10px rgba(0,0,0,.7);transition:all .45s cubic-bezier(.22,1,.36,1);animation:ashBounce 1s ease-in-out infinite}
+@keyframes ashBounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+#ashTourCard{position:fixed;z-index:100000;left:50%;transform:translateX(-50%);bottom:16px;width:min(430px,calc(100vw - 24px));background:rgba(16,16,22,.94);color:#f5efe2;border:1px solid rgba(232,182,76,.5);border-radius:18px;padding:16px 18px 14px;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+#ashTourCard .at-step{font-size:11px;letter-spacing:.14em;color:#e8b64c;font-weight:700}
+#ashTourCard .at-note{font-size:16.5px;line-height:1.55;margin:6px 0 12px;font-weight:600}
+#ashTourCard .at-bar{height:4px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-bottom:12px}
+#ashTourCard .at-bar i{display:block;height:100%;background:#e8b64c;border-radius:99px;transition:width .4s}
+#ashTourCard .at-row{display:flex;gap:8px;align-items:center}
+#ashTourCard button{cursor:pointer;border-radius:99px;padding:10px 18px;font-size:14.5px;font-weight:700;font-family:inherit;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f5efe2}
+#ashTourCard button.at-next{background:#e8b64c;color:#17130a;border-color:#e8b64c;flex:1}
+#ashTourCard button.at-skip{border:0;color:rgba(245,239,226,.65);padding:10px 6px}
+#ashTourCard button.at-voice{position:absolute;top:10px;right:12px;padding:6px 11px;font-size:15px;line-height:1}
+#ashTourBtn{position:fixed;z-index:99990;right:14px;bottom:14px;cursor:pointer;border:1px solid rgba(232,182,76,.6);background:rgba(16,16,22,.92);color:#e8b64c;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:800;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){#ashTourArrow{animation:none}#ashTourRing,#ashTourArrow{transition:none}}
+</style>
+<script>
+(function(){
+var KEY="gym",STEPS=[{"s": "#h1", "bn": "এটা জিম সিস্টেম ডেমো। আমি ধাপে ধাপে দেখাচ্ছি — শুধু “পরেরটা” চাপুন।", "en": "This is the gym system demo. I will guide you step by step — just tap Next."}, {"s": "#surfaces", "bn": "৪টা আলাদা লিংক: মালিক, রিসেপশন, মেম্বার, ওয়েবসাইট। যার ফোনে যার লিংক।", "en": "4 separate links: owner, reception, member, website. Each person gets their own link."}, {"s": "#ownerGate", "bn": "মালিকের লিংক: Gmail দিয়ে লগইন (ডেমোতে যেকোনো লিখলেই হবে)। ভেতরে আয়, বকেয়া, কে জিমে আছে।", "en": "Owner link: log in with Gmail (anything works in demo). Inside: income, dues, who is in the gym.", "click": "#surfaces button:nth-child(1)"}, {"s": "#entryGate", "bn": "রিসেপশনের লিংক: PIN 1234। মেম্বার স্ক্যান করলে সবুজ = স্বাগতম, হলুদ = ফি বাকি, লাল = এন্ট্রি বন্ধ।", "en": "Reception link: PIN 1234. Scan a member — green = welcome, yellow = fee due, red = entry blocked.", "click": ["#backBtn", "#surfaces button:nth-child(2)"]}, {"s": "#entryGate", "bn": "এই স্ক্যানটাই রিসেপশনের একজন করবেন, বাকি হিসাব অটো।", "en": "One reception person does this scan; the rest is automatic."}, {"s": "#memberGate", "bn": "মেম্বারের লিংক: মোবাইল + PIN 1234। নিজের QR (৩০ সেকেন্ডে বদলায়), উপস্থিতি, পেমেন্ট হিসাব।", "en": "Member link: mobile + PIN 1234. Their own QR (changes every 30s), attendance, payment history.", "click": ["#backBtn", "#surfaces button:nth-child(3)"]}, {"s": "#memberGate", "bn": "কার্ড শেয়ার করলেও ধরা পড়বে — QR বারবার বদলায়।", "en": "Card sharing gets caught — the QR keeps changing."}, {"s": "#trialForm", "bn": "ওয়েবসাইট: নতুন মানুষ ফ্রি ট্রায়াল ফর্ম ভরলে নাম সরাসরি মালিকের প্যানেলে উঠবে।", "en": "Website: a free-trial form puts the lead straight into the owner's panel.", "click": ["#backBtn", "#surfaces button:nth-child(4)"]}, {"s": "#surfaces", "bn": "ব্যস! এবার নিজে যেকোনো লিংকে ঢুকে চেষ্টা করুন।", "en": "Done! Now open any link and try it yourself.", "click": "#backBtn"}];
+function lang(){try{var a=localStorage.getItem('ash-lang')||localStorage.getItem('of_demo_lang');if(a)return a==='en'?'en':'bn'}catch(e){}return 'bn'}
+var L=lang(),i=-1,ring,arrow,card,btn;
+var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
+function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function speakNote(st,force){if(muted||!window.speechSynthesis||!st)return;if(!force&&spokenI===i)return;spokenI=i;
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(st[L]||'').replace(/[▶▼▲✓→←]/g,' '));
+ u.lang=L==='bn'?'bn-BD':'en-US';u.rate=.95;
+ var vs=speechSynthesis.getVoices()||[],v=null;
+ for(var k=0;k<vs.length;k++){if(vs[k].lang&&vs[k].lang.toLowerCase().indexOf(L==='bn'?'bn':'en')===0){v=vs[k];break}}
+ if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
+var T={bn:{step:'ধাপ',next:'পরেরটা →',back:'← আগেরটা',skip:'বাদ দিন',done:'শেষ ✓ নিজে চেষ্টা করুন',guide:'▶ গাইড দেখুন'},
+en:{step:'Step',next:'Next →',back:'← Back',skip:'Skip',done:'Done ✓ Try it yourself',guide:'▶ Watch guide'}};
+function el(s){return document.querySelector(s)}
+function makeBtn(){btn=document.createElement('button');btn.id='ashTourBtn';btn.type='button';btn.textContent=T[L].guide;btn.onclick=function(){start()};document.body.appendChild(btn)}
+function start(){i=0;spokenI=-2;if(btn)btn.style.display='none';
+ ring=document.createElement('div');ring.id='ashTourRing';
+ arrow=document.createElement('div');arrow.id='ashTourArrow';arrow.textContent='▼';
+ card=document.createElement('div');card.id='ashTourCard';card.setAttribute('role','dialog');
+ document.body.appendChild(ring);document.body.appendChild(arrow);document.body.appendChild(card);show()}
+function end(){stopVoice();spokenI=-2;[ring,arrow,card].forEach(function(x){if(x)x.remove()});ring=arrow=card=null;i=-1;
+ try{localStorage.setItem('ash-tour-'+KEY,'1')}catch(e){}
+ if(btn){btn.style.display='';btn.textContent=T[L].guide}}
+function show(){var st=STEPS[i];if(!st)return end();
+ if(st.click){(Array.isArray(st.click)?st.click:[st.click]).forEach(function(s,idx){setTimeout(function(){var c=el(s);if(c)c.click()},idx*350)})}
+ setTimeout(function(){var t=el(st.s);if(!t){i++;return show()}
+  t.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){place(t,st)},420)},st.click?(Array.isArray(st.click)?st.click.length*350+260:260):30)}
+function place(t,st){if(!card)return;var r=t.getBoundingClientRect(),pad=7;
+ ring.style.left=(r.left-pad)+'px';ring.style.top=(r.top-pad)+'px';
+ ring.style.width=(r.width+pad*2)+'px';ring.style.height=(r.height+pad*2)+'px';
+ var below=r.bottom>innerHeight-230;
+ arrow.textContent=below?'▲':'▼';
+ arrow.style.left=(r.left+r.width/2)+'px';
+ arrow.style.top=(below?r.top-pad-42:r.bottom+pad+4)+'px';
+ var last=i===STEPS.length-1;
+ card.innerHTML='<div class="at-step">'+T[L].step+' '+(i+1)+' / '+STEPS.length+'</div>'+
+ '<div class="at-note">'+st[L]+'</div><div class="at-bar"><i style="width:'+((i+1)/STEPS.length*100)+'%"></i></div>'+
+ '<div class="at-row">'+(i>0?'<button type="button" id="atBack">'+T[L].back+'</button>':'')+
+ '<button type="button" class="at-next" id="atNext">'+(last?T[L].done:T[L].next)+'</button>'+
+ (last?'':'<button type="button" class="at-skip" id="atSkip">'+T[L].skip+'</button>')+'<button type="button" class="at-voice" id="atVoice" aria-label="'+(L==='bn'?'ভয়েস চালু বা বন্ধ করুন':'Turn voice on or off')+'">'+(muted?'🔇':'🔊')+'</button></div>';speakNote(st);
+ el('#atVoice').onclick=function(){muted=!muted;try{localStorage.setItem('ash-tour-voice',muted?'0':'1')}catch(e){}this.textContent=muted?'🔇':'🔊';if(muted)stopVoice();else speakNote(st,true)};
+ el('#atNext').onclick=function(){i++;if(i>=STEPS.length)end();else show()};
+ var b=el('#atBack');if(b)b.onclick=function(){i--;show()};
+ var sk=el('#atSkip');if(sk)sk.onclick=end}
+addEventListener('resize',function(){if(i>=0&&card)show()});
+document.addEventListener('click',function(e){var id=e.target&&e.target.id;
+ if(id==='bBN'||id==='langBn')L='bn';if(id==='bEN'||id==='langEn')L='en';
+ if(btn&&i<0)btn.textContent=T[L].guide},true);
+makeBtn();
+var q=new URLSearchParams(location.search),seen=false;
+try{seen=!!localStorage.getItem('ash-tour-'+KEY)}catch(e){}
+if(q.get('tour')==='1'||!seen)setTimeout(start,900);
+})();
+</script>
 </body>
 </html>
