@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khati Bazar — Shop Website Demo</title><meta name="description" content="Online shop website demo, Basic Premium Luxury">
+<meta property="og:title" content="Khati Bazar — Shop Website Demo"><meta property="og:description" content="Online shop website demo, Basic Premium Luxury">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--acc:#2e7d32}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;padding-bottom:92px;overflow-x:hidden}
+img{max-width:100%}a{color:inherit}
+.sample{background:#111;color:#f5d67b;text-align:center;font-size:12px;letter-spacing:.14em;padding:7px 10px;text-transform:uppercase}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:6px;align-items:center;background:rgba(15,15,18,.92);backdrop-filter:blur(10px);padding:8px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.35);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{border:0;cursor:pointer;text-decoration:none;font:600 12px system-ui;padding:8px 9px;white-space:nowrap;border-radius:999px;background:transparent;color:#ddd}
+.bar button.on{background:var(--acc);color:#fff}
+.bar .sep{width:1px;height:22px;background:#444}
+.prem,.lux{display:none}
+body[data-pkg=premium] .prem{display:block}
+body[data-pkg=luxury] .prem,body[data-pkg=luxury] .lux{display:block}
+body[data-pkg=luxury] .tilt{transition:transform .25s ease;transform-style:preserve-3d}
+.goldline{display:none;height:4px;background:linear-gradient(90deg,transparent,#d4af37,#fff2c4,#d4af37,transparent)}
+body[data-pkg=luxury] .goldline{display:block}
+.rev{background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.4);border-radius:14px;padding:16px}
+.guide{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.guide .card{background:#fff;color:#161616;border-radius:18px;padding:22px;max-width:440px;width:100%}
+.guide button{border:0;background:var(--acc);color:#fff;font:700 14px system-ui;padding:11px 18px;border-radius:999px;cursor:pointer;margin-top:14px}
+.guide .ghost{background:#eee;color:#222;margin-left:8px}
+@media(max-width:560px){.bar button,.bar a{padding:8px 9px;font-size:12px}}
+
+body{background:#fbfbf7;color:#1c2a1e;font-family:system-ui,'Hind Siliguri',sans-serif}
+.top{background:#fff;border-bottom:1px solid #e3e8dd;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.top b{font-size:21px;color:#2e7d32}.cart{background:#2e7d32;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+.hero{max-width:1080px;margin:auto;padding:42px 20px 6px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.15}
+.hero p{color:#5a6b5c;margin-top:12px;font-size:17px}
+.chips{max-width:1080px;margin:auto;padding:20px;display:flex;gap:9px;flex-wrap:wrap}
+.chips span{border:1.5px solid #cfe0c8;border-radius:999px;padding:8px 15px;background:#fff;font-weight:600}
+.chips span.on{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.grid{max-width:1080px;margin:auto;padding:6px 20px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid #e3e8dd;border-radius:18px;overflow:hidden}
+.card .ph{height:150px;position:relative}
+.card .tag{position:absolute;top:10px;left:10px;background:#e65100;color:#fff;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px}
+.card .in{padding:15px}.card b{display:block;margin-bottom:5px}
+.card .pr{color:#2e7d32;font-weight:800}.card s{color:#9aa79b;font-weight:400;margin-left:6px}
+.card button{margin-top:11px;width:100%;background:#eef6ea;color:#2e7d32;border:0;padding:11px;border-radius:11px;font:700 14px system-ui;cursor:pointer}
+.wrap{max-width:1080px;margin:auto;padding:10px 20px 40px}
+body[data-pkg=luxury]{background:#101a11;color:#eaf3e6}
+body[data-pkg=luxury] .card{background:#18251a;border-color:#2a402c}
+body[data-pkg=luxury] .chips span{background:#18251a;border-color:#2a402c;color:#eaf3e6}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.bookform{display:grid;gap:10px;max-width:480px}.bookform input{padding:13px 15px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);font:inherit;background:transparent;color:inherit}.bookform button{background:var(--acc);color:#fff;border:0;padding:14px;border-radius:12px;font:700 15px system-ui;cursor:pointer}</style></head>
+<body data-pkg="basic">
+<div class="sample" data-bn="স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations" data-en="Sample demo website · ASH Creations">স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations</div>
+<div class="goldline"></div>
+
+<div class="top"><b data-bn="খাঁটি বাজার" data-en="Khati Bazar">খাঁটি বাজার</b>
+<span class="cart" data-bn="কার্ট · ০" data-en="Cart · 0">কার্ট · ০</span></div>
+<section class="hero"><h1 data-bn="খাঁটি খাবার, ঘরে পৌঁছে যাবে।" data-en="Pure food, delivered home.">খাঁটি খাবার, ঘরে পৌঁছে যাবে।</h1>
+<p data-bn="সারা দেশে ক্যাশ অন ডেলিভারি।" data-en="Cash on delivery, countrywide.">সারা দেশে ক্যাশ অন ডেলিভারি।</p></section>
+<div class="chips"><span class="on" data-bn="সব" data-en="All">সব</span><span data-bn="মধু ও ঘি" data-en="Honey & ghee">মধু ও ঘি</span><span data-bn="তেল" data-en="Oil">তেল</span><span data-bn="মসলা" data-en="Spices">মসলা</span><span data-bn="বাদাম" data-en="Nuts">বাদাম</span></div>
+<main class="grid"><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#f2c14e,#c98a1b)"><span class="tag" data-bn="অফার" data-en="Offer">অফার</span></div><div class="in">
+<b data-bn="অর্গানিক মধু ৫০০গ্রাম" data-en="Organic Honey 500g">অর্গানিক মধু ৫০০গ্রাম</b><span class="pr" data-bn="৳৬৫০" data-en="৳650">৳৬৫০</span><s data-bn="৳৮০০" data-en="৳800">৳৮০০</s>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#f7e3a1,#d9a93c)"></div><div class="in">
+<b data-bn="খাঁটি ঘি ৫০০গ্রাম" data-en="Pure Ghee 500g">খাঁটি ঘি ৫০০গ্রাম</b><span class="pr" data-bn="৳৯৫০" data-en="৳950">৳৯৫০</span>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#d9b23c,#8a6d14)"><span class="tag" data-bn="অফার" data-en="Offer">অফার</span></div><div class="in">
+<b data-bn="সরিষার তেল ১লি" data-en="Mustard Oil 1L">সরিষার তেল ১লি</b><span class="pr" data-bn="৳৩৮০" data-en="৳380">৳৩৮০</span><s data-bn="৳৪৫০" data-en="৳450">৳৪৫০</s>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#a05a2c,#5e3312)"></div><div class="in">
+<b data-bn="খেজুর গুড় ১কেজি" data-en="Date Molasses 1kg">খেজুর গুড় ১কেজি</b><span class="pr" data-bn="৳৪২০" data-en="৳420">৳৪২০</span>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#7a8a6d,#43523a)"></div><div class="in">
+<b data-bn="চিয়া সিড ২৫০গ্রাম" data-en="Chia Seeds 250g">চিয়া সিড ২৫০গ্রাম</b><span class="pr" data-bn="৳৩৫০" data-en="৳350">৳৩৫০</span>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#c98a5e,#7c4a26)"><span class="tag" data-bn="অফার" data-en="Offer">অফার</span></div><div class="in">
+<b data-bn="বাদাম মিক্স ৫০০গ্রাম" data-en="Mixed Nuts 500g">বাদাম মিক্স ৫০০গ্রাম</b><span class="pr" data-bn="৳৭৮০" data-en="৳780">৳৭৮০</span><s data-bn="৳৯০০" data-en="৳900">৳৯০০</s>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#f0a832,#b96f10)"></div><div class="in">
+<b data-bn="হলুদ গুঁড়া ২০০গ্রাম" data-en="Turmeric 200g">হলুদ গুঁড়া ২০০গ্রাম</b><span class="pr" data-bn="৳১৮০" data-en="৳180">৳১৮০</span>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div><div class="card tilt"><div class="ph" style="background:linear-gradient(140deg,#e8dcc0,#b8a67c)"></div><div class="in">
+<b data-bn="আখের চিনি ১কেজি" data-en="Cane Sugar 1kg">আখের চিনি ১কেজি</b><span class="pr" data-bn="৳২২০" data-en="৳220">৳২২০</span>
+<button data-bn="কার্টে যোগ করুন" data-en="Add to cart">কার্টে যোগ করুন</button></div></div></main>
+<div class="wrap">
+<section class="prem"><div class="rev"><b data-bn="স্যাম্পল রিভিউ" data-en="Sample review">স্যাম্পল রিভিউ</b>
+<p data-bn="“মধুটা একদম খাঁটি।” — আসল রিভিউ এখানে বসবে।" data-en="“The honey is truly pure.” — Real reviews go here.">“মধুটা একদম খাঁটি।” — আসল রিভিউ এখানে বসবে।</p></div>
+<div style="margin-top:24px"><form class="bookform" onsubmit="event.preventDefault();alert(document.body.lang==='en'?'Demo only':'ডেমো মাত্র')">
+<h3 data-bn="অর্ডার করুন" data-en="Place an order">অর্ডার করুন</h3><input placeholder="Your name" data-bnph="আপনার নাম" data-enph="Your name"><input placeholder="Mobile number" data-bnph="মোবাইল নম্বর" data-enph="Mobile number"><input placeholder="Address" data-bnph="ঠিকানা" data-enph="Address">
+<button type="submit" data-bn="WhatsApp এ পাঠান" data-en="Send on WhatsApp">WhatsApp এ পাঠান</button></form></div></section>
+<section class="lux" style="margin-top:32px;text-align:center"><h2 style="font-size:36px" data-bn="প্রিমিয়াম গিফট বক্স" data-en="Premium Gift Box">প্রিমিয়াম গিফট বক্স</h2>
+<p data-bn="উপহারের জন্য সাজানো বক্স, সারা দেশে ডেলিভারি।" data-en="A curated gift box, delivered countrywide.">উপহারের জন্য সাজানো বক্স, সারা দেশে ডেলিভারি।</p></section>
+<footer style="margin-top:40px;color:#7d8f7e"><p data-bn="ঢাকা থেকে সারা দেশে ডেলিভারি · 01XXX-XXXXXX" data-en="Delivered countrywide from Dhaka · 01XXX-XXXXXX">ঢাকা থেকে সারা দেশে ডেলিভারি · 01XXX-XXXXXX</p></footer>
+</div>
+<div class="bar">
+<a href="../" data-bn="← সব সেক্টর" data-en="← All sectors">← সব সেক্টর</a><span class="sep"></span>
+<button data-p="basic" class="on">Basic</button><button data-p="premium">Premium</button><button data-p="luxury">Luxury</button>
+<span class="sep"></span><button id="lb">বাংলা</button><button id="le">EN</button>
+<button id="gBtn" data-bn="▶ গাইড" data-en="▶ Guide">▶ গাইড</button></div>
+<div class="guide" id="guide"><div class="card"><p id="gTxt" style="font-size:17px;line-height:1.6"></p>
+<button id="gNext">পরের</button><button class="ghost" id="gSkip" data-bn="বন্ধ" data-en="Close">বন্ধ</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem('ash-web-lang')||'bn';
+function setLang(l){lang=l;localStorage.setItem('ash-web-lang',l);
+ document.querySelectorAll('[data-bn]').forEach(e=>{e.textContent=l==='bn'?e.dataset.bn:e.dataset.en});
+ document.querySelectorAll('[data-bnph]').forEach(e=>{e.placeholder=l==='bn'?e.dataset.bnph:e.dataset.enph});
+ $('lb').classList.toggle('on',l==='bn');$('le').classList.toggle('on',l==='en');}
+function setPkg(p){document.body.dataset.pkg=p;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPkg(b.dataset.p));
+$('lb').onclick=()=>setLang('bn');$('le').onclick=()=>setLang('en');
+const GN={bn:['উপরে প্যাকেজ বদলান: Basic, Premium, Luxury।','Basic এ সহজ ওয়েবসাইট। Premium এ গ্যালারি, রিভিউ আর বুকিং ফর্ম।','Luxury তে গ্র্যান্ড হিরো, 3D মোশন আর সব সেকশন।'],
+en:['Switch the package below: Basic, Premium, Luxury.','Basic is a simple website. Premium adds gallery, reviews and a booking form.','Luxury adds a grand hero, 3D motion and every section.']};
+let gi=0;
+function guide(i){gi=i;if(i>2){$('guide').style.display='none';return}
+ $('guide').style.display='flex';$('gTxt').textContent=GN[lang][i];
+ $('gNext').textContent=i===2?(lang==='bn'?'শেষ':'Done'):(lang==='bn'?'পরের':'Next');}
+$('gBtn').onclick=()=>guide(0);$('gNext').onclick=()=>guide(gi+1);
+$('gSkip').onclick=()=>$('guide').style.display='none';
+document.addEventListener('mousemove',e=>{if(document.body.dataset.pkg!=='luxury')return;
+ document.querySelectorAll('.tilt').forEach(el=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`})});
+setLang(lang);
+</script></body></html>
