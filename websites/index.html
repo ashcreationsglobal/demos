@@ -1,308 +1,128 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASH Creations — সব সেক্টরের ওয়েবসাইট ডেমো | Basic থেকে Luxury</title>
-<meta name="description" content="Restaurant, Gym, Dental, Salon, Barber, Online Shop — প্রতিটি সেক্টরের ওয়েবসাইট Basic, Premium ও Luxury প্যাকেজে কেমন দেখাবে, লাইভ প্রিভিউতে দেখুন।">
-<meta property="og:title" content="ASH Creations — Website Demo: Basic to Luxury">
-<meta property="og:description" content="সব সেক্টরের ওয়েবসাইট ডেমো — Basic, Premium, Luxury প্যাকেজে লাইভ প্রিভিউ।">
+<title>ASH Creations — সেক্টর অনুযায়ী ওয়েবসাইট ডেমো</title>
+<meta name="description" content="Restaurant, gym, dental, salon, barber, online shop — prottek sector er alada full website demo. Basic, Premium, Luxury package.">
+<meta property="og:title" content="ASH Creations — Website Demos by Sector">
+<meta property="og:description" content="6 sector, 6 alada full website. Basic theke Luxury.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&family=Noto+Serif+Bengali:wght@500;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#141310;--paper:#f6f1e7;--brass:#b98a2f;--line:#ddd2bd}
-body{font-family:Manrope,'Hind Siliguri',sans-serif;background:var(--paper);color:var(--ink)}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.brand{font-family:Fraunces,'Noto Serif Bengali',serif;font-weight:700;font-size:22px}
-.brand small{display:block;font-family:Manrope,'Hind Siliguri';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7a55}
-.tools{display:flex;gap:8px}
-.tools button{border:1.5px solid var(--ink);background:#fff;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
-.tools button.on{background:var(--ink);color:#fff}
-h1{font-family:Fraunces,'Noto Serif Bengali',serif;font-size:clamp(28px,6vw,46px);line-height:1.15;margin:22px 0 6px}
-.sub{color:#5d5540;max-width:640px}
-.lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a7a55;font-weight:800;margin:24px 0 8px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills button{border:1.5px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;transition:.2s}
-.pills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.seg{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;max-width:560px}
-.seg button{flex:1;padding:13px 6px;border:0;background:transparent;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px;color:#5d5540}
-.seg button.on{background:var(--brass);color:#fff}
-.seg button small{display:block;font-weight:600;font-size:11px;opacity:.85}
-.frame{margin-top:22px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(20,19,16,.16)}
-.chrome{display:flex;align-items:center;gap:8px;background:#ece4d2;padding:9px 14px;font-size:13px;color:#5d5540}
-.chrome i{width:11px;height:11px;border-radius:50%;background:#cbbd9c;display:inline-block}
-.chrome .url{background:#fff;border-radius:8px;padding:4px 12px;margin-left:6px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#preview{min-height:520px;position:relative}
-.feat{margin-top:18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px}
-.feat h3{font-family:Fraunces,'Noto Serif Bengali',serif;margin-bottom:10px}
-.feat ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px}
-.feat li::before{content:"✓ ";color:var(--brass);font-weight:800}
-.cta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
-.cta a{background:#1d7a4f;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px}
-.cta span{align-self:center;color:#5d5540;font-size:14px}
-footer{margin-top:34px;color:#8a7a55;font-size:13px;text-align:center}
-/* ---- preview site ---- */
-.site{font-family:Manrope,'Hind Siliguri',sans-serif}
-.site .snav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:8px;flex-wrap:wrap}
-.site .slogo{font-weight:800;font-size:19px}
-.site .slinks{font-size:13px;opacity:.85}
-.site .hero{padding:44px 22px;text-align:center;position:relative;overflow:hidden}
-.site .hero h2{font-size:clamp(26px,5.4vw,42px);line-height:1.15}
-.site .hero p{margin:10px auto 18px;max-width:520px;opacity:.88}
-.site .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px}
-.site .sec{padding:30px 22px}
-.site .sec h3{font-size:22px;margin-bottom:14px;text-align:center}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:860px;margin:0 auto}
-.svc .card{border-radius:14px;padding:16px}
-.svc .card b{display:block;margin-bottom:4px}
-.svc .card span{font-weight:800}
-.basic .svc{grid-template-columns:1fr;max-width:560px}
-.basic .card{border-bottom:1px solid #e5e0d5;border-radius:0;padding:11px 4px;display:flex;justify-content:space-between}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-width:860px;margin:0 auto}
-.gal div{height:96px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:rgba(255,255,255,.9)}
-.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:860px;margin:0 auto}
-.rev div{border-radius:14px;padding:16px;font-size:14px}
-.rev .stars{letter-spacing:2px}
-form.book{max-width:460px;margin:0 auto;display:grid;gap:10px}
-form.book input,form.book select{padding:12px 14px;border-radius:10px;border:1.5px solid #d8d2c4;font-family:inherit;font-size:15px;width:100%}
-.contact{text-align:center;padding:26px 20px;font-size:15px;line-height:1.8}
-.stats{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;padding:8px 16px 26px;text-align:center}
-.stats b{font-size:24px;display:block}
-.mapph{max-width:860px;margin:0 auto;height:150px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;background:repeating-linear-gradient(45deg,#e9e2cf 0 14px,#dfd5ba 14px 28px);color:#6d6046}
-.sampletag{position:absolute;top:10px;right:10px;background:rgba(20,19,16,.78);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 10px;border-radius:999px;z-index:5}
-.wafloat{position:absolute;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#1d7a4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:5}
-.luxury .hero{padding:64px 22px}
-.luxury .hero h2{font-family:Fraunces,'Noto Serif Bengali',serif}
-.tilt{transition:transform .25s ease;will-change:transform}
-.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);background-size:250% 100%;animation:sh 4.5s ease-in-out infinite;pointer-events:none}
-@keyframes sh{0%{background-position:120% 0}100%{background-position:-120% 0}}
-.fadein{animation:fi .45s ease}
-@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.shine,.fadein{animation:none}}
-/* ---- tour ---- */
-#pop{position:fixed;inset:0;background:rgba(20,19,16,.55);display:none;align-items:center;justify-content:center;z-index:99990;padding:16px}
-#pop .box{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 24px;text-align:center;position:relative}
-#pop h2{font-family:Fraunces,'Noto Serif Bengali',serif;margin-bottom:8px}
-#pop p{color:#5d5540;margin-bottom:18px}
-#pop .go{background:var(--brass);color:#fff;border:0;padding:13px 24px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}
-#pop .skip{background:none;border:0;color:#5d5540;font-weight:700;cursor:pointer;margin-left:10px;font-family:inherit}
-#pop .x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:20px;cursor:pointer;color:#8a7a55}
-#ring{position:fixed;z-index:99998;pointer-events:none;border:3px solid var(--brass);border-radius:16px;box-shadow:0 0 0 9999px rgba(20,19,16,.6);display:none;transition:all .35s ease}
-#note{position:fixed;z-index:99999;left:50%;transform:translateX(-50%);bottom:18px;width:min(440px,92vw);background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.35);display:none}
-#note .bar{height:5px;background:#ece4d2;border-radius:99px;margin:10px 0}
-#note .bar i{display:block;height:100%;background:var(--brass);border-radius:99px;transition:width .3s}
-#note button{border:0;padding:9px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
-#note .nx{background:var(--ink);color:#fff}
-#note .bk,#note .sk{background:#ece4d2;color:var(--ink)}
-#note .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div class="brand">ASH Creations<small id="brandSub">Website Demo Portfolio</small></div>
-  <div class="tools">
-    <button id="guideBtn" type="button">▶ <span id="guideLbl">গাইড দেখুন</span></button>
-    <button id="langBn" class="on" type="button">বাংলা</button>
-    <button id="langEn" type="button">English</button>
-  </div>
-</header>
-<h1 id="h1">আপনার ব্যবসার ওয়েবসাইট, তিন প্যাকেজে</h1>
-<p class="sub" id="sub">সেক্টর বাছুন, তারপর Basic, Premium বা Luxury — নিচে লাইভ প্রিভিউতে দেখুন ওয়েবসাইটটা ঠিক কেমন দেখাবে। সব নাম ও দাম নমুনা।</p>
-
-<div class="lbl" id="lblSector">১ · সেক্টর বাছুন</div>
-<div class="pills" id="sectors"></div>
-
-<div class="lbl" id="lblPkg">২ · প্যাকেজ বাছুন</div>
-<div class="seg" id="pkgs"></div>
-
-<div class="frame" id="frame">
-  <div class="chrome"><i></i><i></i><i></i><span class="url" id="fakeUrl">yourbusiness.com</span></div>
-  <div id="preview"></div>
-</div>
-
-<div class="feat" id="featBox"></div>
-
-<div class="cta">
-  <a id="waMain" href="https://wa.me/8801918151918" target="_blank" rel="noopener">WhatsApp</a>
-  <span id="ctaNote">পছন্দের সেক্টর আর প্যাকেজটা জানালেই হবে — দাম আলোচনায় ঠিক হবে।</span>
-</div>
-<footer id="foot">ASH Creations · সব ডেমোতে নমুনা তথ্য ব্যবহার করা হয়েছে</footer>
-</div>
-
-<div id="pop"><div class="box">
-  <button class="x" id="popX" type="button" aria-label="Close">×</button>
-  <h2 id="popH">ওয়েবসাইট ডেমোতে স্বাগতম</h2>
-  <p id="popP">ছোট্ট গাইডেড ট্যুরে দেখুন — সেক্টর আর প্যাকেজ বদলালে ওয়েবসাইট কেমন বদলে যায়। ভয়েসসহ, এক মিনিটেরও কম।</p>
-  <button class="go" id="popGo" type="button">▶ গাইড শুরু করুন</button>
-  <button class="skip" id="popSkip" type="button">নিজে দেখব</button>
-</div></div>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,'Hind Siliguri',sans-serif;background:#f4efe6;color:#1d1a15;overflow-x:hidden}
+.hero{text-align:center;padding:56px 20px 8px}
+.hero small{letter-spacing:.4em;font-size:11px;text-transform:uppercase;color:#8a7a5c}
+.hero h1{font-family:Fraunces,'Noto Serif Bengali',serif;font-size:clamp(38px,7vw,68px);font-weight:900;line-height:1.08;margin-top:10px}
+.hero p{color:#6b5f4c;margin-top:14px;font-size:17px}
+.lang{position:fixed;top:14px;right:14px;z-index:50;display:flex;background:#fff;border:1px solid #ddd2bd;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:9px 15px;font:700 13px system-ui;cursor:pointer}
+.lang button.on{background:#1d1a15;color:#f4efe6}
+#pkgs{max-width:900px;margin:30px auto 6px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#pkgs div{background:#fff;border:1px solid #e2d7c0;border-radius:16px;padding:18px;text-align:center}
+#pkgs b{font-size:18px}#pkgs p{color:#6b5f4c;font-size:14px;margin-top:6px;line-height:1.55}
+#pkgs .lux{border-color:#d4af37;background:#fffaf0}
+#sectors{max-width:1080px;margin:auto;padding:30px 20px 10px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid #e2d7c0;transition:transform .25s ease,box-shadow .25s ease;display:block}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(60,45,15,.16)}
+.pv{height:190px;position:relative;overflow:hidden}
+.card .in{padding:18px}.card h3{font-size:21px}.card p{color:#6b5f4c;margin-top:6px;line-height:1.55;font-size:15px}
+.card .go{margin-top:13px;font-weight:800;color:#8a5a12}
+.pv-rest{background:#f7f0e3;text-align:center;padding-top:26px;font-family:Fraunces,serif}
+.pv-rest b{font-size:30px;color:#241a12}.pv-rest i{display:block;border-bottom:2px dotted #b49b78;margin:14px 30px}
+.pv-gym{background:#101114;color:#f2f2ee;padding:24px}
+.pv-gym b{font-size:38px;font-weight:900;line-height:.95;display:block}.pv-gym span{color:#c8f542}
+.pv-gym .pl{position:absolute;right:-24px;bottom:-24px;width:130px;height:130px;border-radius:50%;border:16px solid #26282e;outline:3px solid #c8f542}
+.pv-dent{background:#eef7f7;padding:24px}
+.pv-dent .appt{background:#fff;border-radius:16px;box-shadow:0 14px 30px rgba(14,80,90,.15);padding:16px;max-width:210px}
+.pv-dent .slot span{border:1.5px solid #bfe0e2;border-radius:999px;padding:4px 10px;font-size:12px}
+.pv-dent .slot span.on{background:#0e7c86;color:#fff}
+.pv-salon{background:#faf3ec;display:flex;gap:12px;justify-content:center;padding-top:26px}
+.pv-salon i{width:88px;height:150px;border-radius:999px 999px 10px 10px;border:1px solid #d9b8c9;padding:6px}
+.pv-salon i div{height:100%;border-radius:999px 999px 8px 8px}
+.pv-barber{background:#e9e0cd;padding:20px}
+.pv-barber .tk{background:#f7f0dc;border:2px dashed #26201a;padding:16px;font-family:'Space Mono',monospace;text-align:center}
+.pv-barber .pole{height:10px;background:repeating-linear-gradient(45deg,#a33 0 16px,#f4ead2 16px 32px,#2a4a7f 32px 48px,#f4ead2 48px 64px);margin-bottom:14px}
+.pv-shop{background:#fbfbf7;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-shop div{border:1px solid #e3e8dd;border-radius:12px;overflow:hidden;background:#fff}
+.pv-shop i{display:block;height:74px}.pv-shop b{display:block;padding:9px;font-size:13px}
+#bookNote{max-width:900px;margin:26px auto 0;padding:0 20px;text-align:center;color:#6b5f4c;line-height:1.7}
+.wa{display:block;max-width:420px;margin:24px auto 60px;text-align:center;background:#1faa55;color:#fff;font-weight:800;font-size:17px;padding:17px;border-radius:999px;text-decoration:none}
+.pop{position:fixed;inset:0;background:rgba(20,16,8,.62);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.pop .card2{background:#fff;border-radius:22px;padding:30px;max-width:440px;text-align:center;position:relative}
+.pop h2{font-family:Fraunces,'Noto Serif Bengali',serif;font-size:28px}
+.pop p{color:#6b5f4c;line-height:1.7;margin:14px 0 22px}
+.pop .go2{background:#1d1a15;color:#f4efe6;border:0;padding:14px 26px;border-radius:999px;font:800 15px system-ui;cursor:pointer}
+.pop .skip{background:transparent;border:0;padding:14px 18px;font:700 15px system-ui;cursor:pointer;color:#6b5f4c}
+.pop .x{position:absolute;top:10px;right:14px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#999}
+#ring{position:fixed;z-index:98;pointer-events:none;border:2.5px solid #d4af37;border-radius:16px;box-shadow:0 0 0 9999px rgba(10,8,4,.6);display:none;transition:all .35s ease}
+#note{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#fff;border-radius:18px;padding:18px 20px;max-width:460px;width:calc(100vw - 32px);box-shadow:0 24px 50px rgba(0,0,0,.3);display:none}
+#noteBar{height:5px;background:#d4af37;border-radius:99px;width:20%;margin-bottom:12px;transition:width .3s}
+#note button{border:0;background:#1d1a15;color:#f4efe6;padding:10px 18px;border-radius:999px;font:700 14px system-ui;cursor:pointer;margin-top:14px}
+#note .ghost{background:#eee;color:#222}
+.guideBtn{position:fixed;left:14px;bottom:14px;z-index:50;background:#1d1a15;color:#f4efe6;border:0;padding:12px 18px;border-radius:999px;font:700 14px system-ui;cursor:pointer}
+@media(max-width:820px){#cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#cards,#pkgs{grid-template-columns:1fr}}
+</style></head><body>
+<div class="lang"><button id="lb">বাংলা</button><button id="le">EN</button></div>
+<header class="hero"><small>ASH Creations</small>
+<h1 data-bn="আপনার সেক্টরের ওয়েবসাইট" data-en="A website for your sector">আপনার সেক্টরের ওয়েবসাইট</h1>
+<p data-bn="প্রতিটি সেক্টরের আলাদা ফুল ওয়েবসাইট। ভিতরে Basic, Premium, Luxury বদলে দেখুন।" data-en="A separate full website for every sector. Inside, switch Basic, Premium and Luxury.">প্রতিটি সেক্টরের আলাদা ফুল ওয়েবসাইট। ভিতরে Basic, Premium, Luxury বদলে দেখুন।</p></header>
+<section id="pkgs">
+<div><b>Basic</b><p data-bn="সহজ ওয়েবসাইট: হিরো, সার্ভিস, যোগাযোগ।" data-en="Simple website: hero, services, contact.">সহজ ওয়েবসাইট: হিরো, সার্ভিস, যোগাযোগ।</p></div>
+<div><b>Premium</b><p data-bn="গ্যালারি, রিভিউ, বুকিং ফর্ম, মোশন।" data-en="Gallery, reviews, booking form, motion.">গ্যালারি, রিভিউ, বুকিং ফর্ম, মোশন।</p></div>
+<div class="lux"><b>Luxury</b><p data-bn="গ্র্যান্ড হিরো, 3D মোশন, সব সেকশন।" data-en="Grand hero, 3D motion, every section.">গ্র্যান্ড হিরো, 3D মোশন, সব সেকশন।</p></div>
+</section>
+<main id="sectors"><div id="cards">
+<a class="card" href="restaurant/"><div class="pv pv-rest"><b>Shahi Dastarkhan</b><i></i><i></i><i></i></div>
+<div class="in"><h3 data-bn="রেস্টুরেন্ট" data-en="Restaurant">রেস্টুরেন্ট</h3>
+<p data-bn="এডিটোরিয়াল মেনু লেআউট, টেবিল বুকিং।" data-en="Editorial menu layout, table booking.">এডিটোরিয়াল মেনু লেআউট, টেবিল বুকিং।</p>
+<div class="go" data-bn="ওয়েবসাইট দেখুন →" data-en="View website →">ওয়েবসাইট দেখুন →</div></div></a>
+<a class="card" href="gym/"><div class="pv pv-gym"><b>IRON<br><span>HOUSE</span></b><div class="pl"></div></div>
+<div class="in"><h3 data-bn="জিম" data-en="Gym">জিম</h3>
+<p data-bn="বোল্ড স্প্লিট হিরো, মেম্বারশিপ, ক্লাসের সময়।" data-en="Bold split hero, membership, timetable.">বোল্ড স্প্লিট হিরো, মেম্বারশিপ, ক্লাসের সময়।</p>
+<div class="go" data-bn="ওয়েবসাইট দেখুন →" data-en="View website →">ওয়েবসাইট দেখুন →</div></div></a>
+<a class="card" href="dental/"><div class="pv pv-dent"><div class="appt"><b data-bn="সময় বাছুন" data-en="Pick a time">সময় বাছুন</b>
+<div class="slot" style="margin-top:10px"><span>10 AM</span> <span class="on">12 PM</span> <span>4 PM</span></div></div></div>
+<div class="in"><h3 data-bn="ডেন্টাল ক্লিনিক" data-en="Dental Clinic">ডেন্টাল ক্লিনিক</h3>
+<p data-bn="পরিষ্কার ক্লিনিকাল লেআউট, অ্যাপয়েন্টমেন্ট কার্ড।" data-en="Clean clinical layout, appointment card.">পরিষ্কার ক্লিনিকাল লেআউট, অ্যাপয়েন্টমেন্ট কার্ড।</p>
+<div class="go" data-bn="ওয়েবসাইট দেখুন →" data-en="View website →">ওয়েবসাইট দেখুন →</div></div></a>
+<a class="card" href="salon/"><div class="pv pv-salon">
+<i><div style="background:linear-gradient(165deg,#e8b7cd,#9c4a74)"></div></i>
+<i><div style="background:linear-gradient(165deg,#f3d9c8,#c98a5e)"></div></i>
+<i><div style="background:linear-gradient(165deg,#5a2a4a,#24101f)"></div></i></div>
+<div class="in"><h3 data-bn="সেলুন" data-en="Salon">সেলুন</h3>
+<p data-bn="এলিগ্যান্ট আর্চ লেআউট, ব্রাইডাল প্যাকেজ।" data-en="Elegant arch layout, bridal packages.">এলিগ্যান্ট আর্চ লেআউট, ব্রাইডাল প্যাকেজ।</p>
+<div class="go" data-bn="ওয়েবসাইট দেখুন →" data-en="View website →">ওয়েবসাইট দেখুন →</div></div></a>
+<a class="card" href="barber/"><div class="pv pv-barber"><div class="pole"></div>
+<div class="tk"><b>KINGS BARBER</b><br><small>— PRICE BOARD —</small></div></div>
+<div class="in"><h3 data-bn="বার্বার শপ" data-en="Barber Shop">বার্বার শপ</h3>
+<p data-bn="ভিনটেজ টিকিট আর দামের বোর্ড লেআউট।" data-en="Vintage ticket and price-board layout.">ভিনটেজ টিকিট আর দামের বোর্ড লেআউট।</p>
+<div class="go" data-bn="ওয়েবসাইট দেখুন →" data-en="View website →">ওয়েবসাইট দেখুন →</div></div></a>
+<a class="card" href="shop/"><div class="pv pv-shop">
+<div><i style="background:linear-gradient(140deg,#f2c14e,#c98a1b)"></i><b data-bn="অর্গানিক মধু" data-en="Organic Honey">অর্গানিক মধু</b></div>
+<div><i style="background:linear-gradient(140deg,#f7e3a1,#d9a93c)"></i><b data-bn="খাঁটি ঘি" data-en="Pure Ghee">খাঁটি ঘি</b></div></div>
+<div class="in"><h3 data-bn="অনলাইন শপ" data-en="Online Shop">অনলাইন শপ</h3>
+<p data-bn="প্রোডাক্ট গ্রিড, কার্ট, ক্যাশ অন ডেলিভারি।" data-en="Product grid, cart, cash on delivery.">প্রোডাক্ট গ্রিড, কার্ট, ক্যাশ অন ডেলিভারি।</p>
+<div class="go" data-bn="ওয়েবসাইট দেখুন →" data-en="View website →">ওয়েবসাইট দেখুন →</div></div></a>
+</div></main>
+<p id="bookNote" data-bn="Premium আর Luxury ওয়েবসাইটে বুকিং ফর্ম থাকে। কাস্টমার বুকিং করলেই WhatsApp এ খবর পাবেন। সব ডেমো স্যাম্পল, আসল নাম-ছবি-দাম আপনার ব্যবসার বসবে।" data-en="Premium and Luxury websites include a booking form. When a customer books, you get it on WhatsApp. All demos are samples; your real name, photos and prices go in.">Premium আর Luxury ওয়েবসাইটে বুকিং ফর্ম থাকে। কাস্টমার বুকিং করলেই WhatsApp এ খবর পাবেন। সব ডেমো স্যাম্পল, আসল নাম-ছবি-দাম আপনার ব্যবসার বসবে।</p>
+<a class="wa" id="waMain" href="https://wa.me/8801918151918?text=Assalamu%20alaikum.%20Website%20demo%20dekhlam." data-bn="WhatsApp এ কথা বলুন" data-en="Chat on WhatsApp">WhatsApp এ কথা বলুন</a>
+<button class="guideBtn" id="guideBtn" data-bn="▶ গাইড দেখুন" data-en="▶ Watch guide">▶ গাইড দেখুন</button>
+<div class="pop" id="pop"><div class="card2"><button class="x" id="popX">×</button>
+<h2 data-bn="ওয়েবসাইট ডেমোতে স্বাগতম" data-en="Welcome to the website demos">ওয়েবসাইট ডেমোতে স্বাগতম</h2>
+<p data-bn="ছোট্ট গাইডেড ট্যুরে বুঝে নিন কোন সেক্টরের ওয়েবসাইট কেমন, আর Basic থেকে Luxury তে কী বদলায়। ভয়েসসহ, এক মিনিটে।" data-en="A short guided tour: what each sector website looks like, and what changes from Basic to Luxury. With voice, in one minute.">ছোট্ট গাইডেড ট্যুরে বুঝে নিন কোন সেক্টরের ওয়েবসাইট কেমন, আর Basic থেকে Luxury তে কী বদলায়। ভয়েসসহ, এক মিনিটে।</p>
+<button class="go2" id="popGo" data-bn="▶ গাইড শুরু করুন" data-en="▶ Start the guide">▶ গাইড শুরু করুন</button>
+<button class="skip" id="popSkip" data-bn="নিজে দেখব" data-en="I'll look myself">নিজে দেখব</button></div></div>
 <div id="ring"></div>
-<div id="note">
-  <div id="noteTxt"></div>
-  <div class="bar"><i id="noteBar"></i></div>
-  <div class="row">
-    <button class="sk" id="noteSkip" type="button">বাদ দিন</button>
-    <button class="bk" id="noteBack" type="button">পেছনে</button>
-    <button class="nx" id="noteNext" type="button">পরের</button>
-  </div>
-</div>
+<div id="note"><div id="noteBar"></div><p id="noteTxt" style="line-height:1.65"></p>
+<button id="noteNext">পরের</button> <button class="ghost" id="noteBack">পিছনে</button> <button class="ghost" id="noteSkip">বন্ধ</button></div>
 <audio id="tourAudio" preload="none"></audio>
-
 <script>
-const UI={
- bn:{brandSub:'ওয়েবসাইট ডেমো পোর্টফোলিও',guide:'গাইড দেখুন',h1:'আপনার ব্যবসার ওয়েবসাইট, তিন প্যাকেজে',
- sub:'সেক্টর বাছুন, তারপর Basic, Premium বা Luxury — নিচে লাইভ প্রিভিউতে দেখুন ওয়েবসাইটটা ঠিক কেমন দেখাবে। সব নাম ও দাম নমুনা।',
- lblSector:'১ · সেক্টর বাছুন',lblPkg:'২ · প্যাকেজ বাছুন',ctaNote:'পছন্দের সেক্টর আর প্যাকেজটা জানালেই হবে — দাম আলোচনায় ঠিক হবে।',
- foot:'ASH Creations · সব ডেমোতে নমুনা তথ্য ব্যবহার করা হয়েছে',sample:'নমুনা ডেমো',
- pkgs:{basic:['Basic','সহজ ও পরিষ্কার'],premium:['Premium','বেশি সেকশন, বুকিং'],luxury:['Luxury','গ্র্যান্ড, অ্যানিমেশন']},
- featH:p=>p+' প্যাকেজে যা যা থাকে',
- feats:{basic:['হোম পেজ + সার্ভিস তালিকা','মোবাইল-বান্ধব ডিজাইন','কল ও WhatsApp বাটন','ঠিকানা ও খোলার সময়','Google-এ খোঁজার প্রস্তুতি'],
- premium:['Basic-এর সবকিছু','ছবির গ্যালারি সেকশন','কাস্টমার রিভিউ সেকশন','অনলাইন বুকিং ফর্ম','রঙিন প্রিমিয়াম ডিজাইন + মোশন','WhatsApp-এ সরাসরি বুকিং'],
- luxury:['Premium-এর সবকিছু','গ্র্যান্ড হিরো + 3D টিল্ট অ্যানিমেশন','সোনালি প্রিমিয়াম ফিনিশ','সব সেকশন: গ্যালারি, রিভিউ, বুকিং, ম্যাপ','দুই ভাষা: বাংলা + English','সব ফোনে স্মুথ মোশন']},
- home:'হোম',services:'সার্ভিস ও দাম',gallery:'গ্যালারি',reviews:'কাস্টমার রিভিউ',book:'বুকিং করুন',contact:'যোগাযোগ',
- reviewSample:'নমুনা রিভিউ',revTxt:'সার্ভিস খুব ভালো, আবার আসব ইনশাআল্লাহ।',revTxt2:'পরিষ্কার জায়গা, ব্যবহারও ভালো।',
- namePh:'আপনার নাম',phonePh:'মোবাইল নম্বর',sendWa:'WhatsApp-এ পাঠান',mapPh:'📍 এখানে Google Map বসবে',
- hours:'খোলা: সকাল ৯টা – রাত ১০টা',area:'নমুনা এলাকা, ঢাকা',photoPh:'ছবি বসবে',
- popH:'ওয়েবসাইট ডেমোতে স্বাগতম',popP:'ছোট্ট গাইডেড ট্যুরে দেখুন — সেক্টর আর প্যাকেজ বদলালে ওয়েবসাইট কেমন বদলে যায়। ভয়েসসহ, এক মিনিটেরও কম।',
- popGo:'▶ গাইড শুরু করুন',popSkip:'নিজে দেখব',next:'পরের',back:'পেছনে',skip:'বাদ দিন',done:'শেষ',step:'ধাপ'},
- en:{brandSub:'Website Demo Portfolio',guide:'Watch guide',h1:'Your business website, in three packages',
- sub:'Pick a sector, then Basic, Premium or Luxury — see exactly how the website will look in the live preview below. All names and prices are samples.',
- lblSector:'1 · Pick a sector',lblPkg:'2 · Pick a package',ctaNote:'Just tell us your sector and package — price is settled in discussion.',
- foot:'ASH Creations · All demos use sample information',sample:'SAMPLE DEMO',
- pkgs:{basic:['Basic','Simple & clean'],premium:['Premium','More sections, booking'],luxury:['Luxury','Grand, animated']},
- featH:p=>p+' package includes',
- feats:{basic:['Home page + service list','Mobile-friendly design','Call & WhatsApp buttons','Address & opening hours','Ready to be found on Google'],
- premium:['Everything in Basic','Photo gallery section','Customer review section','Online booking form','Rich premium design + motion','Booking straight to WhatsApp'],
- luxury:['Everything in Premium','Grand hero + 3D tilt animation','Golden premium finish','Every section: gallery, reviews, booking, map','Two languages: Bangla + English','Smooth motion on every phone']},
- home:'Home',services:'Services & Prices',gallery:'Gallery',reviews:'Customer Reviews',book:'Book Now',contact:'Contact',
- reviewSample:'Sample review',revTxt:'Great service, will come again.',revTxt2:'Clean place, friendly people.',
- namePh:'Your name',phonePh:'Mobile number',sendWa:'Send on WhatsApp',mapPh:'📍 Google Map goes here',
- hours:'Open: 9 AM – 10 PM',area:'Sample Area, Dhaka',photoPh:'Photo goes here',
- popH:'Welcome to the website demo',popP:'Take the short guided tour — see how the website changes with sector and package. With voice, under a minute.',
- popGo:'▶ Start guide',popSkip:'I will look myself',next:'Next',back:'Back',skip:'Skip',done:'Done',step:'Step'}
-};
-const SECTORS=[
- {id:'restaurant',icon:'🍽',c:{deep:'#4a2113',main:'#b5502a',soft:'#f7e8dc',accent:'#e09a3c'},
-  name:{bn:'জাফরান টেবিল রেস্টুরেন্ট',en:'Saffron Table Restaurant'},label:{bn:'রেস্টুরেন্ট',en:'Restaurant'},
-  tag:{bn:'পরিবার নিয়ে খাওয়ার সেরা জায়গা',en:'The best place for a family meal'},
-  cta:{bn:'টেবিল বুক করুন',en:'Book a Table'},
-  svc:[['চিকেন বিরিয়ানি','Chicken Biryani',320],['বিফ তেহারি','Beef Tehari',380],['গ্রিল চিকেন','Grill Chicken',450],['ফালুদা','Faluda',180],['বোরহানি','Borhani',80],['স্পেশাল প্ল্যাটার','Special Platter',899]]},
- {id:'gym',icon:'🏋',c:{deep:'#14161a',main:'#23262d',soft:'#eef0e6',accent:'#b7d92e'},
-  name:{bn:'আয়রনপালস জিম',en:'IronPulse Gym'},label:{bn:'জিম',en:'Gym'},
-  tag:{bn:'শক্তি গড়ুন, প্রতিদিন',en:'Build strength, every day'},
-  cta:{bn:'ফ্রি ট্রায়াল নিন',en:'Get Free Trial'},
-  svc:[['মাসিক মেম্বারশিপ','Monthly Membership',1500],['৩ মাসের প্যাকেজ','3-Month Package',3900],['পার্সোনাল ট্রেইনার','Personal Trainer',5000],['কার্ডিও জোন','Cardio Zone',1000],['ওয়েট ট্রেনিং','Weight Training',1200],['ডায়েট প্ল্যান','Diet Plan',2000]]},
- {id:'dental',icon:'🦷',c:{deep:'#0b3b42',main:'#12808f',soft:'#e2f3f4',accent:'#2bb3a3'},
-  name:{bn:'স্মাইলকেয়ার ডেন্টাল',en:'SmileCare Dental'},label:{bn:'ডেন্টাল',en:'Dental'},
-  tag:{bn:'যত্নে হাসি, ব্যথা ছাড়াই',en:'Gentle care for your smile'},
-  cta:{bn:'অ্যাপয়েন্টমেন্ট নিন',en:'Book Appointment'},
-  svc:[['দাঁত পরিষ্কার','Teeth Cleaning',1000],['ফিলিং','Filling',1500],['রুট ক্যানাল','Root Canal',6000],['দাঁত সাদা করা','Teeth Whitening',8000],['ব্রেসেস','Braces',35000],['চেকআপ','Checkup',500]]},
- {id:'salon',icon:'✂',c:{deep:'#3d1530',main:'#8c2f63',soft:'#f9e8f1',accent:'#d9a441'},
-  name:{bn:'গ্লো স্টুডিও সেলুন',en:'Glow Studio Salon'},label:{bn:'সেলুন',en:'Salon'},
-  tag:{bn:'আপনার সৌন্দর্য, আমাদের যত্নে',en:'Your beauty, in our care'},
-  cta:{bn:'স্লট বুক করুন',en:'Book a Slot'},
-  svc:[['হেয়ার কাট','Hair Cut',400],['ফেসিয়াল','Facial',1200],['ব্রাইডাল মেকওভার','Bridal Makeover',8000],['হেয়ার কালার','Hair Colour',2500],['ম্যানিকিউর','Manicure',600],['পার্টি মেকআপ','Party Makeup',3000]]},
- {id:'barber',icon:'💈',c:{deep:'#1c1710',main:'#3a2c1a',soft:'#f3ead9',accent:'#d99a2b'},
-  name:{bn:'শার্পকাট বার্বার শপ',en:'SharpCut Barber Shop'},label:{bn:'বার্বার',en:'Barber'},
-  tag:{bn:'নিখুঁত কাট, প্রতিবার',en:'A sharp cut, every time'},
-  cta:{bn:'চেয়ার বুক করুন',en:'Book a Chair'},
-  svc:[['চুল কাটা','Haircut',250],['দাড়ি ট্রিম','Beard Trim',150],['হেয়ার স্পা','Hair Spa',700],['ফেসিয়াল','Facial',800],['কালার','Hair Colour',1200],['কম্বো প্যাকেজ','Combo Package',500]]},
- {id:'shop',icon:'🛍',c:{deep:'#0f3524',main:'#17704a',soft:'#e6f3ec',accent:'#f08c1e'},
-  name:{bn:'ঢাকা মার্ট অনলাইন শপ',en:'Dhaka Mart Online Shop'},label:{bn:'অনলাইন শপ',en:'Online Shop'},
-  tag:{bn:'ঘরে বসে অর্ডার, দ্রুত ডেলিভারি',en:'Order from home, fast delivery'},
-  cta:{bn:'অর্ডার করুন',en:'Order Now'},
-  svc:[['ওয়্যারলেস ইয়ারবাড','Wireless Earbuds',1299],['স্মার্ট ওয়াচ','Smart Watch',2499],['পাওয়ার ব্যাংক','Power Bank',999],['ব্লুটুথ স্পিকার','Bluetooth Speaker',1799],['ফোন কভার','Phone Cover',349],['চার্জার','Fast Charger',599]]}
-];
-let lang=localStorage.getItem('ash-web-lang')||'bn';
-let sector=SECTORS[0], pkg='premium';
 const $=id=>document.getElementById(id);
-const bnNum=n=>lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
-const price=n=>'৳'+bnNum(n.toLocaleString('en-IN'));
-
-function renderSelectors(){
- const t=UI[lang];
- $('sectors').innerHTML=SECTORS.map(s=>`<button type="button" data-s="${s.id}" class="${s.id===sector.id?'on':''}">${s.icon} ${s.label[lang]}</button>`).join('');
- $('pkgs').innerHTML=['basic','premium','luxury'].map(p=>`<button type="button" data-p="${p}" class="${p===pkg?'on':''}">${t.pkgs[p][0]}<small>${t.pkgs[p][1]}</small></button>`).join('');
- document.querySelectorAll('#sectors button').forEach(b=>b.onclick=()=>{sector=SECTORS.find(s=>s.id===b.dataset.s);renderAll()});
- document.querySelectorAll('#pkgs button').forEach(b=>b.onclick=()=>{pkg=b.dataset.p;renderAll()});
-}
-function svcCards(t){
- return sector.svc.map(s=>`<div class="card" style="${pkg==='basic'?'':`background:${sector.c.soft}`}"><b>${lang==='bn'?s[0]:s[1]}</b><span style="color:${sector.c.main}">${price(s[2])}</span></div>`).join('');
-}
-function gallery(t){
- return `<div class="sec"><h3>${t.gallery}</h3><div class="gal">${[0,1,2,3].map(i=>`<div style="background:linear-gradient(135deg,${sector.c.main},${sector.c.accent})">${sector.icon}<small style="font-size:12px;margin-left:6px">${t.photoPh}</small></div>`).join('')}</div></div>`;
-}
-function reviews(t){
- return `<div class="sec" style="background:${sector.c.soft}"><h3>${t.reviews}</h3><div class="rev">
- <div style="background:#fff"><div class="stars" style="color:${sector.c.accent}">★★★★★</div>${t.revTxt}<br><small>— ${t.reviewSample}</small></div>
- <div style="background:#fff"><div class="stars" style="color:${sector.c.accent}">★★★★★</div>${t.revTxt2}<br><small>— ${t.reviewSample}</small></div></div></div>`;
-}
-function bookForm(t){
- return `<div class="sec"><h3>${t.book}</h3><form class="book" onsubmit="return false">
- <input placeholder="${t.namePh}"><input placeholder="${t.phonePh}">
- <select>${sector.svc.map(s=>`<option>${lang==='bn'?s[0]:s[1]}</option>`).join('')}</select>
- <button class="btn" id="bookBtn" style="background:${sector.c.main};color:#fff">${t.sendWa}</button></form></div>`;
-}
-function renderPreview(){
- const t=UI[lang],c=sector.c;
- $('fakeUrl').textContent=sector.id+'-sample.com / '+pkg;
- let h=`<div class="site ${pkg} fadein"><span class="sampletag">${t.sample}</span>`;
- if(pkg==='basic'){
-  h+=`<div class="snav" style="border-bottom:1px solid #e5e0d5"><span class="slogo">${sector.name[lang]}</span><span class="slinks">${t.home} · ${t.services} · ${t.contact}</span></div>
-  <div class="hero" style="background:#fff"><h2>${sector.tag[lang]}</h2><p>${sector.name[lang]} — ${t.area}</p>
-  <a class="btn" id="bookBtn" style="background:${c.main};color:#fff" href="https://wa.me/8801918151918" target="_blank" rel="noopener">${sector.cta[lang]}</a></div>
-  <div class="sec"><h3>${t.services}</h3><div class="svc">${svcCards(t)}</div></div>
-  <div class="contact" style="background:#faf8f2"><b>${t.contact}</b><br>${t.area}<br>${t.hours}<br>WhatsApp: 01918-151918</div>`;
- }else if(pkg==='premium'){
-  h+=`<div class="snav" style="background:${c.deep};color:#fff"><span class="slogo">${sector.icon} ${sector.name[lang]}</span><span class="slinks">${t.home} · ${t.services} · ${t.gallery} · ${t.book}</span></div>
-  <div class="hero" style="background:linear-gradient(140deg,${c.deep},${c.main});color:#fff"><h2>${sector.tag[lang]}</h2><p>${sector.name[lang]} — ${t.area}</p>
-  <a class="btn" id="bookBtn" style="background:${c.accent};color:#141310" href="https://wa.me/8801918151918" target="_blank" rel="noopener">${sector.cta[lang]}</a></div>
-  <div class="sec"><h3>${t.services}</h3><div class="svc">${svcCards(t)}</div></div>
-  ${gallery(t)}${reviews(t)}${bookForm(t)}
-  <div class="contact" style="background:${c.deep};color:#fff"><b>${sector.name[lang]}</b><br>${t.area} · ${t.hours}<br>WhatsApp: 01918-151918</div>`;
- }else{
-  h+=`<div class="snav" style="background:${c.deep};color:#f3d98b"><span class="slogo" style="font-family:Fraunces,'Noto Serif Bengali',serif">✦ ${sector.name[lang]}</span><span class="slinks">${t.home} · ${t.services} · ${t.gallery} · ${t.reviews} · ${t.book}</span></div>
-  <div class="hero" style="background:radial-gradient(120% 160% at 50% 0%,${c.main},${c.deep} 70%);color:#fff"><div class="shine"></div>
-  <div class="tilt" id="tiltCard"><div style="font-size:44px">${sector.icon}</div><h2>${sector.tag[lang]}</h2><p>${sector.name[lang]} — ${t.area}</p>
-  <a class="btn" id="bookBtn" style="background:linear-gradient(135deg,#e8c766,${c.accent});color:#141310" href="https://wa.me/8801918151918" target="_blank" rel="noopener">${sector.cta[lang]}</a></div></div>
-  <div class="stats" style="background:${c.deep};color:#f3d98b"><div><b>✦</b>${t.services}</div><div><b>✦</b>${t.gallery}</div><div><b>✦</b>${t.book}</div></div>
-  <div class="sec"><h3>${t.services}</h3><div class="svc">${svcCards(t)}</div></div>
-  ${gallery(t)}${reviews(t)}${bookForm(t)}
-  <div class="sec"><div class="mapph">${t.mapPh}</div></div>
-  <div class="contact" style="background:${c.deep};color:#f3d98b"><b>✦ ${sector.name[lang]}</b><br>${t.area} · ${t.hours}<br>WhatsApp: 01918-151918</div>`;
- }
- h+=`<a class="wafloat" id="waFloat" href="https://wa.me/8801918151918" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a></div>`;
- $('preview').innerHTML=h;
- const tc=$('tiltCard');
- if(tc){
-  const move=(x,y)=>{const r=tc.getBoundingClientRect();const dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;tc.style.transform=`perspective(700px) rotateY(${dx*10}deg) rotateX(${-dy*8}deg)`};
-  tc.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
-  tc.addEventListener('touchmove',e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-  tc.addEventListener('mouseleave',()=>tc.style.transform='');
- }
- $('featBox').innerHTML=`<h3>${t.featH(t.pkgs[pkg][0])}</h3><ul>${t.feats[pkg].map(f=>`<li>${f}</li>`).join('')}</ul>`;
-}
-function renderAll(){
- const t=UI[lang];
- document.documentElement.lang=lang;
- $('brandSub').textContent=t.brandSub;$('guideLbl').textContent=t.guide;
- $('h1').textContent=t.h1;$('sub').textContent=t.sub;
- $('lblSector').textContent=t.lblSector;$('lblPkg').textContent=t.lblPkg;
- $('ctaNote').textContent=t.ctaNote;$('foot').textContent=t.foot;
- $('popH').textContent=t.popH;$('popP').textContent=t.popP;
- $('popGo').textContent=t.popGo;$('popSkip').textContent=t.popSkip;
- $('langBn').classList.toggle('on',lang==='bn');$('langEn').classList.toggle('on',lang==='en');
- renderSelectors();renderPreview();
-}
-$('langBn').onclick=()=>{lang='bn';localStorage.setItem('ash-web-lang',lang);renderAll()};
-$('langEn').onclick=()=>{lang='en';localStorage.setItem('ash-web-lang',lang);renderAll()};
-renderAll();
-
-/* ---- guided tour ---- */
+let lang=localStorage.getItem('ash-web-lang')||'bn';
+function setLang(l){lang=l;localStorage.setItem('ash-web-lang',l);
+ document.querySelectorAll('[data-bn]').forEach(e=>e.textContent=l==='bn'?e.dataset.bn:e.dataset.en);
+ $('lb').classList.toggle('on',l==='bn');$('le').classList.toggle('on',l==='en');}
+$('lb').onclick=()=>setLang('bn');$('le').onclick=()=>setLang('en');setLang(lang);
 const TOUR={
  bn:['প্রথমে আপনার ব্যবসার সেক্টর বাছুন। রেস্টুরেন্ট, জিম, ডেন্টাল, সেলুন, বার্বার, অনলাইন শপ, সব আছে।',
      'তারপর প্যাকেজ বাছুন। Basic, Premium, অথবা Luxury।',
@@ -313,45 +133,36 @@ const TOUR={
      'Then pick a package. Basic, Premium, or Luxury.',
      'Below is the live preview. Change the package and watch the design and sections change.',
      'Premium and Luxury include a booking form. When a customer books, you get it on WhatsApp.',
-     'Like it? Tap the WhatsApp button and tell us your sector and package.']
-};
+     'Like it? Tap the WhatsApp button and tell us your sector and package.']};
 const OFFSETS={bn:[0,8.28,13.66,20.31,27.27],en:[0,9.36,14.83,21.55,28.44]};
 const DUR={bn:[8.28,5.38,6.65,6.96,6.41],en:[9.36,5.47,6.72,6.89,5.64]};
-const TARGETS=['sectors','pkgs','frame','bookBtn','waMain'];
+const TARGETS=['cards','pkgs','cards','bookNote','waMain'];
 let step=-1,audio=$('tourAudio'),stopAt=0;
 audio.addEventListener('timeupdate',()=>{if(audio.currentTime>=stopAt)audio.pause()});
-function showStep(i){
- step=i;const t=UI[lang];
- if(i>=TOUR[lang].length){endTour();return}
- const el=document.getElementById(TARGETS[i])||$('frame');
+function showStep(i){step=i;
+ if(i>=5){endTour();return}
+ const el=$(TARGETS[i]);
  el.scrollIntoView({behavior:'smooth',block:'center'});
- setTimeout(()=>{
-  const r=el.getBoundingClientRect();
-  const ring=$('ring');ring.style.display='block';
-  ring.style.left=(r.left-6)+'px';ring.style.top=(r.top-6)+'px';
-  ring.style.width=(r.width+12)+'px';ring.style.height=(r.height+12)+'px';
- },380);
+ setTimeout(()=>{const r=el.getBoundingClientRect(),ring=$('ring');
+  ring.style.display='block';ring.style.left=(r.left-6)+'px';ring.style.top=(r.top-6)+'px';
+  ring.style.width=(r.width+12)+'px';ring.style.height=(r.height+12)+'px';},380);
  $('note').style.display='block';
- $('noteTxt').innerHTML=`<b>${t.step} ${bnNum(i+1)}/${bnNum(5)}</b><br>${TOUR[lang][i]}`;
+ $('noteTxt').innerHTML='<b>'+(lang==='bn'?'ধাপ ':'Step ')+(i+1)+'/5</b><br>'+TOUR[lang][i];
  $('noteBar').style.width=((i+1)/5*100)+'%';
- $('noteBack').textContent=t.back;$('noteSkip').textContent=t.skip;
- $('noteNext').textContent=i===4?t.done:t.next;
+ $('noteNext').textContent=i===4?(lang==='bn'?'শেষ':'Done'):(lang==='bn'?'পরের':'Next');
+ $('noteBack').textContent=lang==='bn'?'পিছনে':'Back';
+ $('noteSkip').textContent=lang==='bn'?'বন্ধ':'Close';
  audio.src='tour-voice/'+lang+'.mp3';
  audio.currentTime=OFFSETS[lang][i];stopAt=OFFSETS[lang][i]+DUR[lang][i];
- audio.play().catch(()=>{});
-}
+ audio.play().catch(()=>{});}
 function endTour(){step=-1;$('ring').style.display='none';$('note').style.display='none';audio.pause();localStorage.setItem('ash-web-tour-seen','1')}
 $('noteNext').onclick=()=>showStep(step+1);
 $('noteBack').onclick=()=>showStep(Math.max(0,step-1));
 $('noteSkip').onclick=endTour;
-function openPop(){$('pop').style.display='flex'}
 function closePop(){$('pop').style.display='none';localStorage.setItem('ash-web-tour-seen','1')}
 $('popGo').onclick=()=>{$('pop').style.display='none';showStep(0)};
 $('popSkip').onclick=closePop;$('popX').onclick=closePop;
-$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();endTour()}});
-$('guideBtn').onclick=openPop;
-if(location.search.includes('tour=1')||!localStorage.getItem('ash-web-tour-seen'))openPop();
-</script>
-</body>
-</html>
+$('guideBtn').onclick=()=>showStep(0);
+if(new URLSearchParams(location.search).get('tour')==='1'||!localStorage.getItem('ash-web-tour-seen'))
+ $('pop').style.display='flex';
+</script></body></html>
