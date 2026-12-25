@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron House Gym — Website Demo</title><meta name="description" content="Bold gym website demo, Basic Premium Luxury">
+<meta property="og:title" content="Iron House Gym — Website Demo"><meta property="og:description" content="Bold gym website demo, Basic Premium Luxury">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--acc:#7da317}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;padding-bottom:92px;overflow-x:hidden}
+img{max-width:100%}a{color:inherit}
+.sample{background:#111;color:#f5d67b;text-align:center;font-size:12px;letter-spacing:.14em;padding:7px 10px;text-transform:uppercase}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:6px;align-items:center;background:rgba(15,15,18,.92);backdrop-filter:blur(10px);padding:8px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.35);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{border:0;cursor:pointer;text-decoration:none;font:600 12px system-ui;padding:8px 9px;white-space:nowrap;border-radius:999px;background:transparent;color:#ddd}
+.bar button.on{background:var(--acc);color:#fff}
+.bar .sep{width:1px;height:22px;background:#444}
+.prem,.lux{display:none}
+body[data-pkg=premium] .prem{display:block}
+body[data-pkg=luxury] .prem,body[data-pkg=luxury] .lux{display:block}
+body[data-pkg=luxury] .tilt{transition:transform .25s ease;transform-style:preserve-3d}
+.goldline{display:none;height:4px;background:linear-gradient(90deg,transparent,#d4af37,#fff2c4,#d4af37,transparent)}
+body[data-pkg=luxury] .goldline{display:block}
+.rev{background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.4);border-radius:14px;padding:16px}
+.guide{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.guide .card{background:#fff;color:#161616;border-radius:18px;padding:22px;max-width:440px;width:100%}
+.guide button{border:0;background:var(--acc);color:#fff;font:700 14px system-ui;padding:11px 18px;border-radius:999px;cursor:pointer;margin-top:14px}
+.guide .ghost{background:#eee;color:#222;margin-left:8px}
+@media(max-width:560px){.bar button,.bar a{padding:8px 9px;font-size:12px}}
+
+body{background:#101114;color:#f2f2ee;font-family:Archivo,'Hind Siliguri',sans-serif}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:78vh}
+.hero .left{padding:56px 34px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(52px,10vw,118px);font-weight:900;line-height:.92;text-transform:uppercase}
+.hero h1 span{color:#c8f542;-webkit-text-stroke:0}
+.hero p{color:#b9bbb2;margin:18px 0 26px;font-size:18px;max-width:420px}
+.cta{background:#c8f542;color:#101114;font-weight:900;padding:16px 28px;border-radius:4px;text-decoration:none;display:inline-block;text-transform:uppercase;letter-spacing:.06em}
+.hero .right{background:repeating-linear-gradient(115deg,#1a1c20 0 26px,#14161a 26px 52px);clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center}
+.plate{width:min(300px,60vw);aspect-ratio:1;border-radius:50%;border:26px solid #26282e;outline:3px solid #c8f542;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:44px;color:#c8f542;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #26282e;border-bottom:2px solid #26282e}
+.stats div{padding:24px 14px;text-align:center;border-right:1px solid #26282e}
+.stats b{font-size:34px;color:#c8f542;display:block}.stats small{color:#9a9c94;text-transform:uppercase;letter-spacing:.12em}
+.wrap{max-width:1060px;margin:auto;padding:44px 20px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{border:2px solid #26282e;padding:24px;border-radius:6px}.plan.hot{border-color:#c8f542;background:#171a12}
+.plan b{font-size:30px}.plan ul{list-style:none;margin-top:12px;color:#b9bbb2;line-height:2}
+.tt{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#26282e;border:2px solid #26282e}
+.tt div{background:#14161a;padding:16px}.tt b{color:#c8f542}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gal div{height:170px;border-radius:6px}
+body[data-pkg=luxury] .hero h1 span{color:#e8c65a}body[data-pkg=luxury] .cta{background:#e8c65a}
+body[data-pkg=luxury] .plate{outline-color:#e8c65a;color:#e8c65a}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .right{min-height:300px;clip-path:none}.stats{grid-template-columns:1fr 1fr}.plans,.tt,.gal{grid-template-columns:1fr}}
+.bookform{display:grid;gap:10px;max-width:480px}.bookform input{padding:13px 15px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);font:inherit;background:transparent;color:inherit}.bookform button{background:var(--acc);color:#fff;border:0;padding:14px;border-radius:12px;font:700 15px system-ui;cursor:pointer}</style></head>
+<body data-pkg="basic">
+<div class="sample" data-bn="স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations" data-en="Sample demo website · ASH Creations">স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations</div>
+<div class="goldline"></div>
+
+<section class="hero"><div class="left">
+<small style="letter-spacing:.4em;color:#c8f542" data-bn="ঢাকার জিম" data-en="DHAKA GYM">ঢাকার জিম</small>
+<h1 data-bn="আয়রন হাউস" data-en="IRON HOUSE">আয়রন হাউস</h1>
+<p data-bn="শক্তি গড়ুন, অজুহাত নয়। সার্টিফাইড ট্রেইনার, আধুনিক মেশিন।" data-en="Build strength, not excuses. Certified trainers, modern machines.">শক্তি গড়ুন, অজুহাত নয়। সার্টিফাইড ট্রেইনার, আধুনিক মেশিন।</p>
+<div><a class="cta" href="#join" data-bn="ফ্রি ট্রায়াল" data-en="Free trial">ফ্রি ট্রায়াল</a></div></div>
+<div class="right"><div class="plate tilt">20KG</div></div></section>
+<section class="stats">
+<div><b>500+</b><small data-bn="স্যাম্পল মেম্বার" data-en="Sample members">স্যাম্পল মেম্বার</small></div>
+<div><b>12</b><small data-bn="ট্রেইনার" data-en="Trainers">ট্রেইনার</small></div>
+<div><b>6AM–11PM</b><small data-bn="খোলা" data-en="Open">খোলা</small></div>
+<div><b>7</b><small data-bn="দিন সপ্তাহে" data-en="Days a week">দিন সপ্তাহে</small></div></section>
+<main class="wrap">
+<h2 style="font-size:36px;text-transform:uppercase;margin-bottom:18px" data-bn="মেম্বারশিপ" data-en="Membership">মেম্বারশিপ</h2>
+<div class="plans">
+<div class="plan"><small data-bn="মাসিক" data-en="Monthly">মাসিক</small><br><b data-bn="৳১,৫০০" data-en="৳1,500">৳১,৫০০</b><ul><li data-bn="জিম ফ্লোর" data-en="Gym floor">জিম ফ্লোর</li><li data-bn="লকার" data-en="Locker">লকার</li></ul></div>
+<div class="plan hot"><small data-bn="৩ মাস" data-en="3 Months">৩ মাস</small><br><b data-bn="৳৩,৯০০" data-en="৳3,900">৳৩,৯০০</b><ul><li data-bn="সব সুবিধা" data-en="Everything">সব সুবিধা</li><li data-bn="ডায়েট প্ল্যান" data-en="Diet plan">ডায়েট প্ল্যান</li></ul></div>
+<div class="plan"><small data-bn="বছর" data-en="Yearly">বছর</small><br><b data-bn="৳১২,০০০" data-en="৳12,000">৳১২,০০০</b><ul><li data-bn="সব সুবিধা" data-en="Everything">সব সুবিধা</li><li data-bn="পার্সোনাল ট্রেইনার" data-en="Personal trainer">পার্সোনাল ট্রেইনার</li></ul></div></div>
+<section class="prem" style="margin-top:46px"><h2 style="font-size:32px;text-transform:uppercase;margin-bottom:16px" data-bn="ক্লাসের সময়" data-en="Class timetable">ক্লাসের সময়</h2>
+<div class="tt">
+<div><b>7 AM</b><p data-bn="কার্ডিও" data-en="Cardio">কার্ডিও</p></div><div><b>5 PM</b><p data-bn="স্ট্রেংথ" data-en="Strength">স্ট্রেংথ</p></div><div><b>7 PM</b><p data-bn="যোগা" data-en="Yoga">যোগা</p></div>
+<div><b>8 AM</b><p data-bn="ক্রসফিট" data-en="CrossFit">ক্রসফিট</p></div><div><b>6 PM</b><p data-bn="বক্সিং" data-en="Boxing">বক্সিং</p></div><div><b>8 PM</b><p data-bn="মোবিলিটি" data-en="Mobility">মোবিলিটি</p></div></div>
+<div class="gal" style="margin-top:20px"><div style="background:linear-gradient(140deg,#2c2f36,#14161a)"></div><div style="background:linear-gradient(140deg,#3a4020,#171a12)"></div><div style="background:linear-gradient(140deg,#26282e,#0c0d10)"></div></div>
+<div class="rev" style="margin-top:20px"><b data-bn="স্যাম্পল রিভিউ" data-en="Sample review">স্যাম্পল রিভিউ</b><p data-bn="“তিন মাসে ৮ কেজি কমেছে।” — আসল রিভিউ এখানে বসবে।" data-en="“Lost 8kg in three months.” — Real reviews go here.">“তিন মাসে ৮ কেজি কমেছে।” — আসল রিভিউ এখানে বসবে।</p></div></section>
+<section class="prem" id="join" style="margin-top:46px"><form class="bookform" onsubmit="event.preventDefault();alert(document.body.lang==='en'?'Demo only':'ডেমো মাত্র')">
+<h3 data-bn="ফ্রি ট্রায়াল বুক করুন" data-en="Book a free trial">ফ্রি ট্রায়াল বুক করুন</h3><input placeholder="Your name" data-bnph="আপনার নাম" data-enph="Your name"><input placeholder="Mobile number" data-bnph="মোবাইল নম্বর" data-enph="Mobile number">
+<button type="submit" data-bn="WhatsApp এ পাঠান" data-en="Send on WhatsApp">WhatsApp এ পাঠান</button></form></section>
+<section class="lux" style="margin-top:46px;text-align:center"><h2 style="font-size:clamp(34px,7vw,64px);text-transform:uppercase" data-bn="এলিট জোন" data-en="Elite Zone">এলিট জোন</h2>
+<p style="color:#b9bbb2" data-bn="প্রিমিয়াম মেম্বারদের জন্য আলাদা ট্রেনিং এরিয়া।" data-en="A separate training area for premium members.">প্রিমিয়াম মেম্বারদের জন্য আলাদা ট্রেনিং এরিয়া।</p></section>
+<footer style="margin-top:50px;color:#9a9c94"><p data-bn="মিরপুর, ঢাকা · 01XXX-XXXXXX" data-en="Mirpur, Dhaka · 01XXX-XXXXXX">মিরপুর, ঢাকা · 01XXX-XXXXXX</p></footer>
+</main>
+<div class="bar">
+<a href="../" data-bn="← সব সেক্টর" data-en="← All sectors">← সব সেক্টর</a><span class="sep"></span>
+<button data-p="basic" class="on">Basic</button><button data-p="premium">Premium</button><button data-p="luxury">Luxury</button>
+<span class="sep"></span><button id="lb">বাংলা</button><button id="le">EN</button>
+<button id="gBtn" data-bn="▶ গাইড" data-en="▶ Guide">▶ গাইড</button></div>
+<div class="guide" id="guide"><div class="card"><p id="gTxt" style="font-size:17px;line-height:1.6"></p>
+<button id="gNext">পরের</button><button class="ghost" id="gSkip" data-bn="বন্ধ" data-en="Close">বন্ধ</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem('ash-web-lang')||'bn';
+function setLang(l){lang=l;localStorage.setItem('ash-web-lang',l);
+ document.querySelectorAll('[data-bn]').forEach(e=>{e.textContent=l==='bn'?e.dataset.bn:e.dataset.en});
+ document.querySelectorAll('[data-bnph]').forEach(e=>{e.placeholder=l==='bn'?e.dataset.bnph:e.dataset.enph});
+ $('lb').classList.toggle('on',l==='bn');$('le').classList.toggle('on',l==='en');}
+function setPkg(p){document.body.dataset.pkg=p;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPkg(b.dataset.p));
+$('lb').onclick=()=>setLang('bn');$('le').onclick=()=>setLang('en');
+const GN={bn:['উপরে প্যাকেজ বদলান: Basic, Premium, Luxury।','Basic এ সহজ ওয়েবসাইট। Premium এ গ্যালারি, রিভিউ আর বুকিং ফর্ম।','Luxury তে গ্র্যান্ড হিরো, 3D মোশন আর সব সেকশন।'],
+en:['Switch the package below: Basic, Premium, Luxury.','Basic is a simple website. Premium adds gallery, reviews and a booking form.','Luxury adds a grand hero, 3D motion and every section.']};
+let gi=0;
+function guide(i){gi=i;if(i>2){$('guide').style.display='none';return}
+ $('guide').style.display='flex';$('gTxt').textContent=GN[lang][i];
+ $('gNext').textContent=i===2?(lang==='bn'?'শেষ':'Done'):(lang==='bn'?'পরের':'Next');}
+$('gBtn').onclick=()=>guide(0);$('gNext').onclick=()=>guide(gi+1);
+$('gSkip').onclick=()=>$('guide').style.display='none';
+document.addEventListener('mousemove',e=>{if(document.body.dataset.pkg!=='luxury')return;
+ document.querySelectorAll('.tilt').forEach(el=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`})});
+setLang(lang);
+</script></body></html>
