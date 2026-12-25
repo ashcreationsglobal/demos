@@ -476,7 +476,7 @@ $('trialForm').addEventListener('submit',e=>{e.preventDefault();
  leads.unshift({name,plan:[plan,planBn],when:[T.en.justNow,T.bn.justNow]});
  render();$('trialResult').textContent='✓ '+T[L].trialDone(name);e.target.reset()});
 let secs=30;
-setInterval(()=>{secs--;if(secs<0){secs=30;seed+=7;qr($('memQr'),seed+99)}
+setInterval(()=>{secs--;if(secs<0){secs=30;seed=(seed*48271+12345)%2147483647;qr($('memQr'),seed);const q=$('memQr');q.style.transition='none';q.style.transform='scale(.92)';q.style.opacity='.35';requestAnimationFrame(()=>{q.style.transition='transform .45s ease,opacity .45s ease';q.style.transform='scale(1)';q.style.opacity='1'})}
  $('count').textContent=secs;$('countBar').style.width=(secs/30*100)+'%'},1000);
 const _h=location.hash.slice(1);if(['owner','entry','member','site'].includes(_h))curSurface=_h;
 applySurface();
