@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shahi Dastarkhan — Restaurant Website Demo</title><meta name="description" content="Editorial restaurant website demo, Basic Premium Luxury">
+<meta property="og:title" content="Shahi Dastarkhan — Restaurant Website Demo"><meta property="og:description" content="Editorial restaurant website demo, Basic Premium Luxury">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--acc:#a3542a}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;padding-bottom:92px;overflow-x:hidden}
+img{max-width:100%}a{color:inherit}
+.sample{background:#111;color:#f5d67b;text-align:center;font-size:12px;letter-spacing:.14em;padding:7px 10px;text-transform:uppercase}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:6px;align-items:center;background:rgba(15,15,18,.92);backdrop-filter:blur(10px);padding:8px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.35);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{border:0;cursor:pointer;text-decoration:none;font:600 12px system-ui;padding:8px 9px;white-space:nowrap;border-radius:999px;background:transparent;color:#ddd}
+.bar button.on{background:var(--acc);color:#fff}
+.bar .sep{width:1px;height:22px;background:#444}
+.prem,.lux{display:none}
+body[data-pkg=premium] .prem{display:block}
+body[data-pkg=luxury] .prem,body[data-pkg=luxury] .lux{display:block}
+body[data-pkg=luxury] .tilt{transition:transform .25s ease;transform-style:preserve-3d}
+.goldline{display:none;height:4px;background:linear-gradient(90deg,transparent,#d4af37,#fff2c4,#d4af37,transparent)}
+body[data-pkg=luxury] .goldline{display:block}
+.rev{background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.4);border-radius:14px;padding:16px}
+.guide{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.guide .card{background:#fff;color:#161616;border-radius:18px;padding:22px;max-width:440px;width:100%}
+.guide button{border:0;background:var(--acc);color:#fff;font:700 14px system-ui;padding:11px 18px;border-radius:999px;cursor:pointer;margin-top:14px}
+.guide .ghost{background:#eee;color:#222;margin-left:8px}
+@media(max-width:560px){.bar button,.bar a{padding:8px 9px;font-size:12px}}
+
+body{background:#f7f0e3;color:#241a12;font-family:Georgia,'Noto Serif Bengali',serif}
+.mast{text-align:center;padding:44px 18px 10px;border-bottom:3px double #241a12;margin:0 18px}
+.mast small{letter-spacing:.35em;font-size:11px;text-transform:uppercase}
+.mast h1{font-family:Fraunces,'Noto Serif Bengali',serif;font-size:clamp(44px,9vw,92px);font-weight:900;line-height:1}
+.mast p{font-style:italic;margin:10px 0 18px}
+.ticker{background:#241a12;color:#f7f0e3;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;letter-spacing:.2em}
+.ticker span{display:inline-block;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.wrap{max-width:980px;margin:auto;padding:34px 20px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px 54px}
+.menu h2{grid-column:1/-1;text-align:center;letter-spacing:.3em;font-size:15px;margin:16px 0 8px}
+.item{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.item b{font-size:18px}.item i{flex:1;border-bottom:2px dotted #b49b78}.item em{font-style:normal;color:#a3542a;font-weight:700}
+.item small{display:block;font-style:italic;color:#7a6a55}
+.chef{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+.plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f2c879,#c96f2e 55%,#7c3c14);box-shadow:inset 0 0 0 18px #fff8ec,inset 0 0 0 20px #d9c39a,0 24px 44px rgba(90,50,10,.3)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal div{height:150px;border-radius:6px}
+body[data-pkg=luxury]{background:#171008;color:#f3e5cb}
+body[data-pkg=luxury] .mast{border-color:#d4af37}
+body[data-pkg=luxury] .item i{border-color:#8a6d2f}
+@media(max-width:640px){.menu,.chef{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}}
+.bookform{display:grid;gap:10px;max-width:480px}.bookform input{padding:13px 15px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);font:inherit;background:transparent;color:inherit}.bookform button{background:var(--acc);color:#fff;border:0;padding:14px;border-radius:12px;font:700 15px system-ui;cursor:pointer}</style></head>
+<body data-pkg="basic">
+<div class="sample" data-bn="স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations" data-en="Sample demo website · ASH Creations">স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations</div>
+<div class="goldline"></div>
+
+<header class="mast tilt"><small data-bn="ঢাকা · ১৯৯৮ থেকে" data-en="Dhaka · Since 1998">ঢাকা · ১৯৯৮ থেকে</small>
+<h1 data-bn="শাহী দস্তরখান" data-en="Shahi Dastarkhan">শাহী দস্তরখান</h1>
+<p data-bn="পুরনো ঢাকার স্বাদ, প্রতিদিন তাজা।" data-en="Old Dhaka flavour, fresh every day.">পুরনো ঢাকার স্বাদ, প্রতিদিন তাজা।</p></header>
+<div class="ticker"><span>✦ KACCHI ✦ BORHANI ✦ MOROG POLAO ✦ FIRNI ✦ KACCHI ✦ BORHANI ✦ MOROG POLAO ✦ FIRNI&nbsp;</span></div>
+<main class="wrap">
+<section class="menu"><h2 data-bn="— আজকের মেনু —" data-en="— TODAY'S MENU —">— আজকের মেনু —</h2><div class="item"><div><b data-bn="কাচ্চি বিরিয়ানি" data-en="Kacchi Biriyani">কাচ্চি বিরিয়ানি</b><small data-bn="খাসি, আলু, জাফরান" data-en="Mutton, potato, saffron">খাসি, আলু, জাফরান</small></div><i></i><em data-bn="৳৪৫০" data-en="৳450">৳৪৫০</em></div><div class="item"><div><b data-bn="বোরহানি" data-en="Borhani">বোরহানি</b><small data-bn="দই, পুদিনা" data-en="Yogurt, mint">দই, পুদিনা</small></div><i></i><em data-bn="৳৮০" data-en="৳80">৳৮০</em></div><div class="item"><div><b data-bn="মোরগ পোলাও" data-en="Morog Polao">মোরগ পোলাও</b><small data-bn="দেশি মুরগি" data-en="Country chicken">দেশি মুরগি</small></div><i></i><em data-bn="৳৩৫০" data-en="৳350">৳৩৫০</em></div><div class="item"><div><b data-bn="ফিরনি" data-en="Firni">ফিরনি</b><small data-bn="মাটির বাটিতে" data-en="In a clay bowl">মাটির বাটিতে</small></div><i></i><em data-bn="৳১০০" data-en="৳100">৳১০০</em></div><div class="item"><div><b data-bn="চিকেন রোস্ট" data-en="Chicken Roast">চিকেন রোস্ট</b><small data-bn="ঘি, গরম মসলা" data-en="Ghee, garam masala">ঘি, গরম মসলা</small></div><i></i><em data-bn="৳২৮০" data-en="৳280">৳২৮০</em></div><div class="item"><div><b data-bn="জালি কাবাব" data-en="Jali Kebab">জালি কাবাব</b><small data-bn="গরু, ডিমের জালি" data-en="Beef, egg net">গরু, ডিমের জালি</small></div><i></i><em data-bn="৳১৬০" data-en="৳160">৳১৬০</em></div></section>
+<section class="prem" style="margin-top:44px"><div class="chef">
+<div><h2 style="font-size:32px;margin-bottom:10px" data-bn="শেফের কথা" data-en="From the chef">শেফের কথা</h2>
+<p style="line-height:1.8" data-bn="প্রতিদিন সকালে মসলা বাটা হয়, চাল আসে পুরনো ঢাকার বাজার থেকে। কোনো ফ্রিজের খাবার নয়।" data-en="Spices are ground every morning, rice comes from Old Dhaka market. Nothing frozen.">প্রতিদিন সকালে মসলা বাটা হয়, চাল আসে পুরনো ঢাকার বাজার থেকে। কোনো ফ্রিজের খাবার নয়।</p>
+<div class="rev" style="margin-top:18px"><b data-bn="স্যাম্পল রিভিউ" data-en="Sample review">স্যাম্পল রিভিউ</b><p data-bn="“কাচ্চিটা অসাধারণ।” — এখানে আসল কাস্টমার রিভিউ বসবে।" data-en="“The kacchi is superb.” — Real customer reviews go here.">“কাচ্চিটা অসাধারণ।” — এখানে আসল কাস্টমার রিভিউ বসবে।</p></div></div>
+<div class="plate tilt"></div></div>
+<div class="gal" style="margin-top:26px">
+<div style="background:linear-gradient(140deg,#c96f2e,#7c3c14)"></div>
+<div style="background:linear-gradient(140deg,#e0a458,#a3542a)"></div>
+<div style="background:linear-gradient(140deg,#8a5a2b,#4a2c10)"></div></div></section>
+<section class="prem" style="margin-top:44px"><form class="bookform" onsubmit="event.preventDefault();alert(document.body.lang==='en'?'Demo only':'ডেমো মাত্র')">
+<h3 data-bn="টেবিল বুক করুন" data-en="Book a table">টেবিল বুক করুন</h3><input placeholder="Your name" data-bnph="আপনার নাম" data-enph="Your name"><input placeholder="Mobile number" data-bnph="মোবাইল নম্বর" data-enph="Mobile number"><input placeholder="How many guests" data-bnph="কয়জন আসবেন" data-enph="How many guests">
+<button type="submit" data-bn="WhatsApp এ পাঠান" data-en="Send on WhatsApp">WhatsApp এ পাঠান</button></form></section>
+<section class="lux" style="margin-top:44px;text-align:center">
+<h2 style="font-size:clamp(30px,6vw,54px)" data-bn="প্রাইভেট ডাইনিং" data-en="Private Dining">প্রাইভেট ডাইনিং</h2>
+<p data-bn="পরিবার আর অফিসের অনুষ্ঠানের জন্য আলাদা হল।" data-en="A separate hall for family and office events.">পরিবার আর অফিসের অনুষ্ঠানের জন্য আলাদা হল।</p></section>
+<footer style="margin-top:50px;border-top:3px double currentColor;padding-top:16px;text-align:center">
+<p data-bn="ধানমন্ডি, ঢাকা · প্রতিদিন সকাল ১১টা – রাত ১১টা · 01XXX-XXXXXX" data-en="Dhanmondi, Dhaka · Daily 11am – 11pm · 01XXX-XXXXXX">ধানমন্ডি, ঢাকা · প্রতিদিন সকাল ১১টা – রাত ১১টা · 01XXX-XXXXXX</p></footer>
+</main>
+<div class="bar">
+<a href="../" data-bn="← সব সেক্টর" data-en="← All sectors">← সব সেক্টর</a><span class="sep"></span>
+<button data-p="basic" class="on">Basic</button><button data-p="premium">Premium</button><button data-p="luxury">Luxury</button>
+<span class="sep"></span><button id="lb">বাংলা</button><button id="le">EN</button>
+<button id="gBtn" data-bn="▶ গাইড" data-en="▶ Guide">▶ গাইড</button></div>
+<div class="guide" id="guide"><div class="card"><p id="gTxt" style="font-size:17px;line-height:1.6"></p>
+<button id="gNext">পরের</button><button class="ghost" id="gSkip" data-bn="বন্ধ" data-en="Close">বন্ধ</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem('ash-web-lang')||'bn';
+function setLang(l){lang=l;localStorage.setItem('ash-web-lang',l);
+ document.querySelectorAll('[data-bn]').forEach(e=>{e.textContent=l==='bn'?e.dataset.bn:e.dataset.en});
+ document.querySelectorAll('[data-bnph]').forEach(e=>{e.placeholder=l==='bn'?e.dataset.bnph:e.dataset.enph});
+ $('lb').classList.toggle('on',l==='bn');$('le').classList.toggle('on',l==='en');}
+function setPkg(p){document.body.dataset.pkg=p;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPkg(b.dataset.p));
+$('lb').onclick=()=>setLang('bn');$('le').onclick=()=>setLang('en');
+const GN={bn:['উপরে প্যাকেজ বদলান: Basic, Premium, Luxury।','Basic এ সহজ ওয়েবসাইট। Premium এ গ্যালারি, রিভিউ আর বুকিং ফর্ম।','Luxury তে গ্র্যান্ড হিরো, 3D মোশন আর সব সেকশন।'],
+en:['Switch the package below: Basic, Premium, Luxury.','Basic is a simple website. Premium adds gallery, reviews and a booking form.','Luxury adds a grand hero, 3D motion and every section.']};
+let gi=0;
+function guide(i){gi=i;if(i>2){$('guide').style.display='none';return}
+ $('guide').style.display='flex';$('gTxt').textContent=GN[lang][i];
+ $('gNext').textContent=i===2?(lang==='bn'?'শেষ':'Done'):(lang==='bn'?'পরের':'Next');}
+$('gBtn').onclick=()=>guide(0);$('gNext').onclick=()=>guide(gi+1);
+$('gSkip').onclick=()=>$('guide').style.display='none';
+document.addEventListener('mousemove',e=>{if(document.body.dataset.pkg!=='luxury')return;
+ document.querySelectorAll('.tilt').forEach(el=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`})});
+setLang(lang);
+</script></body></html>
