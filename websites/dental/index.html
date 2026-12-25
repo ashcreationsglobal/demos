@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bright Smile Dental — Website Demo</title><meta name="description" content="Clean dental website demo, Basic Premium Luxury">
+<meta property="og:title" content="Bright Smile Dental — Website Demo"><meta property="og:description" content="Clean dental website demo, Basic Premium Luxury">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--acc:#0e7c86}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;padding-bottom:92px;overflow-x:hidden}
+img{max-width:100%}a{color:inherit}
+.sample{background:#111;color:#f5d67b;text-align:center;font-size:12px;letter-spacing:.14em;padding:7px 10px;text-transform:uppercase}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:6px;align-items:center;background:rgba(15,15,18,.92);backdrop-filter:blur(10px);padding:8px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.35);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{border:0;cursor:pointer;text-decoration:none;font:600 12px system-ui;padding:8px 9px;white-space:nowrap;border-radius:999px;background:transparent;color:#ddd}
+.bar button.on{background:var(--acc);color:#fff}
+.bar .sep{width:1px;height:22px;background:#444}
+.prem,.lux{display:none}
+body[data-pkg=premium] .prem{display:block}
+body[data-pkg=luxury] .prem,body[data-pkg=luxury] .lux{display:block}
+body[data-pkg=luxury] .tilt{transition:transform .25s ease;transform-style:preserve-3d}
+.goldline{display:none;height:4px;background:linear-gradient(90deg,transparent,#d4af37,#fff2c4,#d4af37,transparent)}
+body[data-pkg=luxury] .goldline{display:block}
+.rev{background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.4);border-radius:14px;padding:16px}
+.guide{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.guide .card{background:#fff;color:#161616;border-radius:18px;padding:22px;max-width:440px;width:100%}
+.guide button{border:0;background:var(--acc);color:#fff;font:700 14px system-ui;padding:11px 18px;border-radius:999px;cursor:pointer;margin-top:14px}
+.guide .ghost{background:#eee;color:#222;margin-left:8px}
+@media(max-width:560px){.bar button,.bar a{padding:8px 9px;font-size:12px}}
+
+body{background:#f2f8f8;color:#12333a;font-family:system-ui,'Hind Siliguri',sans-serif}
+.top{background:#fff;border-bottom:1px solid #dcebeb;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.top b{font-size:20px;color:#0e7c86}.top a{background:#0e7c86;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.layout{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;padding:44px 20px;align-items:start}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.12;color:#0b2e35}
+.lead{color:#4c6a70;font-size:18px;line-height:1.7;margin:16px 0 28px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc div{background:#fff;border:1px solid #dcebeb;border-radius:16px;padding:20px}
+.svc b{color:#0e7c86}.svc p{color:#4c6a70;margin-top:6px;line-height:1.6}
+.appt{background:#fff;border-radius:22px;box-shadow:0 24px 50px rgba(14,80,90,.14);padding:26px;position:sticky;top:96px}
+.appt h3{margin-bottom:14px}
+.slot{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.slot span{border:1.5px solid #bfe0e2;border-radius:999px;padding:8px 13px;font-size:14px}
+.slot span.on{background:#0e7c86;color:#fff;border-color:#0e7c86}
+.steps{margin-top:40px}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed #c4dddd}
+.step i{width:38px;height:38px;flex:none;border-radius:50%;background:#dff2f2;color:#0e7c86;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gal div{height:140px;border-radius:16px}
+body[data-pkg=luxury]{background:#0a242a;color:#e6f4f4}
+body[data-pkg=luxury] h1{color:#fff}body[data-pkg=luxury] .svc div{background:#10333b;border-color:#1d4a54}
+body[data-pkg=luxury] .svc p,body[data-pkg=luxury] .lead{color:#a9c8cc}
+body[data-pkg=luxury] .appt{background:#10333b;color:#e6f4f4}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.appt{position:static}.svc{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}}
+.bookform{display:grid;gap:10px;max-width:480px}.bookform input{padding:13px 15px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);font:inherit;background:transparent;color:inherit}.bookform button{background:var(--acc);color:#fff;border:0;padding:14px;border-radius:12px;font:700 15px system-ui;cursor:pointer}</style></head>
+<body data-pkg="basic">
+<div class="sample" data-bn="স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations" data-en="Sample demo website · ASH Creations">স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations</div>
+<div class="goldline"></div>
+
+<div class="top"><b data-bn="ব্রাইট স্মাইল ডেন্টাল" data-en="Bright Smile Dental">ব্রাইট স্মাইল ডেন্টাল</b>
+<a href="#appt" data-bn="অ্যাপয়েন্টমেন্ট" data-en="Appointment">অ্যাপয়েন্টমেন্ট</a></div>
+<main class="layout"><div>
+<h1 class="tilt" data-bn="ব্যথাহীন দাঁতের চিকিৎসা, যত্নে।" data-en="Painless dental care, done gently.">ব্যথাহীন দাঁতের চিকিৎসা, যত্নে।</h1>
+<p class="lead" data-bn="অভিজ্ঞ ডেন্টিস্ট, পরিষ্কার চেম্বার, আগে থেকে খরচ জানিয়ে চিকিৎসা।" data-en="Experienced dentists, a clean chamber, and costs explained before treatment.">অভিজ্ঞ ডেন্টিস্ট, পরিষ্কার চেম্বার, আগে থেকে খরচ জানিয়ে চিকিৎসা।</p>
+<div class="svc">
+<div><b data-bn="স্কেলিং ও পলিশ" data-en="Scaling & polish">স্কেলিং ও পলিশ</b><p data-bn="দাঁতের পাথর ও দাগ পরিষ্কার।" data-en="Remove tartar and stains.">দাঁতের পাথর ও দাগ পরিষ্কার।</p></div>
+<div><b data-bn="রুট ক্যানাল" data-en="Root canal">রুট ক্যানাল</b><p data-bn="এক সিটিংয়ে ব্যথাহীন চিকিৎসা।" data-en="Painless, single visit.">এক সিটিংয়ে ব্যথাহীন চিকিৎসা।</p></div>
+<div><b data-bn="ব্রেসেস" data-en="Braces">ব্রেসেস</b><p data-bn="আঁকাবাঁকা দাঁত সোজা করা।" data-en="Straighten crooked teeth.">আঁকাবাঁকা দাঁত সোজা করা।</p></div>
+<div><b data-bn="ইমপ্লান্ট" data-en="Implant">ইমপ্লান্ট</b><p data-bn="হারানো দাঁতের স্থায়ী সমাধান।" data-en="A permanent fix for missing teeth.">হারানো দাঁতের স্থায়ী সমাধান।</p></div></div>
+<section class="prem steps"><h2 data-bn="কীভাবে আসবেন" data-en="How it works">কীভাবে আসবেন</h2>
+<div class="step"><i>1</i><p data-bn="অনলাইনে সময় বুক করুন।" data-en="Book a time online.">অনলাইনে সময় বুক করুন।</p></div>
+<div class="step"><i>2</i><p data-bn="চেম্বারে এসে চেকআপ করুন।" data-en="Come in for a checkup.">চেম্বারে এসে চেকআপ করুন।</p></div>
+<div class="step"><i>3</i><p data-bn="খরচ জেনে চিকিৎসা শুরু করুন।" data-en="Start treatment knowing the cost.">খরচ জেনে চিকিৎসা শুরু করুন।</p></div>
+<div class="gal" style="margin-top:22px"><div style="background:linear-gradient(140deg,#bfe6e8,#5fb3ba)"></div><div style="background:linear-gradient(140deg,#dff2f2,#8fcdd2)"></div><div style="background:linear-gradient(140deg,#0e7c86,#0a4a52)"></div></div>
+<div class="rev" style="margin-top:18px"><b data-bn="স্যাম্পল রিভিউ" data-en="Sample review">স্যাম্পল রিভিউ</b><p data-bn="“একটুও ব্যথা লাগেনি।” — আসল রিভিউ এখানে বসবে।" data-en="“Did not hurt at all.” — Real reviews go here.">“একটুও ব্যথা লাগেনি।” — আসল রিভিউ এখানে বসবে।</p></div></section>
+<section class="lux" style="margin-top:36px"><h2 style="font-size:34px" data-bn="স্মাইল ডিজাইন" data-en="Smile Design">স্মাইল ডিজাইন</h2>
+<p class="lead" data-bn="বিয়ের আগে পুরো হাসি নতুন করে সাজানো।" data-en="A complete smile makeover before your wedding.">বিয়ের আগে পুরো হাসি নতুন করে সাজানো।</p></section>
+</div>
+<aside class="appt prem" id="appt"><h3 data-bn="সময় বাছুন" data-en="Pick a time">সময় বাছুন</h3>
+<div class="slot"><span>10 AM</span><span class="on">12 PM</span><span>4 PM</span><span>6 PM</span><span>8 PM</span></div>
+<form class="bookform" onsubmit="event.preventDefault();alert(document.body.lang==='en'?'Demo only':'ডেমো মাত্র')">
+<h3 data-bn="অ্যাপয়েন্টমেন্ট নিন" data-en="Book appointment">অ্যাপয়েন্টমেন্ট নিন</h3><input placeholder="Your name" data-bnph="আপনার নাম" data-enph="Your name"><input placeholder="Mobile number" data-bnph="মোবাইল নম্বর" data-enph="Mobile number">
+<button type="submit" data-bn="WhatsApp এ পাঠান" data-en="Send on WhatsApp">WhatsApp এ পাঠান</button></form></aside>
+</main>
+<footer style="text-align:center;padding:26px;color:#7d9aa0"><p data-bn="উত্তরা, ঢাকা · শনি–বৃহস্পতি সকাল ১০টা – রাত ৯টা · 01XXX-XXXXXX" data-en="Uttara, Dhaka · Sat–Thu 10am – 9pm · 01XXX-XXXXXX">উত্তরা, ঢাকা · শনি–বৃহস্পতি সকাল ১০টা – রাত ৯টা · 01XXX-XXXXXX</p></footer>
+<div class="bar">
+<a href="../" data-bn="← সব সেক্টর" data-en="← All sectors">← সব সেক্টর</a><span class="sep"></span>
+<button data-p="basic" class="on">Basic</button><button data-p="premium">Premium</button><button data-p="luxury">Luxury</button>
+<span class="sep"></span><button id="lb">বাংলা</button><button id="le">EN</button>
+<button id="gBtn" data-bn="▶ গাইড" data-en="▶ Guide">▶ গাইড</button></div>
+<div class="guide" id="guide"><div class="card"><p id="gTxt" style="font-size:17px;line-height:1.6"></p>
+<button id="gNext">পরের</button><button class="ghost" id="gSkip" data-bn="বন্ধ" data-en="Close">বন্ধ</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem('ash-web-lang')||'bn';
+function setLang(l){lang=l;localStorage.setItem('ash-web-lang',l);
+ document.querySelectorAll('[data-bn]').forEach(e=>{e.textContent=l==='bn'?e.dataset.bn:e.dataset.en});
+ document.querySelectorAll('[data-bnph]').forEach(e=>{e.placeholder=l==='bn'?e.dataset.bnph:e.dataset.enph});
+ $('lb').classList.toggle('on',l==='bn');$('le').classList.toggle('on',l==='en');}
+function setPkg(p){document.body.dataset.pkg=p;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPkg(b.dataset.p));
+$('lb').onclick=()=>setLang('bn');$('le').onclick=()=>setLang('en');
+const GN={bn:['উপরে প্যাকেজ বদলান: Basic, Premium, Luxury।','Basic এ সহজ ওয়েবসাইট। Premium এ গ্যালারি, রিভিউ আর বুকিং ফর্ম।','Luxury তে গ্র্যান্ড হিরো, 3D মোশন আর সব সেকশন।'],
+en:['Switch the package below: Basic, Premium, Luxury.','Basic is a simple website. Premium adds gallery, reviews and a booking form.','Luxury adds a grand hero, 3D motion and every section.']};
+let gi=0;
+function guide(i){gi=i;if(i>2){$('guide').style.display='none';return}
+ $('guide').style.display='flex';$('gTxt').textContent=GN[lang][i];
+ $('gNext').textContent=i===2?(lang==='bn'?'শেষ':'Done'):(lang==='bn'?'পরের':'Next');}
+$('gBtn').onclick=()=>guide(0);$('gNext').onclick=()=>guide(gi+1);
+$('gSkip').onclick=()=>$('guide').style.display='none';
+document.addEventListener('mousemove',e=>{if(document.body.dataset.pkg!=='luxury')return;
+ document.querySelectorAll('.tilt').forEach(el=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`})});
+setLang(lang);
+</script></body></html>
