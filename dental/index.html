@@ -77,14 +77,14 @@ var KEY="dental",STEPS=[{"s": "#kpis", "bn": "এটা ডেন্টাল �
 function lang(){try{return localStorage.getItem('ash-tour-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
 var L=lang(),i=-1,ring,arrow,card,btn;
 var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
-function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
-function speakNote(st,force){if(muted||!window.speechSynthesis||!st)return;if(!force&&spokenI===i)return;spokenI=i;
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(st[L]||'').replace(/[▶▼▲✓→←]/g,' '));
- u.lang=L==='bn'?'bn-BD':'en-US';u.rate=.95;
- var vs=speechSynthesis.getVoices()||[],v=null;
- for(var k=0;k<vs.length;k++){if(vs[k].lang&&vs[k].lang.toLowerCase().indexOf(L==='bn'?'bn':'en')===0){v=vs[k];break}}
- if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
+var tourAudio=null,tourEnd=0,TOUR_OFF={"bn": [0, 6.35, 13.66, 18.31, 25.17, 28.43], "en": [0, 5.8, 11.91, 16.44, 22.65, 26.17]},TOUR_DUR={"bn": [5.95, 6.91, 4.25, 6.46, 2.86, 4.32], "en": [5.4, 5.71, 4.13, 5.81, 3.12, 4.94]};
+function stopVoice(){try{if(tourAudio)tourAudio.pause()}catch(e){}}
+function speakNote(st,force){if(muted||!st)return;if(!force&&spokenI===i)return;spokenI=i;
+ try{stopVoice();if(!tourAudio||tourAudio.dataset.lang!==L){tourAudio=new Audio('tour-voice/'+L+'.mp3');tourAudio.dataset.lang=L;tourAudio.preload='auto';tourAudio.ontimeupdate=function(){if(tourEnd&&tourAudio.currentTime>=tourEnd){tourAudio.pause();tourEnd=0}}}
+ var off=TOUR_OFF[L][i]||0;tourEnd=off+(TOUR_DUR[L][i]||0)+0.15;
+ var go=function(){try{tourAudio.currentTime=off;tourAudio.play().catch(function(){})}catch(e){}};
+ if(tourAudio.readyState>=1)go();else tourAudio.addEventListener('loadedmetadata',go,{once:true});
+ }catch(e){}}
 var T={bn:{step:'ধাপ',next:'পরেরটা →',back:'← আগেরটা',skip:'বাদ দিন',done:'শেষ ✓ নিজে চেষ্টা করুন',guide:'▶ গাইড দেখুন'},
 en:{step:'Step',next:'Next →',back:'← Back',skip:'Skip',done:'Done ✓ Try it yourself',guide:'▶ Watch guide'}};
 function el(s){return document.querySelector(s)}
