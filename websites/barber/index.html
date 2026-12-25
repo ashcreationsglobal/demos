@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kings Barber — Website Demo</title><meta name="description" content="Vintage barber website demo, Basic Premium Luxury">
+<meta property="og:title" content="Kings Barber — Website Demo"><meta property="og:description" content="Vintage barber website demo, Basic Premium Luxury">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--acc:#a33327}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;padding-bottom:92px;overflow-x:hidden}
+img{max-width:100%}a{color:inherit}
+.sample{background:#111;color:#f5d67b;text-align:center;font-size:12px;letter-spacing:.14em;padding:7px 10px;text-transform:uppercase}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:6px;align-items:center;background:rgba(15,15,18,.92);backdrop-filter:blur(10px);padding:8px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.35);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{border:0;cursor:pointer;text-decoration:none;font:600 12px system-ui;padding:8px 9px;white-space:nowrap;border-radius:999px;background:transparent;color:#ddd}
+.bar button.on{background:var(--acc);color:#fff}
+.bar .sep{width:1px;height:22px;background:#444}
+.prem,.lux{display:none}
+body[data-pkg=premium] .prem{display:block}
+body[data-pkg=luxury] .prem,body[data-pkg=luxury] .lux{display:block}
+body[data-pkg=luxury] .tilt{transition:transform .25s ease;transform-style:preserve-3d}
+.goldline{display:none;height:4px;background:linear-gradient(90deg,transparent,#d4af37,#fff2c4,#d4af37,transparent)}
+body[data-pkg=luxury] .goldline{display:block}
+.rev{background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.4);border-radius:14px;padding:16px}
+.guide{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.guide .card{background:#fff;color:#161616;border-radius:18px;padding:22px;max-width:440px;width:100%}
+.guide button{border:0;background:var(--acc);color:#fff;font:700 14px system-ui;padding:11px 18px;border-radius:999px;cursor:pointer;margin-top:14px}
+.guide .ghost{background:#eee;color:#222;margin-left:8px}
+@media(max-width:560px){.bar button,.bar a{padding:8px 9px;font-size:12px}}
+
+body{background:#e9e0cd;color:#26201a;font-family:'Space Mono','Hind Siliguri',monospace}
+.pole{height:14px;background:repeating-linear-gradient(45deg,#a33 0 22px,#f4ead2 22px 44px,#2a4a7f 44px 66px,#f4ead2 66px 88px)}
+.ticket{max-width:760px;margin:38px auto;background:#f7f0dc;border:2px dashed #26201a;padding:38px 30px;position:relative}
+.ticket:before,.ticket:after{content:'';position:absolute;width:34px;height:34px;background:#e9e0cd;border:2px dashed #26201a;border-radius:50%;top:50%}
+.ticket:before{left:-19px}.ticket:after{right:-19px}
+h1{font-size:clamp(38px,8vw,66px);text-align:center;letter-spacing:.04em}
+.sub{text-align:center;letter-spacing:.35em;font-size:12px;margin:10px 0 26px}
+.board{border:2px solid #26201a;padding:8px 20px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px dotted #8a7a5c;font-size:17px}
+.row:last-child{border:0}.row b{white-space:nowrap}
+.stamp{display:inline-block;border:3px double #a33;color:#a33;padding:6px 14px;transform:rotate(-6deg);font-weight:700;letter-spacing:.2em;margin-top:22px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.gal div{height:130px;border:2px solid #26201a}
+body[data-pkg=luxury]{background:#191410;color:#efe3c2}
+body[data-pkg=luxury] .ticket{background:#221a12;border-color:#d4af37}
+body[data-pkg=luxury] .ticket:before,body[data-pkg=luxury] .ticket:after{background:#191410;border-color:#d4af37}
+body[data-pkg=luxury] .board{border-color:#d4af37}
+@media(max-width:640px){.ticket{margin:22px 14px;padding:28px 18px}.gal{grid-template-columns:1fr 1fr}}
+.bookform{display:grid;gap:10px;max-width:480px}.bookform input{padding:13px 15px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);font:inherit;background:transparent;color:inherit}.bookform button{background:var(--acc);color:#fff;border:0;padding:14px;border-radius:12px;font:700 15px system-ui;cursor:pointer}</style></head>
+<body data-pkg="basic">
+<div class="sample" data-bn="স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations" data-en="Sample demo website · ASH Creations">স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations</div>
+<div class="goldline"></div>
+
+<div class="pole"></div>
+<main class="ticket tilt">
+<p class="sub" data-bn="EST. ২০১৫ · ঢাকা" data-en="EST. 2015 · DHAKA">EST. ২০১৫ · ঢাকা</p>
+<h1 data-bn="কিংস বার্বার" data-en="KINGS BARBER">কিংস বার্বার</h1>
+<p class="sub" data-bn="— দামের বোর্ড —" data-en="— PRICE BOARD —">— দামের বোর্ড —</p>
+<div class="board"><div class="row"><span data-bn="চুল কাটা" data-en="Haircut">চুল কাটা</span><b data-bn="৳২০০" data-en="৳200">৳২০০</b></div><div class="row"><span data-bn="দাড়ি ট্রিম" data-en="Beard trim">দাড়ি ট্রিম</span><b data-bn="৳১৫০" data-en="৳150">৳১৫০</b></div><div class="row"><span data-bn="হট টাওয়েল শেভ" data-en="Hot towel shave">হট টাওয়েল শেভ</span><b data-bn="৳২৫০" data-en="৳250">৳২৫০</b></div><div class="row"><span data-bn="কাট + দাড়ি" data-en="Cut + beard">কাট + দাড়ি</span><b data-bn="৳৩০০" data-en="৳300">৳৩০০</b></div><div class="row"><span data-bn="হেয়ার কালার" data-en="Hair colour">হেয়ার কালার</span><b data-bn="৳৬০০" data-en="৳600">৳৬০০</b></div></div>
+<p style="text-align:center"><span class="stamp" data-bn="ওয়াক-ইন স্বাগতম" data-en="WALK-INS WELCOME">ওয়াক-ইন স্বাগতম</span></p>
+<section class="prem" style="margin-top:28px">
+<div class="gal"><div style="background:linear-gradient(140deg,#6b543a,#3a2c1c)"></div><div style="background:linear-gradient(140deg,#8a6d45,#4a3823)"></div><div style="background:linear-gradient(140deg,#2a4a7f,#16283f)"></div></div>
+<div class="rev" style="margin-top:18px"><b data-bn="স্যাম্পল রিভিউ" data-en="Sample review">স্যাম্পল রিভিউ</b>
+<p data-bn="“সেরা ফেড কাট।” — আসল রিভিউ এখানে বসবে।" data-en="“Best fade in town.” — Real reviews go here.">“সেরা ফেড কাট।” — আসল রিভিউ এখানে বসবে।</p></div>
+<div style="margin-top:24px"><form class="bookform" onsubmit="event.preventDefault();alert(document.body.lang==='en'?'Demo only':'ডেমো মাত্র')">
+<h3 data-bn="সিরিয়াল বুক করুন" data-en="Book your slot">সিরিয়াল বুক করুন</h3><input placeholder="Your name" data-bnph="আপনার নাম" data-enph="Your name"><input placeholder="Mobile number" data-bnph="মোবাইল নম্বর" data-enph="Mobile number">
+<button type="submit" data-bn="WhatsApp এ পাঠান" data-en="Send on WhatsApp">WhatsApp এ পাঠান</button></form></div></section>
+<section class="lux" style="margin-top:30px;text-align:center"><h2 style="font-size:34px" data-bn="ভিআইপি চেয়ার" data-en="The VIP Chair">ভিআইপি চেয়ার</h2>
+<p data-bn="আলাদা রুম, কফি ফ্রি।" data-en="Private room, free coffee.">আলাদা রুম, কফি ফ্রি।</p></section>
+<footer style="margin-top:34px;text-align:center;font-size:14px"><p data-bn="মোহাম্মদপুর, ঢাকা · সকাল ৯টা – রাত ১০টা · 01XXX-XXXXXX" data-en="Mohammadpur, Dhaka · 9am – 10pm · 01XXX-XXXXXX">মোহাম্মদপুর, ঢাকা · সকাল ৯টা – রাত ১০টা · 01XXX-XXXXXX</p></footer>
+</main><div class="pole"></div>
+<div class="bar">
+<a href="../" data-bn="← সব সেক্টর" data-en="← All sectors">← সব সেক্টর</a><span class="sep"></span>
+<button data-p="basic" class="on">Basic</button><button data-p="premium">Premium</button><button data-p="luxury">Luxury</button>
+<span class="sep"></span><button id="lb">বাংলা</button><button id="le">EN</button>
+<button id="gBtn" data-bn="▶ গাইড" data-en="▶ Guide">▶ গাইড</button></div>
+<div class="guide" id="guide"><div class="card"><p id="gTxt" style="font-size:17px;line-height:1.6"></p>
+<button id="gNext">পরের</button><button class="ghost" id="gSkip" data-bn="বন্ধ" data-en="Close">বন্ধ</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem('ash-web-lang')||'bn';
+function setLang(l){lang=l;localStorage.setItem('ash-web-lang',l);
+ document.querySelectorAll('[data-bn]').forEach(e=>{e.textContent=l==='bn'?e.dataset.bn:e.dataset.en});
+ document.querySelectorAll('[data-bnph]').forEach(e=>{e.placeholder=l==='bn'?e.dataset.bnph:e.dataset.enph});
+ $('lb').classList.toggle('on',l==='bn');$('le').classList.toggle('on',l==='en');}
+function setPkg(p){document.body.dataset.pkg=p;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPkg(b.dataset.p));
+$('lb').onclick=()=>setLang('bn');$('le').onclick=()=>setLang('en');
+const GN={bn:['উপরে প্যাকেজ বদলান: Basic, Premium, Luxury।','Basic এ সহজ ওয়েবসাইট। Premium এ গ্যালারি, রিভিউ আর বুকিং ফর্ম।','Luxury তে গ্র্যান্ড হিরো, 3D মোশন আর সব সেকশন।'],
+en:['Switch the package below: Basic, Premium, Luxury.','Basic is a simple website. Premium adds gallery, reviews and a booking form.','Luxury adds a grand hero, 3D motion and every section.']};
+let gi=0;
+function guide(i){gi=i;if(i>2){$('guide').style.display='none';return}
+ $('guide').style.display='flex';$('gTxt').textContent=GN[lang][i];
+ $('gNext').textContent=i===2?(lang==='bn'?'শেষ':'Done'):(lang==='bn'?'পরের':'Next');}
+$('gBtn').onclick=()=>guide(0);$('gNext').onclick=()=>guide(gi+1);
+$('gSkip').onclick=()=>$('guide').style.display='none';
+document.addEventListener('mousemove',e=>{if(document.body.dataset.pkg!=='luxury')return;
+ document.querySelectorAll('.tilt').forEach(el=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`})});
+setLang(lang);
+</script></body></html>
