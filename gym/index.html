@@ -101,6 +101,7 @@ body.bn .hero h1{max-width:20ch;line-height:1.2}
 .mini{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--volt);color:var(--volt-ink);font-weight:700;transition:transform .15s}
 .mini:active{transform:scale(.95)}
 .mini.ghost{background:transparent;border:1px solid var(--line);color:var(--chalk)}
+@media(max-width:560px){.row{flex-wrap:wrap}.row .who{flex:1 1 calc(100% - 60px)}.row .mini{flex:1;padding:0 10px}}
 
 /* entry gate */
 .gate{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -198,6 +199,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
     <div id="liveList"></div>
    </div>
   </div>
+  <div class="panel" style="margin-top:16px">
+   <h3 id="ownLeadH"></h3><p class="hint" id="ownLeadHint"></p>
+   <div id="ownLeadList"></div>
+  </div>
  </div></section>
  <!-- ENTRY -->
  <section class="view" id="v-entry"><div class="gate-card" id="entryGate"></div><div id="entryBody" class="hidden">
@@ -232,6 +237,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
  <!-- WEBSITE -->
  <section class="view" id="v-site">
   <h2 id="siteH"></h2><p class="sub" id="siteSub"></p>
+  <div class="grid2" style="margin-bottom:16px">
+   <div class="panel"><h3 id="planH"></h3><div id="planList"></div></div>
+   <div class="panel"><h3 id="trainerH"></h3><div id="trainerList"></div></div>
+  </div>
   <div class="grid2">
    <div class="panel">
     <h3 id="trialH"></h3><p class="hint" id="trialHint"></p>
@@ -259,7 +268,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
 
 <script>
 let L=localStorage.getItem('ash-lang')||'bn';
-let collection=184000, duesTotal=23500, frozen=false;
+let collection=184000, todayCollection=12500, duesTotal=23500, frozen=false;
 const members=[
  {name:'Arif Rahman',plan:['Monthly','মাসিক'],state:'g',due:0,note:['Paid, 22 days left','পেমেন্ট হয়েছে, ২২ দিন বাকি']},
  {name:'Sakib Hasan',plan:['Monthly','মাসিক'],state:'y',due:1500,note:['Fee due in 2 days','২ দিনে ফি বাকি পড়বে']},
@@ -284,7 +293,7 @@ bn:{brandSub:'জিম সিস্টেম ডেমো',demoTag:'লাই�
  entry:['রিসেপশন লগইন','এই লিংকটা রিসেপশনের ফোনে থাকবে। মালিকের হিসাব এখানে দেখা যাবে না।','রিসেপশন PIN','ঢুকুন','ডেমো PIN: 1234'],
  member:['মেম্বার লগইন','নিজের মোবাইল নম্বর দিয়ে ঢুকুন। শুধু নিজের হিসাবই দেখবেন।','মোবাইল নম্বর','PIN','আমার পোর্টালে ঢুকুন','ডেমো: যেকোনো নম্বর + PIN 1234']},
  ownH:'মালিকের ড্যাশবোর্ড',ownSub:'সকালে ফোন খুললেই বুঝবেন — আজ কত উঠলো, কার কাছে কত বাকি, জিমে এখন কে কে আছে।',
- kpis:[['এই মাসের আয়','c'],['মোট বকেয়া','d'],['সক্রিয় মেম্বার','212'],['আজ জিমে এসেছে','87']],
+ kpis:[['এই মাসের আয়','c'],['আজকের কালেকশন','t'],['মোট বকেয়া','d'],['সক্রিয় মেম্বার','212'],['আজ জিমে এসেছে','87']],
  duesH:'ফি বাকি — অ্যালার্ট',duesHint:'মেয়াদ শেষ হওয়ার আগেই সিস্টেম জানিয়ে দেয়। টাকা পেলে চাপ দিন, হিসাব নিজে মিলে যাবে।',
  liveH:'এখন জিমে আছে',liveHint:'QR স্ক্যান হলেই নাম এখানে ওঠে। কার্ড অন্য কেউ ব্যবহার করলে অ্যালার্ট আসে।',
  paid:'টাকা পেয়েছি',remind:'মনে করান',dueWord:'বাকি',
@@ -307,6 +316,8 @@ bn:{brandSub:'জিম সিস্টেম ডেমো',demoTag:'লাই�
  plans:['ফ্রি ট্রায়াল (১ দিন)','মাসিক প্ল্যান','৩ মাসের প্ল্যান'],trialBtn:'ট্রায়াল বুক করুন',
  trialDone:n=>'ধন্যবাদ, '+n+'! আপনার নাম মালিকের প্যানেলে উঠে গেছে। ডান পাশে দেখুন।',
  leadH:'মালিকের প্যানেলে নতুন লিড',leadHint:'ওয়েবসাইটের ফর্ম থেকে সরাসরি এখানে আসে।',
+ planH:'মেম্বারশিপ প্ল্যান (নমুনা)',planCards:[['ফ্রি ট্রায়াল','১ দিন · আগে দেখে নিন'],['মাসিক প্ল্যান','প্রতি মাসে ফি · QR এন্ট্রি'],['৩ মাসের প্ল্যান','লম্বা মেয়াদ · freeze সুবিধা']],
+ trainerH:'আমাদের ট্রেইনার (নমুনা)',trainers:[['রাকিব হাসান','হেড ট্রেইনার · ওজন কমানো'],['ফারিয়া আক্তার','মহিলা ব্যাচ · ফিটনেস'],['সুমন দাস','স্ট্রেংথ · বডিবিল্ডিং']],
  newLead:'নতুন',justNow:'এইমাত্র',
  cta:'WhatsApp-এ ১৫ মিনিটের ফ্রি চেক বুক করুন',
  note:'এটি নমুনা তথ্যের ডেমো। আপনার জিমের নাম, প্ল্যান আর দাম দিয়ে সেটআপ করে দেওয়া হবে।',
@@ -325,7 +336,7 @@ en:{brandSub:'Gym system demo',demoTag:'Live demo · Sample data',
  entry:['Reception login','This link stays on the reception phone. Owner accounts are not visible here.','Reception PIN','Enter','Demo PIN: 1234'],
  member:['Member login','Sign in with your mobile number. You see only your own account.','Mobile number','PIN','Enter my portal','Demo: any number + PIN 1234']},
  ownH:'Owner dashboard',ownSub:'Open your phone in the morning and know: how much came in, who owes what, and who is inside the gym right now.',
- kpis:[['Collected this month','c'],['Total dues','d'],['Active members','212'],['Came in today','87']],
+ kpis:[['Collected this month','c'],["Today's collection",'t'],['Total dues','d'],['Active members','212'],['Came in today','87']],
  duesH:'Fee dues alert',duesHint:'The system warns you before a membership expires. Tap when paid and the accounts update themselves.',
  liveH:'Inside the gym now',liveHint:'A name appears here the moment their QR is scanned. If someone else uses a card, you get an alert.',
  paid:'Mark paid',remind:'Remind',dueWord:'due',
@@ -348,6 +359,8 @@ en:{brandSub:'Gym system demo',demoTag:'Live demo · Sample data',
  plans:['Free trial (1 day)','Monthly plan','3-month plan'],trialBtn:'Book my trial',
  trialDone:n=>'Thank you, '+n+'! Your name is now in the owner panel. See the right side.',
  leadH:'New leads in the owner panel',leadHint:'Straight from the website form to here.',
+ planH:'Membership plans (sample)',planCards:[['Free trial','1 day · try before you join'],['Monthly plan','Monthly fee · QR entry'],['3-month plan','Longer term · freeze option']],
+ trainerH:'Our trainers (sample)',trainers:[['Rakib Hasan','Head trainer · weight loss'],['Faria Akter',"Women's batch · fitness"],['Sumon Das','Strength · bodybuilding']],
  newLead:'New',justNow:'Just now',
  cta:'Book a free 15-min check on WhatsApp',
  note:'Sample-data demo. We set it up with your gym name, plans and prices.',
@@ -370,8 +383,8 @@ function render(){
  gateHTML('owner');gateHTML('entry');gateHTML('member');
  $('ownH').textContent=t.ownH;$('ownSub').textContent=t.ownSub;
  $('kpis').innerHTML=t.kpis.map((k,i)=>{
-   const v=k[1]=='c'?money(collection):k[1]=='d'?money(duesTotal):k[1];
-   const cls=i==1&&duesTotal>0?' warn':'';
+   const v=k[1]=='c'?money(collection):k[1]=='t'?money(todayCollection):k[1]=='d'?money(duesTotal):k[1];
+   const cls=k[1]=='d'&&duesTotal>0?' warn':'';
    return '<div class="kpi'+cls+'"><b>'+v+'</b><span>'+k[0]+'</span></div>'}).join('');
  $('duesH').textContent=t.duesH;$('duesHint').textContent=t.duesHint;
  const due=members.filter(m=>m.due>0);
@@ -400,6 +413,12 @@ function render(){
  $('lbName').textContent=t.lbName;$('lbPhone').textContent=t.lbPhone;$('lbPlan').textContent=t.lbPlan;
  [...$('fPlan').options].forEach((o,i)=>o.textContent=t.plans[i]);
  $('trialBtn').textContent=t.trialBtn;
+ $('planH').textContent=t.planH;
+ $('planList').innerHTML=t.planCards.map(x=>'<div class="row"><span class="avatar">◉</span><div class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></div></div>').join('');
+ $('trainerH').textContent=t.trainerH;
+ $('trainerList').innerHTML=t.trainers.map(x=>'<div class="row"><span class="avatar">'+x[0][0]+'</span><div class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></div></div>').join('');
+ $('ownLeadH').textContent=t.leadH;$('ownLeadHint').textContent=t.leadHint;
+ $('ownLeadList').innerHTML=leads.map(x=>'<div class="row"><span class="avatar">'+x.name[0]+'</span><div class="who"><b>'+x.name+'</b><span>'+x.plan[L=='bn'?1:0]+' · '+x.when[L=='bn'?1:0]+'</span></div><span class="pill y">'+t.newLead+'</span></div>').join('');
  $('leadH').textContent=t.leadH;$('leadHint').textContent=t.leadHint;
  $('leadList').innerHTML=leads.map(x=>'<div class="row"><span class="avatar">'+x.name[0]+'</span><div class="who"><b>'+x.name+'</b><span>'+x.plan[L=='bn'?1:0]+' · '+x.when[L=='bn'?1:0]+'</span></div><span class="pill y">'+t.newLead+'</span></div>').join('');
  $('cta').textContent=t.cta;$('note').textContent=t.note;$('footNote').textContent=t.footNote;
@@ -438,7 +457,7 @@ function logout(){if(curSurface&&authed[curSurface]!==undefined)authed[curSurfac
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);
  if(['owner','entry','member','site'].includes(h)){curSurface=h;applySurface()}});
 function setL(l){L=l;localStorage.setItem('ash-lang',l);render()}
-function pay(i){const m=members[i];collection+=m.due;duesTotal-=m.due;m.due=0;m.state='g';
+function pay(i){const m=members[i];collection+=m.due;todayCollection+=m.due;duesTotal-=m.due;m.due=0;m.state='g';
  m.note=['Paid just now','এইমাত্র পেমেন্ট হয়েছে'];render();
  $('duesResult').textContent='✓ '+T[L].duesDone(m.name)}
 function remind(i){$('duesResult').textContent='✓ '+T[L].remindDone(members[i].name)}
@@ -479,6 +498,13 @@ applySurface();
 #ashTourCard button.at-skip{border:0;color:rgba(245,239,226,.65);padding:10px 6px}
 #ashTourCard button.at-voice{position:absolute;top:10px;right:12px;padding:6px 11px;font-size:15px;line-height:1}
 #ashTourCard button.at-lang{position:absolute;top:10px;right:62px;padding:6px 11px;font-size:13px;line-height:1;font-weight:800}
+#ashTourWelcome{position:fixed;inset:0;z-index:100001;background:rgba(5,5,8,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#ashTourWelcome .atw-card{width:min(420px,100%);background:rgba(16,16,22,.97);color:#f5efe2;border:1px solid rgba(232,182,76,.55);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative;font-family:inherit}
+#ashTourWelcome h2{margin:0 0 10px;font-size:24px}
+#ashTourWelcome p{margin:0 0 20px;color:rgba(245,239,226,.78);line-height:1.6;font-size:15.5px}
+#ashTourWelcome .atw-start{width:100%;cursor:pointer;border:0;border-radius:99px;padding:14px;background:#e8b64c;color:#17130a;font-size:16px;font-weight:800;font-family:inherit}
+#ashTourWelcome .atw-skip{margin-top:10px;cursor:pointer;border:0;background:transparent;color:rgba(245,239,226,.7);font-size:14.5px;font-weight:700;font-family:inherit;padding:8px}
+#ashTourWelcome .atw-x{position:absolute;top:10px;right:14px;cursor:pointer;border:0;background:transparent;color:rgba(245,239,226,.7);font-size:22px;line-height:1}
 #ashTourBtn{position:fixed;z-index:99990;right:14px;bottom:14px;cursor:pointer;border:1px solid rgba(232,182,76,.6);background:rgba(16,16,22,.92);color:#e8b64c;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:800;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){#ashTourArrow{animation:none}#ashTourRing,#ashTourArrow{transition:none}}
 </style>
@@ -538,7 +564,16 @@ document.addEventListener('click',function(e){var id=e.target&&e.target.id;
 makeBtn();
 var q=new URLSearchParams(location.search),seen=false;
 try{seen=!!localStorage.getItem('ash-tour-'+KEY)}catch(e){}
-if(q.get('tour')==='1'||!seen)setTimeout(start,900);
+function welcome(){L=lang();var w=document.createElement('div');w.id='ashTourWelcome';
+ w.innerHTML='<div class="atw-card" role="dialog" aria-modal="true"><button type="button" class="atw-x" aria-label="Close">×</button><h2>'+(L==='bn'?'জিম সিস্টেম ডেমোতে স্বাগতম':'Welcome to the Gym System demo')+'</h2><p>'+(L==='bn'?'ছোট্ট একটি গাইডেড ট্যুরে মালিক, রিসেপশন, মেম্বার আর ওয়েবসাইট — ৪টা লিংকই দেখে নিন। ভয়েসসহ, মাত্র এক মিনিটে।':'A short guided tour of all 4 links — owner, reception, member and website. With voice, in about a minute.')+'</p><button type="button" class="atw-start">▶ '+(L==='bn'?'গাইড শুরু করুন':'Start the guide')+'</button><br><button type="button" class="atw-skip">'+(L==='bn'?'নিজে দেখব':"I'll explore myself")+'</button></div>';
+ document.body.appendChild(w);
+ var close=function(){w.remove();try{localStorage.setItem('ash-tour-'+KEY,'1')}catch(e){}};
+ w.querySelector('.atw-start').onclick=function(){w.remove();start()};
+ w.querySelector('.atw-skip').onclick=close;
+ w.querySelector('.atw-x').onclick=close;
+ w.addEventListener('click',function(e){if(e.target===w)close()});
+ document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',esc)}})}
+if(q.get('tour')==='1'||!seen)setTimeout(welcome,700);
 })();
 </script>
 </body>
