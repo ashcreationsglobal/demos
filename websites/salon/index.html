@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rupkatha Salon — Website Demo</title><meta name="description" content="Elegant salon website demo, Basic Premium Luxury">
+<meta property="og:title" content="Rupkatha Salon — Website Demo"><meta property="og:description" content="Elegant salon website demo, Basic Premium Luxury">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@500;800;900&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--acc:#9c4a74}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;padding-bottom:92px;overflow-x:hidden}
+img{max-width:100%}a{color:inherit}
+.sample{background:#111;color:#f5d67b;text-align:center;font-size:12px;letter-spacing:.14em;padding:7px 10px;text-transform:uppercase}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:6px;align-items:center;background:rgba(15,15,18,.92);backdrop-filter:blur(10px);padding:8px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.35);max-width:96vw;flex-wrap:wrap;justify-content:center}
+.bar button,.bar a{border:0;cursor:pointer;text-decoration:none;font:600 12px system-ui;padding:8px 9px;white-space:nowrap;border-radius:999px;background:transparent;color:#ddd}
+.bar button.on{background:var(--acc);color:#fff}
+.bar .sep{width:1px;height:22px;background:#444}
+.prem,.lux{display:none}
+body[data-pkg=premium] .prem{display:block}
+body[data-pkg=luxury] .prem,body[data-pkg=luxury] .lux{display:block}
+body[data-pkg=luxury] .tilt{transition:transform .25s ease;transform-style:preserve-3d}
+.goldline{display:none;height:4px;background:linear-gradient(90deg,transparent,#d4af37,#fff2c4,#d4af37,transparent)}
+body[data-pkg=luxury] .goldline{display:block}
+.rev{background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.4);border-radius:14px;padding:16px}
+.guide{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.guide .card{background:#fff;color:#161616;border-radius:18px;padding:22px;max-width:440px;width:100%}
+.guide button{border:0;background:var(--acc);color:#fff;font:700 14px system-ui;padding:11px 18px;border-radius:999px;cursor:pointer;margin-top:14px}
+.guide .ghost{background:#eee;color:#222;margin-left:8px}
+@media(max-width:560px){.bar button,.bar a{padding:8px 9px;font-size:12px}}
+
+body{background:#faf3ec;color:#3a2233;font-family:Georgia,'Noto Serif Bengali',serif;text-align:center}
+.hero{padding:54px 20px 8px}
+.hero small{letter-spacing:.45em;font-size:11px;color:#a06a8c;text-transform:uppercase}
+.hero h1{font-family:Fraunces,'Noto Serif Bengali',serif;font-size:clamp(46px,9vw,88px);font-weight:600;line-height:1.05}
+.hero p{font-style:italic;color:#7c5a6e;margin-top:12px}
+.arches{display:flex;gap:16px;justify-content:center;padding:36px 18px;flex-wrap:wrap}
+.arch{width:min(240px,72vw);height:340px;border-radius:999px 999px 14px 14px;border:1px solid #d9b8c9;padding:10px}
+.arch div{height:100%;border-radius:999px 999px 10px 10px}
+.wrap{max-width:760px;margin:auto;padding:20px 22px 40px;text-align:left}
+.ritual{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #e6d2dd;align-items:baseline}
+.ritual i{font-style:italic;color:#a06a8c;font-size:22px}
+.ritual b{font-size:21px}.ritual p{color:#7c5a6e;margin-top:4px;line-height:1.6}
+.ritual em{margin-left:auto;font-style:normal;color:#8c4a6e;font-weight:700;white-space:nowrap}
+body[data-pkg=luxury]{background:#24101f;color:#f6e8ef}
+body[data-pkg=luxury] .ritual{border-color:#4a2a40}body[data-pkg=luxury] .ritual p{color:#c9a3ba}
+body[data-pkg=luxury] .arch{border-color:#d4af37}
+@media(max-width:640px){.arch{height:260px}}
+.bookform{display:grid;gap:10px;max-width:480px}.bookform input{padding:13px 15px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);font:inherit;background:transparent;color:inherit}.bookform button{background:var(--acc);color:#fff;border:0;padding:14px;border-radius:12px;font:700 15px system-ui;cursor:pointer}</style></head>
+<body data-pkg="basic">
+<div class="sample" data-bn="স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations" data-en="Sample demo website · ASH Creations">স্যাম্পল ডেমো ওয়েবসাইট · ASH Creations</div>
+<div class="goldline"></div>
+
+<header class="hero"><small data-bn="শুধু মহিলাদের জন্য" data-en="For ladies only">শুধু মহিলাদের জন্য</small>
+<h1 class="tilt" data-bn="রূপকথা সেলুন" data-en="Rupkatha Salon">রূপকথা সেলুন</h1>
+<p data-bn="আপনার বিশেষ দিন, আমাদের যত্নে।" data-en="Your special day, in our care.">আপনার বিশেষ দিন, আমাদের যত্নে।</p></header>
+<div class="arches">
+<div class="arch tilt"><div style="background:linear-gradient(165deg,#e8b7cd,#9c4a74)"></div></div>
+<div class="arch prem tilt"><div style="background:linear-gradient(165deg,#f3d9c8,#c98a5e)"></div></div>
+<div class="arch lux tilt"><div style="background:linear-gradient(165deg,#5a2a4a,#24101f)"></div></div></div>
+<main class="wrap"><div class="ritual"><i>01</i><div><b data-bn="ব্রাইডাল মেকওভার" data-en="Bridal Makeover">ব্রাইডাল মেকওভার</b><p data-bn="HD মেকআপ, শাড়ি ড্রেপিং, হেয়ার" data-en="HD makeup, saree draping, hair">HD মেকআপ, শাড়ি ড্রেপিং, হেয়ার</p></div><em data-bn="৳১২,০০০ থেকে" data-en="From ৳12,000">৳১২,০০০ থেকে</em></div><div class="ritual"><i>02</i><div><b data-bn="পার্টি গ্ল্যাম" data-en="Party Glam">পার্টি গ্ল্যাম</b><p data-bn="সন্ধ্যার অনুষ্ঠানের সাজ" data-en="Evening event look">সন্ধ্যার অনুষ্ঠানের সাজ</p></div><em data-bn="৳৩,৫০০" data-en="৳3,500">৳৩,৫০০</em></div><div class="ritual"><i>03</i><div><b data-bn="হেয়ার কাট ও কালার" data-en="Hair Cut & Colour">হেয়ার কাট ও কালার</b><p data-bn="কাট, কালার, ট্রিটমেন্ট" data-en="Cut, colour, treatment">কাট, কালার, ট্রিটমেন্ট</p></div><em data-bn="৳১,৮০০" data-en="৳1,800">৳১,৮০০</em></div><div class="ritual"><i>04</i><div><b data-bn="ফেসিয়াল" data-en="Facial">ফেসিয়াল</b><p data-bn="গ্লো ফেসিয়াল, ৬০ মিনিট" data-en="Glow facial, 60 minutes">গ্লো ফেসিয়াল, ৬০ মিনিট</p></div><em data-bn="৳১,৫০০" data-en="৳1,500">৳১,৫০০</em></div>
+<section class="prem" style="margin-top:34px"><div class="rev"><b data-bn="স্যাম্পল রিভিউ" data-en="Sample review">স্যাম্পল রিভিউ</b>
+<p data-bn="“বিয়ের সাজটা সবাই পছন্দ করেছে।” — আসল রিভিউ এখানে বসবে।" data-en="“Everyone loved my bridal look.” — Real reviews go here.">“বিয়ের সাজটা সবাই পছন্দ করেছে।” — আসল রিভিউ এখানে বসবে।</p></div>
+<div style="margin-top:26px"><form class="bookform" onsubmit="event.preventDefault();alert(document.body.lang==='en'?'Demo only':'ডেমো মাত্র')">
+<h3 data-bn="তারিখ বুক করুন" data-en="Book your date">তারিখ বুক করুন</h3><input placeholder="Your name" data-bnph="আপনার নাম" data-enph="Your name"><input placeholder="Mobile number" data-bnph="মোবাইল নম্বর" data-enph="Mobile number"><input placeholder="Event date" data-bnph="অনুষ্ঠানের তারিখ" data-enph="Event date">
+<button type="submit" data-bn="WhatsApp এ পাঠান" data-en="Send on WhatsApp">WhatsApp এ পাঠান</button></form></div></section>
+<section class="lux" style="margin-top:36px;text-align:center"><h2 style="font-size:38px" data-bn="ব্রাইডাল স্যুট" data-en="The Bridal Suite">ব্রাইডাল স্যুট</h2>
+<p style="color:#c9a3ba" data-bn="কনের জন্য আলাদা প্রাইভেট রুম।" data-en="A private room just for the bride.">কনের জন্য আলাদা প্রাইভেট রুম।</p></section>
+<footer style="margin-top:46px;text-align:center;color:#a06a8c"><p data-bn="বনানী, ঢাকা · প্রতিদিন সকাল ১০টা – রাত ৮টা · 01XXX-XXXXXX" data-en="Banani, Dhaka · Daily 10am – 8pm · 01XXX-XXXXXX">বনানী, ঢাকা · প্রতিদিন সকাল ১০টা – রাত ৮টা · 01XXX-XXXXXX</p></footer>
+</main>
+<div class="bar">
+<a href="../" data-bn="← সব সেক্টর" data-en="← All sectors">← সব সেক্টর</a><span class="sep"></span>
+<button data-p="basic" class="on">Basic</button><button data-p="premium">Premium</button><button data-p="luxury">Luxury</button>
+<span class="sep"></span><button id="lb">বাংলা</button><button id="le">EN</button>
+<button id="gBtn" data-bn="▶ গাইড" data-en="▶ Guide">▶ গাইড</button></div>
+<div class="guide" id="guide"><div class="card"><p id="gTxt" style="font-size:17px;line-height:1.6"></p>
+<button id="gNext">পরের</button><button class="ghost" id="gSkip" data-bn="বন্ধ" data-en="Close">বন্ধ</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem('ash-web-lang')||'bn';
+function setLang(l){lang=l;localStorage.setItem('ash-web-lang',l);
+ document.querySelectorAll('[data-bn]').forEach(e=>{e.textContent=l==='bn'?e.dataset.bn:e.dataset.en});
+ document.querySelectorAll('[data-bnph]').forEach(e=>{e.placeholder=l==='bn'?e.dataset.bnph:e.dataset.enph});
+ $('lb').classList.toggle('on',l==='bn');$('le').classList.toggle('on',l==='en');}
+function setPkg(p){document.body.dataset.pkg=p;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPkg(b.dataset.p));
+$('lb').onclick=()=>setLang('bn');$('le').onclick=()=>setLang('en');
+const GN={bn:['উপরে প্যাকেজ বদলান: Basic, Premium, Luxury।','Basic এ সহজ ওয়েবসাইট। Premium এ গ্যালারি, রিভিউ আর বুকিং ফর্ম।','Luxury তে গ্র্যান্ড হিরো, 3D মোশন আর সব সেকশন।'],
+en:['Switch the package below: Basic, Premium, Luxury.','Basic is a simple website. Premium adds gallery, reviews and a booking form.','Luxury adds a grand hero, 3D motion and every section.']};
+let gi=0;
+function guide(i){gi=i;if(i>2){$('guide').style.display='none';return}
+ $('guide').style.display='flex';$('gTxt').textContent=GN[lang][i];
+ $('gNext').textContent=i===2?(lang==='bn'?'শেষ':'Done'):(lang==='bn'?'পরের':'Next');}
+$('gBtn').onclick=()=>guide(0);$('gNext').onclick=()=>guide(gi+1);
+$('gSkip').onclick=()=>$('guide').style.display='none';
+document.addEventListener('mousemove',e=>{if(document.body.dataset.pkg!=='luxury')return;
+ document.querySelectorAll('.tilt').forEach(el=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`})});
+setLang(lang);
+</script></body></html>
