@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse}td{padding:13px 8px;border-bottom:1px 
 box-shadow:0 3px 0 #0000002b,0 12px 24px #00000018;transition:transform .18s,box-shadow .18s}.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(2px) scale(.99)}
 .note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px;line-height:1.6}
 @media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpis .card:last-child{grid-column:span 2}header{padding-top:76px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:2.5s!important;transition-duration:.6s!important}}
 body{background-image:repeating-linear-gradient(#f4f1e8 0 31px,#e9e2d0 31px 32px)}header{background:transparent;border-bottom:2px solid var(--ink)}.motif.stamp{position:absolute;right:24px;bottom:22px;border:3px double #b3402e;color:#b3402e;font-weight:800;letter-spacing:.18em;padding:6px 14px;transform:rotate(-8deg);border-radius:4px;opacity:.85}.panel{box-shadow:0 1px 0 #ddd5c2,0 12px 24px #1c273310}.btn{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:3px 3px 0 var(--accent)}.btn:hover{background:var(--accent);color:#fff}td{border-bottom:1px dashed #cfc6ad}.kpi b{font-family:Georgia,serif}</style></head><body class="bn">
 <header><div class="lang"><button id="bBN" class="on" onclick="setL('bn')">বাংলা</button><button id="bEN" onclick="setL('en')">English</button></div>
 <div class="wrap"><div class="brand">ASH CREATIONS · LIVE DEMO</div><h1>DuesFlow</h1><p class="tag" id="tag"></p><div class="motif stamp" aria-hidden="true">DUE</div></div></header>
@@ -77,14 +77,14 @@ var KEY="duesflow",STEPS=[{"s": "#kpis", "bn": "এটা DuesFlow ডেমো:
 function lang(){try{return localStorage.getItem('ash-tour-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
 var L=lang(),i=-1,ring,arrow,card,btn;
 var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
-function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
-function speakNote(st,force){if(muted||!window.speechSynthesis||!st)return;if(!force&&spokenI===i)return;spokenI=i;
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(st[L]||'').replace(/[▶▼▲✓→←]/g,' '));
- u.lang=L==='bn'?'bn-BD':'en-US';u.rate=.95;
- var vs=speechSynthesis.getVoices()||[],v=null;
- for(var k=0;k<vs.length;k++){if(vs[k].lang&&vs[k].lang.toLowerCase().indexOf(L==='bn'?'bn':'en')===0){v=vs[k];break}}
- if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
+var tourAudio=null,tourEnd=0,TOUR_OFF={"bn": [0, 6.23, 12.73, 16.87, 23.17, 27.39], "en": [0, 6.3, 11.72, 15.67, 21.85, 26.09]},TOUR_DUR={"bn": [5.83, 6.1, 3.74, 5.9, 3.82, 4.32], "en": [5.9, 5.02, 3.55, 5.78, 3.84, 4.94]};
+function stopVoice(){try{if(tourAudio)tourAudio.pause()}catch(e){}}
+function speakNote(st,force){if(muted||!st)return;if(!force&&spokenI===i)return;spokenI=i;
+ try{stopVoice();if(!tourAudio||tourAudio.dataset.lang!==L){tourAudio=new Audio('tour-voice/'+L+'.mp3');tourAudio.dataset.lang=L;tourAudio.preload='auto';tourAudio.ontimeupdate=function(){if(tourEnd&&tourAudio.currentTime>=tourEnd){tourAudio.pause();tourEnd=0}}}
+ var off=TOUR_OFF[L][i]||0;tourEnd=off+(TOUR_DUR[L][i]||0)+0.15;
+ var go=function(){try{tourAudio.currentTime=off;tourAudio.play().catch(function(){})}catch(e){}};
+ if(tourAudio.readyState>=1)go();else tourAudio.addEventListener('loadedmetadata',go,{once:true});
+ }catch(e){}}
 var T={bn:{step:'ধাপ',next:'পরেরটা →',back:'← আগেরটা',skip:'বাদ দিন',done:'শেষ ✓ নিজে চেষ্টা করুন',guide:'▶ গাইড দেখুন'},
 en:{step:'Step',next:'Next →',back:'← Back',skip:'Skip',done:'Done ✓ Try it yourself',guide:'▶ Watch guide'}};
 function el(s){return document.querySelector(s)}
