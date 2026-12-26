@@ -53,9 +53,11 @@ label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin
 .ring{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:12px 0}.ring i{display:block;height:100%;background:#c6ff3a;transition:width 1s linear}
 .plan .kpi b{color:#c6ff3a}footer{color:#8b967c;text-align:center;padding:26px 0 6px;font-size:14px}
 .guidebtn{position:fixed;right:16px;bottom:16px;z-index:40;background:#c6ff3a;color:#141a08;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.modal{position:fixed;inset:0;background:rgba(4,6,3,.78);display:none;place-items:center;z-index:60;padding:18px}.modal.on{display:grid}
-.mcard{background:linear-gradient(160deg,#1a2013,#10130c);border:1px solid rgba(198,255,58,.4);border-radius:26px;max-width:440px;width:100%;padding:28px;text-align:center;animation:rise .4s both}
-.mcard h3{font-family:Archivo,'Hind Siliguri';font-size:26px;font-weight:900;margin-bottom:8px}.mcard p{color:#c9d1ba;line-height:1.6}.mcard .btn{margin:14px 6px 0}
+.modal{position:fixed;inset:0;background:rgba(4,6,3,.22);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:14px;pointer-events:none}.modal.on{display:flex}
+#tourRing{position:fixed;z-index:55;border:3px solid #c6ff3a;border-radius:22px;box-shadow:0 0 0 6px rgba(198,255,58,.22),0 18px 50px rgba(0,0,0,.45);pointer-events:none;display:none;transition:all .45s ease}
+#tourRing:after{content:"▼";position:absolute;left:50%;top:-34px;transform:translateX(-50%);color:#c6ff3a;font-size:24px;animation:bob .8s ease-in-out infinite alternate}@keyframes bob{from{margin-top:0}to{margin-top:7px}}
+.mcard{background:rgba(16,20,12,.94);border:1px solid rgba(198,255,58,.55);border-radius:24px;max-width:620px;width:100%;padding:18px 20px;text-align:left;animation:rise .35s both;pointer-events:auto;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.mcard h3{font-family:Archivo,'Hind Siliguri';font-size:21px;font-weight:900;margin-bottom:4px}.mcard p{color:#e2e8d5;line-height:1.5}.mcard .btn{margin:12px 6px 0 0}.tprog{height:6px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-bottom:12px}.tprog i{display:block;height:100%;background:#c6ff3a;width:0;transition:width .35s}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#c6ff3a;color:#141a08;font-weight:800;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:560px){.plate{width:220px;height:220px;right:-100px}.surf{min-height:140px}}
@@ -86,7 +88,7 @@ label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin
 <h2><span data-en="Owner" data-bn="মালিক">মালিক</span> <span class="v" data-en="Dashboard" data-bn="ড্যাশবোর্ড">ড্যাশবোর্ড</span></h2>
 <div class="grid" id="kpis"></div>
 <div class="panel"><h3 data-en="📈 Last 7 days collection" data-bn="📈 গত ৭ দিনের কালেকশন">📈 গত ৭ দিনের কালেকশন</h3><div class="bars" id="bars"></div></div>
-<div class="panel"><h3 data-en="⚠️ Fee dues — auto WhatsApp reminder" data-bn="⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার">⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার</h3><div id="dues"></div></div>
+<div class="panel" id="duesPanel"><h3 data-en="⚠️ Fee dues — auto WhatsApp reminder" data-bn="⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার">⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার</h3><div id="dues"></div></div>
 <div class="panel feed"><h3 data-en="🤖 Automation log (auto)" data-bn="🤖 অটোমেশন লগ (নিজে নিজে)">🤖 অটোমেশন লগ (নিজে নিজে)</h3><div id="feed"></div></div>
 <div class="panel"><h3 data-en="🎯 Trial leads — auto follow-up" data-bn="🎯 ট্রায়াল লিড — অটো ফলো-আপ">🎯 ট্রায়াল লিড — অটো ফলো-আপ</h3><div id="leads"></div></div>
 <div class="panel"><h3 data-en="🏋️ Inside gym now" data-bn="🏋️ এখন জিমে আছে">🏋️ এখন জিমে আছে</h3><div id="inside"></div></div>
@@ -122,7 +124,7 @@ label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin
 <h1 style="font-size:clamp(36px,7vw,64px)"><span data-en="Stronger" data-bn="শক্তিশালী">শক্তিশালী</span> <span class="v" data-en="every day." data-bn="প্রতিদিন।">প্রতিদিন।</span></h1>
 <p class="sub" data-en="Sample gym website. Trial form below — lead goes to owner, follow-up message goes automatically." data-bn="নমুনা জিম ওয়েবসাইট। নিচে ট্রায়াল ফর্ম — লিড মালিকের কাছে যায়, ফলো-আপ মেসেজ নিজে নিজে যায়।">নমুনা জিম ওয়েবসাইট। নিচে ট্রায়াল ফর্ম — লিড মালিকের কাছে যায়, ফলো-আপ মেসেজ নিজে নিজে যায়।</p></div>
 <div class="plan" id="plans"></div>
-<div class="panel" style="max-width:520px"><h3 data-en="🎁 Free trial booking" data-bn="🎁 ফ্রি ট্রায়াল বুকিং">🎁 ফ্রি ট্রায়াল বুকিং</h3>
+<div class="panel" id="trialPanel" style="max-width:520px"><h3 data-en="🎁 Free trial booking" data-bn="🎁 ফ্রি ট্রায়াল বুকিং">🎁 ফ্রি ট্রায়াল বুকিং</h3>
 <label data-en="Name" data-bn="নাম">নাম</label><input id="tName" placeholder="Your name">
 <label data-en="Mobile / WhatsApp" data-bn="মোবাইল / WhatsApp">মোবাইল / WhatsApp</label><input id="tPhone" placeholder="01XXXXXXXXX">
 <button class="btn" style="width:100%" onclick="trial()" data-en="Book free trial" data-bn="ফ্রি ট্রায়াল বুক করুন">ফ্রি ট্রায়াল বুক করুন</button></div></section>
@@ -130,7 +132,7 @@ label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin
 <footer><span data-en="Sample data demo · ASH Creations · Real system after advance" data-bn="নমুনা ডেটা ডেমো · ASH Creations · আসল সিস্টেম অগ্রিমের পর">নমুনা ডেটা ডেমো · ASH Creations · আসল সিস্টেম অগ্রিমের পর</span></footer>
 </div>
 <button class="guidebtn" onclick="openTour()">▶ <span data-en="Guide" data-bn="গাইড">গাইড</span></button>
-<div class="modal" id="modal"><div class="mcard"><h3 id="mTitle"></h3><p id="mBody"></p>
+<div id="tourRing"></div><div class="modal" id="modal"><div class="mcard"><div class="tprog"><i id="tBar"></i></div><h3 id="mTitle"></h3><p id="mBody"></p>
 <div><button class="btn" id="mNext" onclick="tourNext()"></button><button class="btn ghost" id="mSkip" onclick="closeTour()"></button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -228,20 +230,20 @@ function renderAll(){renderAuto();renderOwner();renderEntry();renderMember();ren
 var TOUR_OFF={bn:[0,6.42,13.66,21.84,31.74,36.44,45.46,50.06,56.32],en:[0,7.05,15.3,24.36,34.82,39.88,49.86,54.29,59.9]};
 var TOUR_DUR={bn:[6.02,6.84,7.78,9.5,4.3,8.62,4.2,5.86,4.94],en:[6.65,7.85,8.66,10.06,4.66,9.58,4.03,5.21,4.87]};
 function steps(){return [
-['home',t('Welcome','স্বাগতম'),t('Gym automation demo. Dues, entry, trial — everything automatic.','জিম অটোমেশন ডেমো। বকেয়া, এন্ট্রি, ট্রায়াল — সব নিজে নিজে।')],
-['owner',t('Owner dashboard','মালিক ড্যাশবোর্ড'),t('Collection, dues, live members — one screen.','কালেকশন, বকেয়া, লাইভ মেম্বার — এক স্ক্রিনে।')],
-['owner',t('Dues auto reminder','বকেয়া অটো রিমাইন্ডার'),t('WhatsApp reminder sends itself. Tap Got money when paid.','WhatsApp রিমাইন্ডার নিজে নিজে যায়। টাকা পেলে বাটন চাপুন।')],
-['entry',t('Entry QR light','এন্ট্রি QR লাইট'),t('Green paid, yellow due, red blocked.','সবুজ ফি দেওয়া, হলুদ বকেয়া, লাল ব্লক।')],
-['member',t('Member live QR','মেম্বার লাইভ QR'),t('QR renews every 30 seconds. Screenshot useless.','QR প্রতি ৩০ সেকেন্ডে বদলায়। স্ক্রিনশট কাজে লাগে না।')],
-['site',t('Trial auto follow-up','ট্রায়াল অটো ফলো-আপ'),t('Trial form lead gets follow-up itself.','ট্রায়াল ফর্মের লিডে ফলো-আপ নিজে নিজে যায়।')],
-['home',t('Automation first','অটোমেশন আগে'),t('Website small. Automation big. That is the system.','ওয়েবসাইট ছোট। অটোমেশন বড়। এটাই সিস্টেম।')],
-['home',t('EN / Bangla','EN / বাংলা'),t('Full English, full Bangla toggle.','পুরো English, পুরো বাংলা টগল।')],
-['home',t('Done','শেষ'),t('Sample data. Real system after advance.','নমুনা ডেটা। আসল সিস্টেম অগ্রিমের পর।')]]}
+['home',t('Welcome','স্বাগতম'),t('Gym automation demo. Dues, entry, trial — everything automatic.','জিম অটোমেশন ডেমো। বকেয়া, এন্ট্রি, ট্রায়াল — সব নিজে নিজে।'),'.auto'],
+['owner',t('Owner dashboard','মালিক ড্যাশবোর্ড'),t('Collection, dues, live members — one screen.','কালেকশন, বকেয়া, লাইভ মেম্বার — এক স্ক্রিনে।'),'#kpis'],
+['owner',t('Dues auto reminder','বকেয়া অটো রিমাইন্ডার'),t('WhatsApp reminder sends itself. Tap Got money when paid.','WhatsApp রিমাইন্ডার নিজে নিজে যায়। টাকা পেলে বাটন চাপুন।'),'#duesPanel'],
+['entry',t('Entry QR light','এন্ট্রি QR লাইট'),t('Green paid, yellow due, red blocked.','সবুজ ফি দেওয়া, হলুদ বকেয়া, লাল ব্লক।'),'#light'],
+['member',t('Member live QR','মেম্বার লাইভ QR'),t('QR renews every 30 seconds. Screenshot useless.','QR প্রতি ৩০ সেকেন্ডে বদলায়। স্ক্রিনশট কাজে লাগে না।'),'.qrbox'],
+['site',t('Trial auto follow-up','ট্রায়াল অটো ফলো-আপ'),t('Trial form lead gets follow-up itself.','ট্রায়াল ফর্মের লিডে ফলো-আপ নিজে নিজে যায়।'),'#trialPanel'],
+['home',t('Automation first','অটোমেশন আগে'),t('Website small. Automation big. That is the system.','ওয়েবসাইট ছোট। অটোমেশন বড়। এটাই সিস্টেম।'),'.surfaces'],
+['home',t('EN / Bangla','EN / বাংলা'),t('Full English, full Bangla toggle.','পুরো English, পুরো বাংলা টগল।'),'nav .pill'],
+['home',t('Done','শেষ'),t('Sample data. Real system after advance.','নমুনা ডেটা। আসল সিস্টেম অগ্রিমের পর।'),'footer']]}
 var tourI=-1,audio=null,audioEnd=0;
 function speak(i){try{if(!audio){audio=new Audio();audio.ontimeupdate=function(){if(audioEnd&&audio.currentTime>=audioEnd){audio.pause();audioEnd=0}}}
 audio.src='tour-voice/'+L+'.mp3';audio.currentTime=TOUR_OFF[L][i]||0;audioEnd=(TOUR_OFF[L][i]||0)+(TOUR_DUR[L][i]||0)+0.15;
 var p=audio.play();if(p)p.catch(function(){})}catch(e){}}
-function openTour(){tourI=-1;document.getElementById('modal').classList.add('on');
+function openTour(){tourI=-1;document.getElementById('tourRing').style.display='none';document.getElementById('tBar').style.width='0';document.getElementById('modal').classList.add('on');
 document.getElementById('mTitle').textContent=t('Welcome — Gym System Demo','স্বাগতম — জিম সিস্টেম ডেমো');
 document.getElementById('mBody').textContent=t('Short guide with voice. Automation first: dues, entry, trial.','ভয়েসসহ ছোট গাইড। অটোমেশন আগে: বকেয়া, এন্ট্রি, ট্রায়াল।');
 document.getElementById('mNext').textContent=t('▶ Start guide','▶ গাইড শুরু করুন');
@@ -250,13 +252,14 @@ function tourNext(){tourI++;var st=steps();
 if(tourI>=st.length){closeTour();return}
 var s=st[tourI];go(s[0]);
 if(s[0]==='owner')ownerIn();
-if(s[0]==='entry'&&document.getElementById('entryMain').style.display==='none'){document.getElementById('ePin').value='1234';entryIn()}
+if(s[0]==='entry'){if(document.getElementById('entryMain').style.display==='none'){document.getElementById('ePin').value='1234';entryIn()}document.getElementById('eMember').value='0';scan()}
 if(s[0]==='member'&&document.getElementById('memberMain').style.display==='none'){document.getElementById('mPin').value='1234';memberIn()}
 document.getElementById('mTitle').textContent=(tourI+1)+'/'+st.length+' · '+s[1];
 document.getElementById('mBody').textContent=s[2];
 document.getElementById('mNext').textContent=tourI===st.length-1?t('Finish','শেষ করুন'):t('Next →','পরের →');
-document.getElementById('mSkip').textContent=t('Close','বন্ধ করুন');speak(tourI)}
-function closeTour(){document.getElementById('modal').classList.remove('on');if(audio)audio.pause();
+document.getElementById('mSkip').textContent=t('Close','বন্ধ করুন');document.getElementById('tBar').style.width=((tourI+1)/st.length*100)+'%';speak(tourI);placeRing(s[3])}
+function placeRing(sel){var r=document.getElementById('tourRing');function put(){var e=document.querySelector(sel);if(!e){r.style.display='none';return}e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){var b=e.getBoundingClientRect();r.style.display='block';r.style.left=Math.max(6,b.left-7)+'px';r.style.top=Math.max(42,b.top-7)+'px';r.style.width=Math.min(innerWidth-12,b.width+14)+'px';r.style.height=Math.min(b.height+14,innerHeight-230)+'px'},420)}setTimeout(put,80);setTimeout(put,950)}
+function closeTour(){document.getElementById('tourRing').style.display='none';document.getElementById('modal').classList.remove('on');if(audio)audio.pause();
 try{localStorage.setItem('gym-tour-seen','1')}catch(e){}}
 renderAll();route();
 try{if(location.search.indexOf('tour=1')>-1||!localStorage.getItem('gym-tour-seen'))setTimeout(openTour,600)}catch(e){setTimeout(openTour,600)}
