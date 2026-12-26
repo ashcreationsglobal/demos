@@ -89,8 +89,8 @@ label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin
 <div class="grid" id="kpis"></div>
 <div class="panel"><h3 data-en="📈 Last 7 days collection" data-bn="📈 গত ৭ দিনের কালেকশন">📈 গত ৭ দিনের কালেকশন</h3><div class="bars" id="bars"></div></div>
 <div class="panel" id="duesPanel"><h3 data-en="⚠️ Fee dues — auto WhatsApp reminder" data-bn="⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার">⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার</h3><div id="dues"></div></div>
-<div class="panel feed"><h3 data-en="🤖 Automation log (auto)" data-bn="🤖 অটোমেশন লগ (নিজে নিজে)">🤖 অটোমেশন লগ (নিজে নিজে)</h3><div id="feed"></div></div>
-<div class="panel"><h3 data-en="🎯 Trial leads — auto follow-up" data-bn="🎯 ট্রায়াল লিড — অটো ফলো-আপ">🎯 ট্রায়াল লিড — অটো ফলো-আপ</h3><div id="leads"></div></div>
+<div class="panel feed" id="feedPanel"><h3 data-en="🤖 Automation log (auto)" data-bn="🤖 অটোমেশন লগ (নিজে নিজে)">🤖 অটোমেশন লগ (নিজে নিজে)</h3><div id="feed"></div></div>
+<div class="panel" id="leadsPanel"><h3 data-en="🎯 Trial leads — auto follow-up" data-bn="🎯 ট্রায়াল লিড — অটো ফলো-আপ">🎯 ট্রায়াল লিড — অটো ফলো-আপ</h3><div id="leads"></div></div>
 <div class="panel"><h3 data-en="🏋️ Inside gym now" data-bn="🏋️ এখন জিমে আছে">🏋️ এখন জিমে আছে</h3><div id="inside"></div></div>
 </div></section>
 
@@ -230,36 +230,52 @@ function renderAll(){renderAuto();renderOwner();renderEntry();renderMember();ren
 var TOUR_OFF={bn:[0,6.42,13.66,21.84,31.74,36.44,45.46,50.06,56.32],en:[0,7.05,15.3,24.36,34.82,39.88,49.86,54.29,59.9]};
 var TOUR_DUR={bn:[6.02,6.84,7.78,9.5,4.3,8.62,4.2,5.86,4.94],en:[6.65,7.85,8.66,10.06,4.66,9.58,4.03,5.21,4.87]};
 function steps(){return [
-['home',t('Welcome','স্বাগতম'),t('Gym automation demo. Dues, entry, trial — everything automatic.','জিম অটোমেশন ডেমো। বকেয়া, এন্ট্রি, ট্রায়াল — সব নিজে নিজে।'),'.auto'],
-['owner',t('Owner dashboard','মালিক ড্যাশবোর্ড'),t('Collection, dues, live members — one screen.','কালেকশন, বকেয়া, লাইভ মেম্বার — এক স্ক্রিনে।'),'#kpis'],
-['owner',t('Dues auto reminder','বকেয়া অটো রিমাইন্ডার'),t('WhatsApp reminder sends itself. Tap Got money when paid.','WhatsApp রিমাইন্ডার নিজে নিজে যায়। টাকা পেলে বাটন চাপুন।'),'#duesPanel'],
-['entry',t('Entry QR light','এন্ট্রি QR লাইট'),t('Green paid, yellow due, red blocked.','সবুজ ফি দেওয়া, হলুদ বকেয়া, লাল ব্লক।'),'#light'],
-['member',t('Member live QR','মেম্বার লাইভ QR'),t('QR renews every 30 seconds. Screenshot useless.','QR প্রতি ৩০ সেকেন্ডে বদলায়। স্ক্রিনশট কাজে লাগে না।'),'.qrbox'],
-['site',t('Trial auto follow-up','ট্রায়াল অটো ফলো-আপ'),t('Trial form lead gets follow-up itself.','ট্রায়াল ফর্মের লিডে ফলো-আপ নিজে নিজে যায়।'),'#trialPanel'],
-['home',t('Automation first','অটোমেশন আগে'),t('Website small. Automation big. That is the system.','ওয়েবসাইট ছোট। অটোমেশন বড়। এটাই সিস্টেম।'),'.surfaces'],
-['home',t('EN / Bangla','EN / বাংলা'),t('Full English, full Bangla toggle.','পুরো English, পুরো বাংলা টগল।'),'nav .pill'],
-['home',t('Done','শেষ'),t('Sample data. Real system after advance.','নমুনা ডেটা। আসল সিস্টেম অগ্রিমের পর।'),'footer']]}
+['home',t('Automation cards','অটোমেশন কার্ড'),t('These four jobs run themselves: dues reminder, entry light, trial follow-up and owner alert. Owner does not chase anyone.','এই চারটা কাজ নিজে নিজে চলে: বকেয়া রিমাইন্ডার, এন্ট্রি লাইট, ট্রায়াল ফলো-আপ আর মালিক অ্যালার্ট। মালিককে কাউকে তাড়া দিতে হয় না।'),'.auto'],
+['owner',t('Owner collection','মালিকের কালেকশন'),t('Owner logs in with Gmail. Today collection, month collection, total dues and live members — all on this one screen.','মালিক Gmail দিয়ে ঢোকেন। আজকের কালেকশন, মাসের কালেকশন, মোট বকেয়া আর লাইভ মেম্বার — সব এই এক স্ক্রিনে।'),'#kpis'],
+['owner',t('Dues list — Got money','বকেয়া লিস্ট — টাকা পেয়েছি'),t('Who owes, how much, how many days — shown here. Reminder already went by WhatsApp. When money comes, tap Got money and dues clear.','কে বকেয়া, কত টাকা, কত দিন — এখানে দেখা যায়। WhatsApp রিমাইন্ডার আগেই গেছে। টাকা এলে টাকা পেয়েছি চাপলেই বকেয়া শেষ।'),'#duesPanel'],
+['owner',t('Auto reminder log','অটো রিমাইন্ডার লগ'),t('Every automatic job is written here: reminder sent, card-share alert, trial follow-up, daily report. Owner sees proof.','প্রতিটা অটো কাজ এখানে লেখা থাকে: রিমাইন্ডার গেছে, কার্ড-শেয়ার অ্যালার্ট, ট্রায়াল ফলো-আপ, দৈনিক রিপোর্ট। মালিক প্রমাণ দেখতে পান।'),'#feedPanel'],
+['entry',t('Entry light — green','এন্ট্রি লাইট — সবুজ'),t('Member shows QR at reception. Fee paid, so big green light: welcome. Staff needs no list checking.','মেম্বার রিসেপশনে QR দেখায়। ফি দেওয়া, তাই বড় সবুজ লাইট: স্বাগতম। স্টাফকে লিস্ট মেলাতে হয় না।'),'#light'],
+['entry',t('Entry light — yellow / red','এন্ট্রি লাইট — হলুদ / লাল'),t('Watch: first yellow, fee due with amount. Then red, blocked. Shared card or long dues cannot enter quietly.','দেখুন: আগে হলুদ, ফি বকেয়া টাকাসহ। তারপর লাল, ব্লক। শেয়ার করা কার্ড বা অনেক দিনের বকেয়া চুপচাপ ঢুকতে পারে না।'),'#light'],
+['member',t('Member QR renews','মেম্বার QR বদলায়'),t('Member phone QR changes every 30 seconds. Watch it renew now. Screenshot sent to a friend will not work.','মেম্বারের ফোনের QR প্রতি ৩০ সেকেন্ডে বদলায়। এখনই বদলানো দেখুন। বন্ধুকে পাঠানো স্ক্রিনশট চলবে না।'),'.qrbox'],
+['owner',t('Trial lead follow-up','ট্রায়াল লিড ফলো-আপ'),t('A trial form just came in. Lead reached owner here, and WhatsApp follow-up already sent itself. No lead is lost.','একটা ট্রায়াল ফর্ম এইমাত্র এসেছে। লিড মালিকের এখানে পৌঁছেছে, WhatsApp ফলো-আপও নিজে নিজে গেছে। কোনো লিড হারায় না।'),'#leadsPanel'],
+['home',t('Done','শেষ'),t('Dues, entry, member QR, trial — one system, mostly automatic. Sample data here; real system after advance.','বকেয়া, এন্ট্রি, মেম্বার QR, ট্রায়াল — এক সিস্টেম, বেশিরভাগ নিজে নিজে। এখানে নমুনা ডেটা; আসল সিস্টেম অগ্রিমের পর।'),'.surfaces']]}
 var tourI=-1,audio=null,audioEnd=0;
 function speak(i){try{if(!audio){audio=new Audio();audio.ontimeupdate=function(){if(audioEnd&&audio.currentTime>=audioEnd){audio.pause();audioEnd=0}}}
 audio.src='tour-voice/'+L+'.mp3';audio.currentTime=TOUR_OFF[L][i]||0;audioEnd=(TOUR_OFF[L][i]||0)+(TOUR_DUR[L][i]||0)+0.15;
 var p=audio.play();if(p)p.catch(function(){})}catch(e){}}
 function openTour(){tourI=-1;document.getElementById('tourRing').style.display='none';document.getElementById('tBar').style.width='0';document.getElementById('modal').classList.add('on');
 document.getElementById('mTitle').textContent=t('Welcome — Gym System Demo','স্বাগতম — জিম সিস্টেম ডেমো');
-document.getElementById('mBody').textContent=t('Short guide with voice. Automation first: dues, entry, trial.','ভয়েসসহ ছোট গাইড। অটোমেশন আগে: বকেয়া, এন্ট্রি, ট্রায়াল।');
+document.getElementById('mBody').textContent=t('Step by step guide. Each step shows the real screen.','ধাপে ধাপে গাইড। প্রতিটা ধাপে আসল স্ক্রিন দেখাবে।');
 document.getElementById('mNext').textContent=t('▶ Start guide','▶ গাইড শুরু করুন');
 document.getElementById('mSkip').textContent=t('I will look myself','নিজে দেখব')}
-function tourNext(){tourI++;var st=steps();
+var tourTimers=[];
+function tourClear(){tourTimers.forEach(clearTimeout);tourTimers=[]}
+function tourAction(i){
+if(i===4){document.getElementById('eMember').value='1';scan()}
+if(i===5){document.getElementById('eMember').value='0';scan();
+tourTimers.push(setTimeout(function(){if(tourI!==5)return;document.getElementById('eMember').value='2';scan();placeRing('#light')},1800))}
+if(i===6){tourTimers.push(setTimeout(function(){if(tourI!==6)return;qrSeed+=137;qrLeft=30;drawQR();qrTick();placeRing('.qrbox')},1400))}
+if(i===7&&!window.__tourTrial){window.__tourTrial=1;document.getElementById('tName').value='Rafi';document.getElementById('tPhone').value='017•••9999';trial()}
+}
+function tourNext(){tourClear();tourI++;var st=steps();
 if(tourI>=st.length){closeTour();return}
-var s=st[tourI];go(s[0]);
+var s=st[tourI];go(s[0]);route();
 if(s[0]==='owner')ownerIn();
-if(s[0]==='entry'){if(document.getElementById('entryMain').style.display==='none'){document.getElementById('ePin').value='1234';entryIn()}document.getElementById('eMember').value='0';scan()}
+if(s[0]==='entry'&&document.getElementById('entryMain').style.display==='none'){document.getElementById('ePin').value='1234';entryIn()}
 if(s[0]==='member'&&document.getElementById('memberMain').style.display==='none'){document.getElementById('mPin').value='1234';memberIn()}
+tourAction(tourI);
 document.getElementById('mTitle').textContent=(tourI+1)+'/'+st.length+' · '+s[1];
 document.getElementById('mBody').textContent=s[2];
 document.getElementById('mNext').textContent=tourI===st.length-1?t('Finish','শেষ করুন'):t('Next →','পরের →');
-document.getElementById('mSkip').textContent=t('Close','বন্ধ করুন');document.getElementById('tBar').style.width=((tourI+1)/st.length*100)+'%';speak(tourI);placeRing(s[3])}
-function placeRing(sel){var r=document.getElementById('tourRing');function put(){var e=document.querySelector(sel);if(!e){r.style.display='none';return}e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){var b=e.getBoundingClientRect();r.style.display='block';r.style.left=Math.max(6,b.left-7)+'px';r.style.top=Math.max(42,b.top-7)+'px';r.style.width=Math.min(innerWidth-12,b.width+14)+'px';r.style.height=Math.min(b.height+14,innerHeight-230)+'px'},420)}setTimeout(put,80);setTimeout(put,950)}
-function closeTour(){document.getElementById('tourRing').style.display='none';document.getElementById('modal').classList.remove('on');if(audio)audio.pause();
+document.getElementById('mSkip').textContent=t('Close','বন্ধ করুন');document.getElementById('tBar').style.width=((tourI+1)/st.length*100)+'%';placeRing(s[3])}
+function placeRing(sel){var r=document.getElementById('tourRing');function put(){var e=document.querySelector(sel);if(!e||!e.offsetParent&&getComputedStyle(e).position!=='fixed'){r.style.display='none';return}
+var b=e.getBoundingClientRect();var want=Math.max(70,innerHeight*0.30-b.height/2);
+window.scrollBy(0,b.top-want);
+setTimeout(function(){var c=e.getBoundingClientRect();r.style.display='block';
+r.style.left=Math.max(6,c.left-7)+'px';r.style.top=Math.max(40,c.top-7)+'px';
+r.style.width=Math.min(innerWidth-12,c.width+14)+'px';r.style.height=Math.min(c.height+14,Math.max(90,innerHeight-260))+'px'},260)}
+setTimeout(put,90);setTimeout(put,700)}
+function closeTour(){tourClear();document.getElementById('tourRing').style.display='none';document.getElementById('modal').classList.remove('on');if(audio)audio.pause();
 try{localStorage.setItem('gym-tour-seen','1')}catch(e){}}
 renderAll();route();
 try{if(location.search.indexOf('tour=1')>-1||!localStorage.getItem('gym-tour-seen'))setTimeout(openTour,600)}catch(e){setTimeout(openTour,600)}
