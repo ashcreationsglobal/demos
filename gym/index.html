@@ -1,580 +1,263 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gym System — Live Demo | ASH Creations</title>
-<meta name="description" content="QR entry, fee dues alert, owner dashboard, member portal — gym er pura hisab ek phone e.">
-<meta property="og:title" content="Gym System — Live Demo | ASH Creations">
-<meta property="og:description" content="QR entry, বকেয়া অ্যালার্ট, মালিকের ড্যাশবোর্ড, মেম্বার পোর্টাল — জিমের পুরো হিসাব এক ফোনে।">
-<meta property="og:url" content="https://ashcreationsglobal.github.io/demos/gym/">
-<meta property="og:image" content="https://dawatdao-api.ashcreations-global.workers.dev/og/company.jpg">
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym Automation System — ASH Creations</title>
+<meta name="description" content="Gym dues auto WhatsApp reminder, QR entry, fee alert, trial lead auto follow-up.">
+<meta property="og:title" content="Gym Automation System — ASH Creations">
+<meta property="og:description" content="Dues reminder auto. Entry QR. Fee alert auto. Trial lead follow-up auto.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ASH Creations">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Gym System demo">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://ashcreationsglobal.github.io/demos/gym/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* hallmark stamp: custom gym demo, matte iron + volt, signature = live QR entry gate */
-:root{
- --iron:#101211;--iron2:#171a18;--panel:#1c201d;--panel2:#232823;
- --chalk:#f4f5ef;--muted:#a9b0a4;--line:#2e342e;
- --volt:#c8f169;--volt-ink:#16200a;
- --green:#3ddc84;--yellow:#ffc94d;--red:#ff5d5d;
- --font-d:'Archivo','Hind Siliguri',sans-serif;
- --font-b:'Space Grotesk','Hind Siliguri',sans-serif;
- --font-bn:'Hind Siliguri',sans-serif;
-}
-*{box-sizing:border-box}
-html,body{overflow-x:clip}
-body{margin:0;background:var(--iron);color:var(--chalk);font-family:var(--font-b);line-height:1.55}
-body.bn{font-family:var(--font-bn)}
-body.bn h1,body.bn h2,body.bn h3{font-family:var(--font-bn)}
-a{color:inherit}
-button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--volt);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+*{box-sizing:border-box;margin:0}body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#0b0d0a;color:#f2f4ec;overflow-x:hidden;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(700px 420px at 85% -5%,rgba(198,255,58,.20),transparent 60%),radial-gradient(600px 500px at -10% 90%,rgba(255,122,26,.14),transparent 60%),repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.025) 46px 47px),linear-gradient(160deg,#12150f,#0b0d0a 55%,#0e120b);z-index:-2}
+.plate{position:fixed;right:-130px;top:70px;width:340px;height:340px;border-radius:50%;border:34px solid rgba(198,255,58,.10);outline:2px dashed rgba(198,255,58,.18);outline-offset:-52px;z-index:-1;animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(198,255,58,.45)}50%{box-shadow:0 0 0 12px rgba(198,255,58,0)}}@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.plate{animation-duration:120s}*{transition-duration:.6s!important}}
+.wrap{max-width:1120px;margin:auto;padding:18px 16px 90px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 18px}
+.logo{font-family:Archivo;font-weight:900;letter-spacing:.14em;font-size:15px}.logo b{color:#c6ff3a}
+.pill{display:inline-flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px}
+.pill button{border:0;background:transparent;color:#cfd6c2;padding:6px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit}
+.pill button.on{background:#c6ff3a;color:#141a08}
+.hero{animation:rise .7s both;padding:26px 0 8px}
+.kick{color:#c6ff3a;font-weight:700;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+h1{font-family:Archivo,'Hind Siliguri';font-weight:900;font-size:clamp(40px,8.5vw,84px);line-height:.98;margin:10px 0}h1 .v{color:#c6ff3a}
+.sub{color:#c9d1ba;font-size:clamp(16px,2.6vw,20px);max-width:640px;line-height:1.55}
+.ticker{overflow:hidden;border-block:1px solid rgba(198,255,58,.35);margin:26px -16px;padding:10px 0;background:rgba(198,255,58,.06)}
+.ticker div{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:tick 26s linear infinite;font-family:Archivo;font-weight:700;letter-spacing:.08em;font-size:13px;color:#e7ffb0}
+.auto,.surfaces,.grid,.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+.grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.acard{background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;animation:rise .7s both}
+.acard .ic{font-size:26px}.acard h3{font-size:19px;margin:8px 0 4px}.acard p{color:#c9d1ba;line-height:1.5;font-size:15px}.acard .live{margin-top:12px;font-size:13px;color:#c6ff3a;font-weight:700}
+.surf{display:block;text-decoration:none;color:inherit;border-radius:22px;padding:24px;min-height:168px;position:relative;border:1px solid rgba(255,255,255,.14);transition:transform .25s}
+.surf:hover{transform:translateY(-4px)}.surf h3{font-family:Archivo,'Hind Siliguri';font-size:26px;font-weight:900}.surf p{color:#d6dcc8;margin-top:6px;line-height:1.5}.surf span{position:absolute;right:18px;bottom:14px;font-size:24px;color:#c6ff3a}
+.s1{background:linear-gradient(140deg,#23300f,#141a0a)}.s2{background:linear-gradient(140deg,#2e1c08,#171008)}.s3{background:linear-gradient(140deg,#0f2b26,#0a1714)}.s4{background:linear-gradient(140deg,#23262e,#12141a)}
+.view{display:none;animation:rise .5s both}.view.on{display:block}
+.back{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:700}
+h2{font-family:Archivo,'Hind Siliguri';font-weight:900;font-size:clamp(30px,6vw,52px);margin:14px 0 4px}h2 .v{color:#c6ff3a}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:18px}
+.kpi small{color:#aeb9a0;font-weight:700}.kpi b{display:block;font-family:Archivo;font-size:30px;margin-top:4px}.kpi .up{color:#c6ff3a;font-size:13px;font-weight:700}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px;margin:14px 0}.panel h3{font-size:20px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09);flex-wrap:wrap}
+.row:last-child{border:0}.row small{display:block;color:#aeb9a0}
+.btn{background:#c6ff3a;color:#141a08;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:#c6ff3a;border:1px solid #c6ff3a}
+.tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.tag.red{background:rgba(255,70,70,.18);color:#ff9a9a}.tag.yel{background:rgba(255,200,40,.18);color:#ffd76a}.tag.grn{background:rgba(198,255,58,.16);color:#c6ff3a}
+.feed .row{justify-content:flex-start}.feed .dot{width:9px;height:9px;border-radius:50%;background:#c6ff3a;flex:none;animation:pulse 2s infinite}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}.bars i{flex:1;background:linear-gradient(#c6ff3a,#6d9c12);border-radius:8px 8px 3px 3px}
+input,select{width:100%;padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);color:#fff;font-family:inherit;font-size:16px;margin:6px 0 12px}
+label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin:30px auto}
+.light{border-radius:26px;padding:34px 20px;text-align:center;font-family:Archivo,'Hind Siliguri';font-weight:900;font-size:clamp(26px,6.5vw,44px);margin:16px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.light.green{background:linear-gradient(150deg,#1d3a08,#122306);color:#c6ff3a}.light.yellow{background:linear-gradient(150deg,#3a2c05,#241b03);color:#ffd76a}.light.red{background:linear-gradient(150deg,#3d0d0d,#240707);color:#ff9a9a}
+.phone{max-width:380px;margin:18px auto;background:linear-gradient(165deg,#171c12,#0d100b);border:1px solid rgba(198,255,58,.35);border-radius:36px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.qrbox{background:#fff;border-radius:20px;padding:16px;text-align:center}.qrbox canvas{width:210px;height:210px;max-width:100%}
+.ring{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:12px 0}.ring i{display:block;height:100%;background:#c6ff3a;transition:width 1s linear}
+.plan .kpi b{color:#c6ff3a}footer{color:#8b967c;text-align:center;padding:26px 0 6px;font-size:14px}
+.guidebtn{position:fixed;right:16px;bottom:16px;z-index:40;background:#c6ff3a;color:#141a08;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.modal{position:fixed;inset:0;background:rgba(4,6,3,.78);display:none;place-items:center;z-index:60;padding:18px}.modal.on{display:grid}
+.mcard{background:linear-gradient(160deg,#1a2013,#10130c);border:1px solid rgba(198,255,58,.4);border-radius:26px;max-width:440px;width:100%;padding:28px;text-align:center;animation:rise .4s both}
+.mcard h3{font-family:Archivo,'Hind Siliguri';font-size:26px;font-weight:900;margin-bottom:8px}.mcard p{color:#c9d1ba;line-height:1.6}.mcard .btn{margin:14px 6px 0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#c6ff3a;color:#141a08;font-weight:800;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:560px){.plate{width:220px;height:220px;right:-100px}.surf{min-height:140px}}
+</style></head><body><div class="plate"></div><div class="wrap">
+<nav><div class="logo">ASH <b>CREATIONS</b></div><div class="pill"><button id="btnEn" onclick="setLang('en')">EN</button><button id="btnBn" class="on" onclick="setLang('bn')">বাংলা</button></div></nav>
 
-/* header */
-header{position:relative;padding:26px 0 8px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:900;letter-spacing:.02em}
-.plate{width:34px;height:34px;border-radius:50%;border:7px solid var(--volt);position:relative;flex:none;animation:spin 14s linear infinite}
-.plate::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--iron)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.brand small{display:block;font-family:var(--font-b);font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
-.lang{display:flex;gap:6px}
-.lang button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--chalk);font-weight:700;transition:transform .18s,background .18s,color .18s}
-.lang button.on{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
-.lang button:active{transform:scale(.96)}
+<section class="view" id="v-home">
+<div class="hero"><div class="kick" data-en="Gym Automation System" data-bn="জিম অটোমেশন সিস্টেম">জিম অটোমেশন সিস্টেম</div>
+<h1><span data-en="Dues chase" data-bn="বকেয়া তাড়া">বকেয়া তাড়া</span><br><span class="v" data-en="itself." data-bn="নিজে নিজে।">নিজে নিজে।</span></h1>
+<p class="sub" data-en="WhatsApp dues reminders go automatically. Entry QR shows green, yellow or red. Trial leads get follow-up automatically. Owner only watches collection." data-bn="WhatsApp বকেয়া রিমাইন্ডার নিজে নিজে যায়। এন্ট্রি QR সবুজ, হলুদ বা লাল দেখায়। ট্রায়াল লিডে ফলো-আপ নিজে নিজে হয়। মালিক শুধু কালেকশন দেখেন।">WhatsApp বকেয়া রিমাইন্ডার নিজে নিজে যায়। এন্ট্রি QR সবুজ, হলুদ বা লাল দেখায়। ট্রায়াল লিডে ফলো-আপ নিজে নিজে হয়। মালিক শুধু কালেকশন দেখেন।</p></div>
+<div class="ticker"><div id="tick"></div></div>
+<div class="auto" id="autoCards"></div>
+<h2 style="font-size:30px" data-en="Four separate doors" data-bn="চারটা আলাদা দরজা">চারটা আলাদা দরজা</h2>
+<div class="surfaces">
+<a class="surf s1" href="#owner"><h3 data-en="Owner" data-bn="মালিক">মালিক</h3><p data-en="Collection, dues, live members, auto reminder log" data-bn="কালেকশন, বকেয়া, লাইভ মেম্বার, অটো রিমাইন্ডার লগ">কালেকশন, বকেয়া, লাইভ মেম্বার, অটো রিমাইন্ডার লগ</p><span>→</span></a>
+<a class="surf s2" href="#entry"><h3 data-en="Reception / Entry" data-bn="রিসেপশন / এন্ট্রি">রিসেপশন / এন্ট্রি</h3><p data-en="QR scan — green, yellow, red light" data-bn="QR স্ক্যান — সবুজ, হলুদ, লাল লাইট">QR স্ক্যান — সবুজ, হলুদ, লাল লাইট</p><span>→</span></a>
+<a class="surf s3" href="#member"><h3 data-en="Member" data-bn="মেম্বার">মেম্বার</h3><p data-en="Live QR renews every 30 seconds" data-bn="লাইভ QR প্রতি ৩০ সেকেন্ডে বদলায়">লাইভ QR প্রতি ৩০ সেকেন্ডে বদলায়</p><span>→</span></a>
+<a class="surf s4" href="#site"><h3 data-en="Gym Website" data-bn="জিম ওয়েবসাইট">জিম ওয়েবসাইট</h3><p data-en="Free trial form — lead auto follow-up" data-bn="ফ্রি ট্রায়াল ফর্ম — লিডে অটো ফলো-আপ">ফ্রি ট্রায়াল ফর্ম — লিডে অটো ফলো-আপ</p><span>→</span></a>
+</div></section>
 
-.hero{padding:34px 0 10px;position:relative}
-.hero h1{font-family:var(--font-d);font-weight:900;font-size:clamp(34px,7vw,64px);line-height:1.04;margin:0 0 14px;max-width:15ch;overflow-wrap:break-word}
-.hero h1 .v{color:var(--volt)}
-body.bn .hero h1{max-width:20ch;line-height:1.2}
-.hero p{color:var(--muted);font-size:clamp(16px,2.6vw,19px);max-width:56ch;margin:0}
-.demo-tag{display:inline-block;margin-bottom:16px;padding:5px 12px;border:1px solid var(--volt);color:var(--volt);border-radius:99px;font-size:13px;font-weight:700}
+<section class="view" id="v-owner"><button class="back" onclick="go('home')">← <span data-en="Back" data-bn="ফিরুন">ফিরুন</span></button>
+<div id="ownerLogin" class="panel login"><h3 data-en="Owner login (Gmail)" data-bn="মালিক লগইন (Gmail)">মালিক লগইন (Gmail)</h3>
+<label>Gmail</label><input type="email" placeholder="owner@gmail.com">
+<label data-en="Password" data-bn="পাসওয়ার্ড">পাসওয়ার্ড</label><input type="password" placeholder="••••••">
+<button class="btn" style="width:100%" onclick="ownerIn()" data-en="Enter dashboard" data-bn="ড্যাশবোর্ডে ঢুকুন">ড্যাশবোর্ডে ঢুকুন</button>
+<p style="color:#aeb9a0;margin-top:10px;font-size:14px" data-en="Demo: any Gmail + password works." data-bn="ডেমো: যেকোনো Gmail + পাসওয়ার্ড চলবে।">ডেমো: যেকোনো Gmail + পাসওয়ার্ড চলবে।</p></div>
+<div id="ownerDash" style="display:none">
+<h2><span data-en="Owner" data-bn="মালিক">মালিক</span> <span class="v" data-en="Dashboard" data-bn="ড্যাশবোর্ড">ড্যাশবোর্ড</span></h2>
+<div class="grid" id="kpis"></div>
+<div class="panel"><h3 data-en="📈 Last 7 days collection" data-bn="📈 গত ৭ দিনের কালেকশন">📈 গত ৭ দিনের কালেকশন</h3><div class="bars" id="bars"></div></div>
+<div class="panel"><h3 data-en="⚠️ Fee dues — auto WhatsApp reminder" data-bn="⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার">⚠️ ফি বকেয়া — অটো WhatsApp রিমাইন্ডার</h3><div id="dues"></div></div>
+<div class="panel feed"><h3 data-en="🤖 Automation log (auto)" data-bn="🤖 অটোমেশন লগ (নিজে নিজে)">🤖 অটোমেশন লগ (নিজে নিজে)</h3><div id="feed"></div></div>
+<div class="panel"><h3 data-en="🎯 Trial leads — auto follow-up" data-bn="🎯 ট্রায়াল লিড — অটো ফলো-আপ">🎯 ট্রায়াল লিড — অটো ফলো-আপ</h3><div id="leads"></div></div>
+<div class="panel"><h3 data-en="🏋️ Inside gym now" data-bn="🏋️ এখন জিমে আছে">🏋️ এখন জিমে আছে</h3><div id="inside"></div></div>
+</div></section>
 
-/* tabs */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px 0 18px}
-.tab{min-height:64px;border:1px solid var(--line);background:var(--iron2);color:var(--muted);border-radius:14px;padding:10px 8px;font-weight:700;font-size:15px;transition:transform .18s,background .18s,color .18s,border-color .18s}
-.tab small{display:block;font-weight:500;font-size:12px;margin-top:2px}
-.tab.on{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}
-.tab:active{transform:scale(.97)}
-@media(max-width:640px){.tabs{grid-template-columns:1fr 1fr}.tab{min-height:58px}}
+<section class="view" id="v-entry"><button class="back" onclick="go('home')">← <span data-en="Back" data-bn="ফিরুন">ফিরুন</span></button>
+<div id="entryLogin" class="panel login"><h3 data-en="Reception PIN" data-bn="রিসেপশন PIN">রিসেপশন PIN</h3>
+<input id="ePin" type="password" inputmode="numeric" placeholder="PIN (demo 1234)">
+<button class="btn" style="width:100%" onclick="entryIn()" data-en="Enter" data-bn="ঢুকুন">ঢুকুন</button></div>
+<div id="entryMain" style="display:none"><h2><span data-en="Entry" data-bn="এন্ট্রি">এন্ট্রি</span> <span class="v">QR</span></h2>
+<div class="panel"><label data-en="Member" data-bn="মেম্বার">মেম্বার</label><select id="eMember"></select>
+<button class="btn" style="width:100%" onclick="scan()" data-en="📷 Scan QR" data-bn="📷 QR স্ক্যান করুন">📷 QR স্ক্যান করুন</button>
+<div class="light" id="light">—</div>
+<div class="row"><span class="tag grn" data-en="Green = paid, welcome" data-bn="সবুজ = ফি দেওয়া, স্বাগতম">সবুজ = ফি দেওয়া, স্বাগতম</span><span class="tag yel" data-en="Yellow = fee due" data-bn="হলুদ = ফি বকেয়া">হলুদ = ফি বকেয়া</span><span class="tag red" data-en="Red = blocked / shared card" data-bn="লাল = ব্লক / কার্ড শেয়ার">লাল = ব্লক / কার্ড শেয়ার</span></div></div>
+<div class="panel"><h3 data-en="Entry log" data-bn="এন্ট্রি লগ">এন্ট্রি লগ</h3><div id="elog"></div></div></div></section>
 
-.view{display:none;animation:up .45s both}
-.view.on{display:block}
-@keyframes up{from{opacity:0;transform:translateY(14px)}}
-.view h2{font-family:var(--font-d);font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px}
-.view .sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+<section class="view" id="v-member"><button class="back" onclick="go('home')">← <span data-en="Back" data-bn="ফিরুন">ফিরুন</span></button>
+<div id="memberLogin" class="panel login"><h3 data-en="Member login" data-bn="মেম্বার লগইন">মেম্বার লগইন</h3>
+<label data-en="Mobile" data-bn="মোবাইল">মোবাইল</label><input placeholder="01XXXXXXXXX">
+<label>PIN</label><input id="mPin" type="password" inputmode="numeric" placeholder="PIN (demo 1234)">
+<button class="btn" style="width:100%" onclick="memberIn()" data-en="Enter" data-bn="ঢুকুন">ঢুকুন</button></div>
+<div id="memberMain" style="display:none"><div class="phone">
+<h3 style="font-family:Archivo;font-size:22px">IRON PARADISE <span style="color:#c6ff3a">GYM</span></h3>
+<p style="color:#aeb9a0" id="mName"></p>
+<div class="qrbox" style="margin-top:14px"><canvas id="qr" width="210" height="210"></canvas><div style="color:#222;font-weight:800" id="qrTxt"></div></div>
+<div class="ring"><i id="qrBar"></i></div><p style="text-align:center;color:#c9d1ba" id="qrCount"></p>
+<div id="mInfo"></div>
+<button class="btn ghost" style="width:100%;margin-top:14px" onclick="toast(t('Freeze request sent to owner','ফ্রিজ রিকোয়েস্ট মালিকের কাছে গেছে'))" data-en="❄️ Freeze membership" data-bn="❄️ মেম্বারশিপ ফ্রিজ করুন">❄️ মেম্বারশিপ ফ্রিজ করুন</button>
+</div></div></section>
 
-/* KPI */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .25s}
-.kpi b{display:block;font-family:var(--font-d);font-size:clamp(24px,4.6vw,36px);color:var(--volt);font-variant-numeric:tabular-nums;line-height:1.1}
-.kpi span{color:var(--muted);font-size:14px}
-.kpi.warn b{color:var(--yellow)}
-.kpi.bad b{color:var(--red)}
+<section class="view" id="v-site"><button class="back" onclick="go('home')">← <span data-en="Back" data-bn="ফিরুন">ফিরুন</span></button>
+<div class="hero"><div class="kick">IRON PARADISE GYM · DHAKA</div>
+<h1 style="font-size:clamp(36px,7vw,64px)"><span data-en="Stronger" data-bn="শক্তিশালী">শক্তিশালী</span> <span class="v" data-en="every day." data-bn="প্রতিদিন।">প্রতিদিন।</span></h1>
+<p class="sub" data-en="Sample gym website. Trial form below — lead goes to owner, follow-up message goes automatically." data-bn="নমুনা জিম ওয়েবসাইট। নিচে ট্রায়াল ফর্ম — লিড মালিকের কাছে যায়, ফলো-আপ মেসেজ নিজে নিজে যায়।">নমুনা জিম ওয়েবসাইট। নিচে ট্রায়াল ফর্ম — লিড মালিকের কাছে যায়, ফলো-আপ মেসেজ নিজে নিজে যায়।</p></div>
+<div class="plan" id="plans"></div>
+<div class="panel" style="max-width:520px"><h3 data-en="🎁 Free trial booking" data-bn="🎁 ফ্রি ট্রায়াল বুকিং">🎁 ফ্রি ট্রায়াল বুকিং</h3>
+<label data-en="Name" data-bn="নাম">নাম</label><input id="tName" placeholder="Your name">
+<label data-en="Mobile / WhatsApp" data-bn="মোবাইল / WhatsApp">মোবাইল / WhatsApp</label><input id="tPhone" placeholder="01XXXXXXXXX">
+<button class="btn" style="width:100%" onclick="trial()" data-en="Book free trial" data-bn="ফ্রি ট্রায়াল বুক করুন">ফ্রি ট্রায়াল বুক করুন</button></div></section>
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:14px}
-.panel h3{margin:0 0 4px;font-size:19px}
-.panel .hint{color:var(--muted);font-size:14px;margin:0 0 16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:820px){.grid2{grid-template-columns:1fr}}
-
-/* rows */
-.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--font-d);font-weight:900;color:var(--volt);flex:none}
-.row .who{flex:1;min-width:0}
-.row .who b{display:block}
-.row .who span{color:var(--muted);font-size:13px}
-.pill{flex:none;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid}
-.pill.g{color:var(--green);border-color:var(--green)}
-.pill.y{color:var(--yellow);border-color:var(--yellow)}
-.pill.r{color:var(--red);border-color:var(--red)}
-.mini{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--volt);color:var(--volt-ink);font-weight:700;transition:transform .15s}
-.mini:active{transform:scale(.95)}
-.mini.ghost{background:transparent;border:1px solid var(--line);color:var(--chalk)}
-@media(max-width:560px){.row{flex-wrap:wrap}.row .who{flex:1 1 calc(100% - 60px)}.row .mini{flex:1;padding:0 10px}}
-
-/* entry gate */
-.gate{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:820px){.gate{grid-template-columns:1fr}}
-.scanbox{background:var(--iron2);border:1px dashed var(--line);border-radius:18px;padding:22px;text-align:center}
-.qr{width:168px;height:168px;margin:6px auto 14px;background:var(--chalk);border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
-.qr i{background:transparent;border-radius:2px}
-.qr i.on{background:var(--iron)}
-.verdict{border-radius:18px;padding:22px;border:1px solid var(--line);background:var(--panel);text-align:center;transition:background .3s,border-color .3s;min-height:100%}
-.verdict .light{width:74px;height:74px;border-radius:50%;margin:8px auto 12px;background:var(--panel2);border:1px solid var(--line);transition:background .3s,box-shadow .3s}
-.verdict.g .light{background:var(--green);box-shadow:0 0 44px #3ddc8455}
-.verdict.y .light{background:var(--yellow);box-shadow:0 0 44px #ffc94d55}
-.verdict.r .light{background:var(--red);box-shadow:0 0 44px #ff5d5d55}
-.verdict h3{font-family:var(--font-d);font-size:26px;margin:0 0 4px}
-.verdict p{color:var(--muted);margin:0}
-.scanbtns{display:grid;gap:9px;margin-top:16px}
-.scanbtn{min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--chalk);font-weight:700;font-size:16px;text-align:left;padding:10px 16px;transition:transform .15s,border-color .15s}
-.scanbtn small{display:block;color:var(--muted);font-weight:500;font-size:13px}
-.scanbtn:hover{border-color:var(--volt)}
-.scanbtn:active{transform:scale(.98)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-
-/* member portal */
-.phone{max-width:380px;margin:0 auto;background:var(--iron2);border:1px solid var(--line);border-radius:30px;padding:24px 20px;text-align:center}
-.phone .qr{width:190px;height:190px}
-.count{font-variant-numeric:tabular-nums;color:var(--volt);font-weight:700}
-.bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:10px 0 4px}
-.bar i{display:block;height:100%;background:var(--volt);border-radius:99px;transition:width 1s linear}
-.hist{text-align:left;margin-top:14px}
-
-/* form */
-form label{display:block;font-weight:600;margin:14px 0 6px}
-form input,form select{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--iron2);color:var(--chalk);padding:0 14px;font-size:16px;font-family:inherit}
-form input:focus,form select:focus{outline:3px solid var(--volt);outline-offset:1px}
-.bigbtn{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:12px;background:var(--volt);color:var(--volt-ink);font-size:17px;font-weight:800;transition:transform .15s}
-.bigbtn:active{transform:scale(.98)}
-.result{margin-top:14px;background:var(--iron2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:52px}
-.result:empty{display:none}
-
-.cta{display:block;text-align:center;background:var(--volt);color:var(--volt-ink);text-decoration:none;font-weight:800;font-size:18px;padding:19px;border-radius:14px;margin:34px 0 12px;transition:transform .18s}
-.cta:active{transform:scale(.98)}
-.note{color:var(--muted);font-size:13px;text-align:center;margin:0 0 44px}
-footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.surfaces{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 10px}
-@media(max-width:640px){.surfaces{grid-template-columns:1fr}}
-.surface{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--chalk);border-radius:18px;padding:22px;transition:transform .18s,border-color .18s}
-.surface:hover{border-color:var(--volt)}.surface:active{transform:scale(.98)}
-.surface b{font-family:var(--font-d);font-size:21px;display:block;margin-bottom:4px}
-.surface span{color:var(--muted);font-size:14px;display:block}
-.surface .who-tag{display:inline-block;margin-bottom:12px;padding:4px 11px;border:1px solid var(--volt);color:var(--volt);border-radius:99px;font-size:12px;font-weight:700}
-.bar-top{display:none;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
-.bar-top.on{display:flex}
-.bar-top .where{font-weight:800;font-family:var(--font-d)}
-.gate-card{max-width:430px;margin:26px auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
-.gate-card h2{margin:0 0 6px}.gate-card .sub{color:var(--muted);margin:0 0 8px}
-.demo-pin{background:var(--iron2);border:1px dashed var(--volt);color:var(--volt);border-radius:12px;padding:12px 14px;font-weight:700;text-align:center;margin-top:16px}
-.hidden{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation-duration:2.4s!important;transition-duration:.35s!important}}
-</style>
-</head>
-<body class="bn">
-<div class="wrap">
-<header>
- <div class="top">
-  <div class="brand"><span class="plate" aria-hidden="true"></span><span>ASH CREATIONS<small id="brandSub"></small></span></div>
-  <div class="lang"><button id="bBN" class="on" onclick="setL('bn')">বাংলা</button><button id="bEN" onclick="setL('en')">English</button></div>
- </div>
- <div class="hero">
-  <span class="demo-tag" id="demoTag"></span>
-  <h1 id="h1"></h1>
-  <p id="heroP"></p>
- </div>
- <nav class="surfaces" id="surfaces" aria-label="Choose surface"></nav>
- <div class="bar-top" id="barTop">
-  <button class="mini ghost" id="backBtn" onclick="goHome()"></button>
-  <span class="where" id="whereLabel"></span>
-  <button class="mini ghost" id="logoutBtn" onclick="logout()"></button>
- </div>
-</header>
-
-<main>
- <!-- OWNER -->
- <section class="view" id="v-owner"><div class="gate-card" id="ownerGate"></div><div id="ownerBody" class="hidden">
-  <h2 id="ownH"></h2><p class="sub" id="ownSub"></p>
-  <div class="kpis" id="kpis"></div>
-  <div class="grid2">
-   <div class="panel">
-    <h3 id="duesH"></h3><p class="hint" id="duesHint"></p>
-    <div id="duesList"></div>
-    <div class="result" id="duesResult" aria-live="polite"></div>
-   </div>
-   <div class="panel">
-    <h3 id="liveH"></h3><p class="hint" id="liveHint"></p>
-    <div id="liveList"></div>
-   </div>
-  </div>
-  <div class="panel" style="margin-top:16px">
-   <h3 id="ownLeadH"></h3><p class="hint" id="ownLeadHint"></p>
-   <div id="ownLeadList"></div>
-  </div>
- </div></section>
- <!-- ENTRY -->
- <section class="view" id="v-entry"><div class="gate-card" id="entryGate"></div><div id="entryBody" class="hidden">
-  <h2 id="entH"></h2><p class="sub" id="entSub"></p>
-  <div class="gate">
-   <div class="scanbox">
-    <div class="qr" id="gateQr" aria-hidden="true"></div>
-    <div id="scanBtns" class="scanbtns"></div>
-    <div class="legend" id="legend"></div>
-   </div>
-   <div class="verdict" id="verdict">
-    <div class="light" aria-hidden="true"></div>
-    <h3 id="verdictH"></h3><p id="verdictP"></p>
-    <div class="hist" id="entryLog"></div>
-   </div>
-  </div>
- </div></section>
- <!-- MEMBER -->
- <section class="view" id="v-member"><div class="gate-card" id="memberGate"></div><div id="memberBody" class="hidden">
-  <h2 id="memH"></h2><p class="sub" id="memSub"></p>
-  <div class="phone">
-   <b>Arif Rahman</b>
-   <div style="color:var(--muted);font-size:14px" id="memPlan"></div>
-   <div class="qr" id="memQr" aria-hidden="true"></div>
-   <div><span id="qrRenew"></span> <span class="count" id="count">30</span>s</div>
-   <div class="bar"><i id="countBar" style="width:100%"></i></div>
-   <div class="hist" id="memHist"></div>
-   <button class="bigbtn" id="freezeBtn" onclick="freeze()"></button>
-   <div class="result" id="freezeResult" aria-live="polite"></div>
-  </div>
- </div></section>
- <!-- WEBSITE -->
- <section class="view" id="v-site">
-  <h2 id="siteH"></h2><p class="sub" id="siteSub"></p>
-  <div class="grid2" style="margin-bottom:16px">
-   <div class="panel"><h3 id="planH"></h3><div id="planList"></div></div>
-   <div class="panel"><h3 id="trainerH"></h3><div id="trainerList"></div></div>
-  </div>
-  <div class="grid2">
-   <div class="panel">
-    <h3 id="trialH"></h3><p class="hint" id="trialHint"></p>
-    <form id="trialForm">
-     <label id="lbName" for="fName"></label><input id="fName" required autocomplete="name">
-     <label id="lbPhone" for="fPhone"></label><input id="fPhone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
-     <label id="lbPlan" for="fPlan"></label>
-     <select id="fPlan"><option value="trial"></option><option value="monthly"></option><option value="quarter"></option></select>
-     <button class="bigbtn" type="submit" id="trialBtn"></button>
-    </form>
-    <div class="result" id="trialResult" aria-live="polite"></div>
-   </div>
-   <div class="panel">
-    <h3 id="leadH"></h3><p class="hint" id="leadHint"></p>
-    <div id="leadList"></div>
-   </div>
-  </div>
- </section>
-
- <a class="cta" id="cta" href="https://wa.me/8801918151918?text=Assalamu%20alaikum%2C%20ami%20Gym%20System%20demo%20dekhlam.%20Amar%20gym%3A%20___.%20Member%20koto%3A%20___.%20Ekhon%20jeta%20diye%20chalai%20%28khata%2FExcel%29%3A%20___.%20Sobcheye%20boro%20somossa%3A%20___.%20Amar%20gym%20er%20jonno%2015%20min%20free%20check%20chai."></a>
- <p class="note" id="note"></p>
-</main>
-<footer><span>ASH Creations</span><span id="footNote"></span></footer>
+<footer><span data-en="Sample data demo · ASH Creations · Real system after advance" data-bn="নমুনা ডেটা ডেমো · ASH Creations · আসল সিস্টেম অগ্রিমের পর">নমুনা ডেটা ডেমো · ASH Creations · আসল সিস্টেম অগ্রিমের পর</span></footer>
 </div>
-
+<button class="guidebtn" onclick="openTour()">▶ <span data-en="Guide" data-bn="গাইড">গাইড</span></button>
+<div class="modal" id="modal"><div class="mcard"><h3 id="mTitle"></h3><p id="mBody"></p>
+<div><button class="btn" id="mNext" onclick="tourNext()"></button><button class="btn ghost" id="mSkip" onclick="closeTour()"></button></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-let L=localStorage.getItem('ash-lang')||'bn';
-let collection=184000, todayCollection=12500, duesTotal=23500, frozen=false;
-const members=[
- {name:'Arif Rahman',plan:['Monthly','মাসিক'],state:'g',due:0,note:['Paid, 22 days left','পেমেন্ট হয়েছে, ২২ দিন বাকি']},
- {name:'Sakib Hasan',plan:['Monthly','মাসিক'],state:'y',due:1500,note:['Fee due in 2 days','২ দিনে ফি বাকি পড়বে']},
- {name:'Tanvir Islam',plan:['3 months','৩ মাস'],state:'r',due:4500,note:['Expired 6 days ago','৬ দিন আগে মেয়াদ শেষ']},
- {name:'Mim Akter',plan:['Monthly','মাসিক'],state:'g',due:0,note:['Paid, 18 days left','পেমেন্ট হয়েছে, ১৮ দিন বাকি']},
- {name:'Rifat Chowdhury',plan:['Monthly','মাসিক'],state:'y',due:1500,note:['Fee due tomorrow','কাল ফি বাকি পড়বে']},
-];
-let leads=[{name:'Nusrat Jahan',plan:['Free trial','ফ্রি ট্রায়াল'],when:['Today, 10:24 AM','আজ, সকাল ১০:২৪']}];
-let entryLog=[];
-const T={
-bn:{brandSub:'জিম সিস্টেম ডেমো',demoTag:'লাইভ ডেমো · নমুনা তথ্য',
- h1:'জিমের পুরো হিসাব, <span class="v">এক ফোনে।</span>',
- heroP:'রেস্টুরেন্ট সিস্টেমের মতোই আলাদা আলাদা লিংক — মালিকের ফোনে ড্যাশবোর্ড, রিসেপশনে স্ক্যান, মেম্বারের ফোনে নিজের পোর্টাল, আর সবার জন্য ওয়েবসাইট।',
- tabs:[['মালিক','আয় ও বকেয়া'],['এন্ট্রি','QR স্ক্যান'],['মেম্বার','নিজের পোর্টাল'],['ওয়েবসাইট','ফ্রি ট্রায়াল']],
- chooseH:'কার ফোনে কোনটা?',back:'← সব লিংক',logout:'লগআউট',
- surfaces:[['মালিকের লিংক','মালিকের ড্যাশবোর্ড','শুধু মালিক Gmail দিয়ে ঢুকবেন। আয়, বকেয়া, লিড — সব এখানে।'],
- ['রিসেপশনের লিংক','QR এন্ট্রি স্ক্যান','রিসেপশনের ফোন/ট্যাবলেটে থাকবে। মেম্বার QR দেখাবে, স্ক্যান হবে।'],
- ['মেম্বারের লিংক','মেম্বার পোর্টাল','প্রতিটা মেম্বার নিজের লিংকে ঢুকবে। নিজের QR, হিসাব, freeze।'],
- ['সবার জন্য','জিমের ওয়েবসাইট','লগইন লাগবে না। নতুন মানুষ ফ্রি ট্রায়াল বুক করবে।']],
- where:{owner:'মালিকের ড্যাশবোর্ড',entry:'রিসেপশন · QR এন্ট্রি',member:'মেম্বার পোর্টাল',site:'জিমের ওয়েবসাইট'},
- gates:{owner:['মালিক লগইন','শুধু জিমের মালিকের জন্য। মেম্বার বা রিসেপশন এখানে ঢুকতে পারবে না।','Gmail','পাসওয়ার্ড','ড্যাশবোর্ডে ঢুকুন','ডেমো: যেকোনো Gmail + পাসওয়ার্ড দিলেই ঢুকবে'],
- entry:['রিসেপশন লগইন','এই লিংকটা রিসেপশনের ফোনে থাকবে। মালিকের হিসাব এখানে দেখা যাবে না।','রিসেপশন PIN','ঢুকুন','ডেমো PIN: 1234'],
- member:['মেম্বার লগইন','নিজের মোবাইল নম্বর দিয়ে ঢুকুন। শুধু নিজের হিসাবই দেখবেন।','মোবাইল নম্বর','PIN','আমার পোর্টালে ঢুকুন','ডেমো: যেকোনো নম্বর + PIN 1234']},
- ownH:'মালিকের ড্যাশবোর্ড',ownSub:'সকালে ফোন খুললেই বুঝবেন — আজ কত উঠলো, কার কাছে কত বাকি, জিমে এখন কে কে আছে।',
- kpis:[['এই মাসের আয়','c'],['আজকের কালেকশন','t'],['মোট বকেয়া','d'],['সক্রিয় মেম্বার','212'],['আজ জিমে এসেছে','87']],
- duesH:'ফি বাকি — অ্যালার্ট',duesHint:'মেয়াদ শেষ হওয়ার আগেই সিস্টেম জানিয়ে দেয়। টাকা পেলে চাপ দিন, হিসাব নিজে মিলে যাবে।',
- liveH:'এখন জিমে আছে',liveHint:'QR স্ক্যান হলেই নাম এখানে ওঠে। কার্ড অন্য কেউ ব্যবহার করলে অ্যালার্ট আসে।',
- paid:'টাকা পেয়েছি',remind:'মনে করান',dueWord:'বাকি',
- duesDone:n=>n+'-এর ফি পেয়েছেন। বকেয়া কমেছে, এই মাসের আয়ে যোগ হয়েছে।',
- remindDone:n=>n+'-কে WhatsApp-এ ফি মনে করানোর বার্তা তৈরি।',
- noDues:'বকেয়া নেই। সব মেম্বারের ফি পরিষ্কার।',
- inside:'ভেতরে আছে',shareAlert:'কার্ড শেয়ার অ্যালার্ট',
- entH:'QR এন্ট্রি গেট',entSub:'মেম্বার ফোনের QR দেখাবে, রিসেপশন স্ক্যান করবে। রঙ দেখেই বোঝা যাবে — ঢুকতে পারবে কিনা। নিচে একজনকে বেছে স্ক্যান করুন।',
- legend:[['g','সবুজ — স্বাগতম'],['y','হলুদ — ফি বাকি'],['r','লাল — এন্ট্রি বন্ধ']],
- verdictWait:'স্ক্যানের অপেক্ষায়',verdictWaitP:'বাম পাশ থেকে একজন মেম্বার বেছে চাপ দিন।',
- verdict:{g:['স্বাগতম!','ফি পরিষ্কার। ভেতরে যান।'],y:['ঢুকতে পারবেন','তবে ফি বাকি পড়তে যাচ্ছে — রিসেপশনে মনে করিয়ে দেওয়া হয়েছে।'],r:['এন্ট্রি বন্ধ','মেয়াদ শেষ। ফি দিলেই আবার চালু হবে।']},
- scanWord:'স্ক্যান করুন',
- memH:'মেম্বারের নিজের পোর্টাল',memSub:'প্রতিটা মেম্বার নিজের ফোনে দেখবে — তার QR, উপস্থিতি আর পেমেন্টের হিসাব। QR প্রতি ৩০ সেকেন্ডে বদলে যায়, তাই স্ক্রিনশট দিয়ে অন্য কেউ ঢুকতে পারে না।',
- memPlan:'মাসিক প্ল্যান · ২২ দিন বাকি',qrRenew:'নতুন QR আসছে',
- hist:[['এই মাসে এসেছে','18 দিন'],['শেষ পেমেন্ট','৳1,500 · ১২ তারিখ'],['মেয়াদ শেষ','১৬ তারিখ']],
- freeze:'কয়েকদিন বন্ধ রাখতে চাই (Freeze)',freezeDone:'Freeze অনুরোধ মালিকের কাছে গেছে। অনুমতি পেলে ওই দিনগুলো মেয়াদে যোগ হবে।',
- siteH:'জিমের ওয়েবসাইট',siteSub:'নতুন মানুষ ওয়েবসাইটে প্ল্যান দেখে ফ্রি ট্রায়ালের ফর্ম ভরবে। ফর্ম ভরলেই নাম সরাসরি মালিকের প্যানেলে উঠবে — কোনো লিড হারাবে না।',
- trialH:'ফ্রি ট্রায়াল বুক করুন',trialHint:'নাম আর নম্বর দিলেই হবে। জিম থেকে কল করে সময় ঠিক করে দেবে।',
- lbName:'আপনার নাম',lbPhone:'মোবাইল নম্বর',lbPlan:'কী চান?',
- plans:['ফ্রি ট্রায়াল (১ দিন)','মাসিক প্ল্যান','৩ মাসের প্ল্যান'],trialBtn:'ট্রায়াল বুক করুন',
- trialDone:n=>'ধন্যবাদ, '+n+'! আপনার নাম মালিকের প্যানেলে উঠে গেছে। ডান পাশে দেখুন।',
- leadH:'মালিকের প্যানেলে নতুন লিড',leadHint:'ওয়েবসাইটের ফর্ম থেকে সরাসরি এখানে আসে।',
- planH:'মেম্বারশিপ প্ল্যান (নমুনা)',planCards:[['ফ্রি ট্রায়াল','১ দিন · আগে দেখে নিন'],['মাসিক প্ল্যান','প্রতি মাসে ফি · QR এন্ট্রি'],['৩ মাসের প্ল্যান','লম্বা মেয়াদ · freeze সুবিধা']],
- trainerH:'আমাদের ট্রেইনার (নমুনা)',trainers:[['রাকিব হাসান','হেড ট্রেইনার · ওজন কমানো'],['ফারিয়া আক্তার','মহিলা ব্যাচ · ফিটনেস'],['সুমন দাস','স্ট্রেংথ · বডিবিল্ডিং']],
- newLead:'নতুন',justNow:'এইমাত্র',
- cta:'WhatsApp-এ ১৫ মিনিটের ফ্রি চেক বুক করুন',
- note:'এটি নমুনা তথ্যের ডেমো। আপনার জিমের নাম, প্ল্যান আর দাম দিয়ে সেটআপ করে দেওয়া হবে।',
- footNote:'নমুনা ডেমো · আসল সিস্টেম আপনার জিম অনুযায়ী বানানো হবে'},
-en:{brandSub:'Gym system demo',demoTag:'Live demo · Sample data',
- h1:'Your whole gym, <span class="v">on one phone.</span>',
- heroP:'Separate links, like the restaurant system — dashboard on the owner phone, scan at reception, own portal on the member phone, and a website for everyone.',
- tabs:[['Owner','Income and dues'],['Entry','QR scan'],['Member','Own portal'],['Website','Free trial']],
- chooseH:'Which link for whose phone?',back:'← All links',logout:'Log out',
- surfaces:[['Owner link','Owner dashboard','Only the owner signs in with Gmail. Income, dues, leads — all here.'],
- ['Reception link','QR entry scan','Lives on the reception phone/tablet. Member shows QR, reception scans.'],
- ['Member link','Member portal','Every member opens their own link. Own QR, history, freeze.'],
- ['For everyone','Gym website','No login. New people book a free trial.']],
- where:{owner:'Owner dashboard',entry:'Reception · QR entry',member:'Member portal',site:'Gym website'},
- gates:{owner:['Owner login','For the gym owner only. Members and reception cannot enter here.','Gmail','Password','Enter dashboard','Demo: any Gmail + password works'],
- entry:['Reception login','This link stays on the reception phone. Owner accounts are not visible here.','Reception PIN','Enter','Demo PIN: 1234'],
- member:['Member login','Sign in with your mobile number. You see only your own account.','Mobile number','PIN','Enter my portal','Demo: any number + PIN 1234']},
- ownH:'Owner dashboard',ownSub:'Open your phone in the morning and know: how much came in, who owes what, and who is inside the gym right now.',
- kpis:[['Collected this month','c'],["Today's collection",'t'],['Total dues','d'],['Active members','212'],['Came in today','87']],
- duesH:'Fee dues alert',duesHint:'The system warns you before a membership expires. Tap when paid and the accounts update themselves.',
- liveH:'Inside the gym now',liveHint:'A name appears here the moment their QR is scanned. If someone else uses a card, you get an alert.',
- paid:'Mark paid',remind:'Remind',dueWord:'due',
- duesDone:n=>n+"'s fee received. Dues went down, this month's collection went up.",
- remindDone:n=>'WhatsApp fee reminder ready for '+n+'.',
- noDues:'No dues. Every member is clear.',
- inside:'Inside',shareAlert:'Card sharing alert',
- entH:'QR entry gate',entSub:'The member shows the QR on their phone, reception scans it. The colour says it all. Pick a member below to scan.',
- legend:[['g','Green — welcome'],['y','Yellow — fee due'],['r','Red — entry stopped']],
- verdictWait:'Waiting for a scan',verdictWaitP:'Pick a member on the left and tap.',
- verdict:{g:['Welcome!','Fee is clear. Come in.'],y:['You may enter','But your fee is about to fall due — reception has been reminded.'],r:['Entry stopped','Membership expired. Pay the fee and it opens again.']},
- scanWord:'Scan',
- memH:"Member's own portal",memSub:'Every member sees their own QR, attendance and payment history on their phone. The QR changes every 30 seconds, so a screenshot cannot let someone else in.',
- memPlan:'Monthly plan · 22 days left',qrRenew:'New QR in',
- hist:[['Visits this month','18 days'],['Last payment','৳1,500 · on the 12th'],['Expires','On the 16th']],
- freeze:'Pause my membership (Freeze)',freezeDone:'Freeze request sent to the owner. If approved, those days are added to your membership.',
- siteH:'Gym website',siteSub:'New people see the plans on the website and fill the free-trial form. The name lands straight in the owner panel — no lead gets lost.',
- trialH:'Book a free trial',trialHint:'Just a name and number. The gym will call and fix a time.',
- lbName:'Your name',lbPhone:'Mobile number',lbPlan:'What do you want?',
- plans:['Free trial (1 day)','Monthly plan','3-month plan'],trialBtn:'Book my trial',
- trialDone:n=>'Thank you, '+n+'! Your name is now in the owner panel. See the right side.',
- leadH:'New leads in the owner panel',leadHint:'Straight from the website form to here.',
- planH:'Membership plans (sample)',planCards:[['Free trial','1 day · try before you join'],['Monthly plan','Monthly fee · QR entry'],['3-month plan','Longer term · freeze option']],
- trainerH:'Our trainers (sample)',trainers:[['Rakib Hasan','Head trainer · weight loss'],['Faria Akter',"Women's batch · fitness"],['Sumon Das','Strength · bodybuilding']],
- newLead:'New',justNow:'Just now',
- cta:'Book a free 15-min check on WhatsApp',
- note:'Sample-data demo. We set it up with your gym name, plans and prices.',
- footNote:'Sample demo · The real system is built for your gym'}
-};
-const $=id=>document.getElementById(id);
-const money=n=>'৳'+n.toLocaleString('en-IN');
-function qr(el,seed){let h='';let x=seed;for(let i=0;i<81;i++){x=(x*1103515245+12345)%2147483648;const corner=(i<27&&i%9<3)||(i<27&&i%9>5)||(i>53&&i%9<3);h+='<i class="'+((corner||x%100<42)?'on':'')+'"></i>'}el.innerHTML=h}
-let seed=7;
-function render(){
- const t=T[L];
- document.body.className=L;document.documentElement.lang=L;
- $('bBN').className=L=='bn'?'on':'';$('bEN').className=L=='en'?'on':'';
- $('brandSub').textContent=t.brandSub;$('demoTag').textContent=t.demoTag;
- $('h1').innerHTML=t.h1;$('heroP').textContent=t.heroP;
- const views=['owner','entry','member','site'];
- $('surfaces').innerHTML=t.surfaces.map((x,i)=>'<button class="surface" onclick="openSurface(\''+views[i]+'\')"><span class="who-tag">'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('');
- $('backBtn').textContent=t.back;$('logoutBtn').textContent=t.logout;
- if(curSurface)$('whereLabel').textContent=t.where[curSurface];
- gateHTML('owner');gateHTML('entry');gateHTML('member');
- $('ownH').textContent=t.ownH;$('ownSub').textContent=t.ownSub;
- $('kpis').innerHTML=t.kpis.map((k,i)=>{
-   const v=k[1]=='c'?money(collection):k[1]=='t'?money(todayCollection):k[1]=='d'?money(duesTotal):k[1];
-   const cls=k[1]=='d'&&duesTotal>0?' warn':'';
-   return '<div class="kpi'+cls+'"><b>'+v+'</b><span>'+k[0]+'</span></div>'}).join('');
- $('duesH').textContent=t.duesH;$('duesHint').textContent=t.duesHint;
- const due=members.filter(m=>m.due>0);
- $('duesList').innerHTML=due.length?due.map(m=>{
-   const i=members.indexOf(m);
-   return '<div class="row"><span class="avatar">'+m.name[0]+'</span><div class="who"><b>'+m.name+'</b><span>'+m.note[L=='bn'?1:0]+' · '+money(m.due)+' '+t.dueWord+'</span></div>'
-   +'<button class="mini ghost" onclick="remind('+i+')">'+t.remind+'</button>'
-   +'<button class="mini" onclick="pay('+i+')">'+t.paid+'</button></div>'}).join('')
-  :'<p style="color:var(--green);font-weight:700">'+t.noDues+'</p>';
- $('liveH').textContent=t.liveH;$('liveHint').textContent=t.liveHint;
- $('liveList').innerHTML=
-   members.filter(m=>m.state=='g').map(m=>'<div class="row"><span class="avatar">'+m.name[0]+'</span><div class="who"><b>'+m.name+'</b><span>'+m.plan[L=='bn'?1:0]+'</span></div><span class="pill g">'+t.inside+'</span></div>').join('')
-  +'<div class="row"><span class="avatar">!</span><div class="who"><b>'+t.shareAlert+'</b><span>'+(L=='bn'?'একই QR দুইবার স্ক্যান হয়েছে — মালিককে জানানো হয়েছে':'Same QR scanned twice — owner notified')+'</span></div><span class="pill r">Alert</span></div>';
- $('entH').textContent=t.entH;$('entSub').textContent=t.entSub;
- $('scanBtns').innerHTML=members.slice(0,3).map((m,i)=>'<button class="scanbtn" onclick="scan('+i+')">'+t.scanWord+': '+m.name+'<small>'+m.note[L=='bn'?1:0]+'</small></button>').join('');
- $('legend').innerHTML=t.legend.map(x=>'<span><i style="background:var(--'+(x[0]=='g'?'green':x[0]=='y'?'yellow':'red')+')"></i>'+x[1]+'</span>').join('');
- if(!entryLog.length){$('verdictH').textContent=t.verdictWait;$('verdictP').textContent=t.verdictWaitP}
- $('entryLog').innerHTML=entryLog.map(e=>'<div class="row"><div class="who"><b>'+e.name+'</b><span>'+e.time+'</span></div><span class="pill '+e.state+'">'+t.verdict[e.state][0]+'</span></div>').join('');
- $('memH').textContent=t.memH;$('memSub').textContent=t.memSub;
- $('memPlan').textContent=t.memPlan;$('qrRenew').textContent=t.qrRenew;
- $('memHist').innerHTML=t.hist.map(h=>'<div class="row"><div class="who"><span>'+h[0]+'</span></div><b>'+h[1]+'</b></div>').join('');
- $('freezeBtn').textContent=t.freeze;
- if(frozen)$('freezeResult').textContent='✓ '+t.freezeDone;
- $('siteH').textContent=t.siteH;$('siteSub').textContent=t.siteSub;
- $('trialH').textContent=t.trialH;$('trialHint').textContent=t.trialHint;
- $('lbName').textContent=t.lbName;$('lbPhone').textContent=t.lbPhone;$('lbPlan').textContent=t.lbPlan;
- [...$('fPlan').options].forEach((o,i)=>o.textContent=t.plans[i]);
- $('trialBtn').textContent=t.trialBtn;
- $('planH').textContent=t.planH;
- $('planList').innerHTML=t.planCards.map(x=>'<div class="row"><span class="avatar">◉</span><div class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></div></div>').join('');
- $('trainerH').textContent=t.trainerH;
- $('trainerList').innerHTML=t.trainers.map(x=>'<div class="row"><span class="avatar">'+x[0][0]+'</span><div class="who"><b>'+x[0]+'</b><span>'+x[1]+'</span></div></div>').join('');
- $('ownLeadH').textContent=t.leadH;$('ownLeadHint').textContent=t.leadHint;
- $('ownLeadList').innerHTML=leads.map(x=>'<div class="row"><span class="avatar">'+x.name[0]+'</span><div class="who"><b>'+x.name+'</b><span>'+x.plan[L=='bn'?1:0]+' · '+x.when[L=='bn'?1:0]+'</span></div><span class="pill y">'+t.newLead+'</span></div>').join('');
- $('leadH').textContent=t.leadH;$('leadHint').textContent=t.leadHint;
- $('leadList').innerHTML=leads.map(x=>'<div class="row"><span class="avatar">'+x.name[0]+'</span><div class="who"><b>'+x.name+'</b><span>'+x.plan[L=='bn'?1:0]+' · '+x.when[L=='bn'?1:0]+'</span></div><span class="pill y">'+t.newLead+'</span></div>').join('');
- $('cta').textContent=t.cta;$('note').textContent=t.note;$('footNote').textContent=t.footNote;
- qr($('gateQr'),seed);qr($('memQr'),seed+99);
-}
-let curSurface=null;const authed={owner:false,entry:false,member:false};
-function gateHTML(v){
- const g=T[L].gates[v];const el=$(v+'Gate');if(!el)return;
- const fields=v=='entry'
-  ?'<label>'+g[2]+'</label><input id="'+v+'Pin" inputmode="numeric" placeholder="1234">'
-  :'<label>'+g[2]+'</label><input id="'+v+'Id" '+(v=='owner'?'type="email" placeholder="owner@gmail.com"':'inputmode="tel" placeholder="01XXXXXXXXX"')+'>'
-   +'<label>'+g[3]+'</label><input id="'+v+'Pin" type="password" placeholder="••••">';
- const btn=v=='entry'?g[3]:g[4];const demo=v=='entry'?g[4]:g[5];
- el.innerHTML='<h2>'+g[0]+'</h2><p class="sub">'+g[1]+'</p><form onsubmit="return login(event,\''+v+'\')">'+fields
-  +'<button class="bigbtn" type="submit">'+btn+'</button></form>'
-  +'<div class="demo-pin">'+demo+'</div><div class="result" id="'+v+'GateErr" aria-live="polite"></div>';
- el.classList.toggle('hidden',authed[v]);
- $(v+'Body').classList.toggle('hidden',!authed[v]);
-}
-function login(e,v){e.preventDefault();
- const pin=$(v+'Pin').value.trim();
- if((v=='entry'||v=='member')&&pin!=='1234'){$ (v+'GateErr').textContent=L=='bn'?'PIN ভুল। ডেমো PIN: 1234':'Wrong PIN. Demo PIN: 1234';return false}
- if(v=='owner'&&!$(v+'Id').value.trim()){$(v+'GateErr').textContent=L=='bn'?'Gmail দিন।':'Enter Gmail.';return false}
- authed[v]=true;render();window.scrollTo({top:0});return false}
-function openSurface(v){curSurface=v;location.hash=v;applySurface()}
-function applySurface(){
- ['owner','entry','member','site'].forEach(v=>$('v-'+v).classList.toggle('on',v==curSurface));
- $('surfaces').classList.toggle('hidden',!!curSurface);
- document.querySelector('.hero').classList.toggle('hidden',!!curSurface);
- $('barTop').classList.toggle('on',!!curSurface);
- $('logoutBtn').style.display=(curSurface&&curSurface!=='site')?'':'none';
- render();window.scrollTo({top:0});
-}
-function goHome(){curSurface=null;history.replaceState(null,'',location.pathname);applySurface()}
-function logout(){if(curSurface&&authed[curSurface]!==undefined)authed[curSurface]=false;goHome()}
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);
- if(['owner','entry','member','site'].includes(h)){curSurface=h;applySurface()}});
-function setL(l){L=l;localStorage.setItem('ash-lang',l);render()}
-function pay(i){const m=members[i];collection+=m.due;todayCollection+=m.due;duesTotal-=m.due;m.due=0;m.state='g';
- m.note=['Paid just now','এইমাত্র পেমেন্ট হয়েছে'];render();
- $('duesResult').textContent='✓ '+T[L].duesDone(m.name)}
-function remind(i){$('duesResult').textContent='✓ '+T[L].remindDone(members[i].name)}
-function scan(i){const m=members[i];seed+=13;qr($('gateQr'),seed);
- const v=$('verdict');v.className='verdict '+m.state;
- const now=new Date();let hh=now.getHours(),mm=String(now.getMinutes()).padStart(2,'0');
- const ap=hh>=12?'PM':'AM';hh=hh%12||12;
- entryLog.unshift({name:m.name,state:m.state,time:hh+':'+mm+' '+ap});
- render();v.className='verdict '+m.state;
- $('verdictH').textContent=m.name+' — '+T[L].verdict[m.state][0];
- $('verdictP').textContent=T[L].verdict[m.state][1]}
-function freeze(){frozen=true;render()}
-$('trialForm').addEventListener('submit',e=>{e.preventDefault();
- const name=$('fName').value.trim();if(!name)return;
- const plan=T.en.plans[$('fPlan').selectedIndex],planBn=T.bn.plans[$('fPlan').selectedIndex];
- leads.unshift({name,plan:[plan,planBn],when:[T.en.justNow,T.bn.justNow]});
- render();$('trialResult').textContent='✓ '+T[L].trialDone(name);e.target.reset()});
-let secs=30;
-setInterval(()=>{secs--;if(secs<0){secs=30;seed=(seed*48271+12345)%2147483647;qr($('memQr'),seed);const q=$('memQr');q.style.transition='none';q.style.transform='scale(.92)';q.style.opacity='.35';requestAnimationFrame(()=>{q.style.transition='transform .45s ease,opacity .45s ease';q.style.transform='scale(1)';q.style.opacity='1'})}
- $('count').textContent=secs;$('countBar').style.width=(secs/30*100)+'%'},1000);
-const _h=location.hash.slice(1);if(['owner','entry','member','site'].includes(_h))curSurface=_h;
-applySurface();
-</script>
-
-<!-- ash-tour -->
-<style>
-#ashTourRing{position:fixed;z-index:99998;pointer-events:none;border:2.5px solid #e8b64c;border-radius:16px;box-shadow:0 0 0 9999px rgba(5,5,8,.66),0 0 24px rgba(232,182,76,.55);transition:all .45s cubic-bezier(.22,1,.36,1)}
-#ashTourArrow{position:fixed;z-index:99999;pointer-events:none;font-size:30px;color:#e8b64c;text-shadow:0 2px 10px rgba(0,0,0,.7);transition:all .45s cubic-bezier(.22,1,.36,1);animation:ashBounce 1s ease-in-out infinite}
-@keyframes ashBounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
-#ashTourCard{position:fixed;z-index:100000;left:50%;transform:translateX(-50%);bottom:16px;width:min(430px,calc(100vw - 24px));background:rgba(16,16,22,.94);color:#f5efe2;border:1px solid rgba(232,182,76,.5);border-radius:18px;padding:16px 18px 14px;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
-#ashTourCard .at-step{font-size:11px;letter-spacing:.14em;color:#e8b64c;font-weight:700}
-#ashTourCard .at-note{font-size:16.5px;line-height:1.55;margin:6px 0 12px;font-weight:600}
-#ashTourCard .at-bar{height:4px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-bottom:12px}
-#ashTourCard .at-bar i{display:block;height:100%;background:#e8b64c;border-radius:99px;transition:width .4s}
-#ashTourCard .at-row{display:flex;gap:8px;align-items:center}
-#ashTourCard button{cursor:pointer;border-radius:99px;padding:10px 18px;font-size:14.5px;font-weight:700;font-family:inherit;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f5efe2}
-#ashTourCard button.at-next{background:#e8b64c;color:#17130a;border-color:#e8b64c;flex:1}
-#ashTourCard button.at-skip{border:0;color:rgba(245,239,226,.65);padding:10px 6px}
-#ashTourCard button.at-voice{position:absolute;top:10px;right:12px;padding:6px 11px;font-size:15px;line-height:1}
-#ashTourCard button.at-lang{position:absolute;top:10px;right:62px;padding:6px 11px;font-size:13px;line-height:1;font-weight:800}
-#ashTourWelcome{position:fixed;inset:0;z-index:100001;background:rgba(5,5,8,.72);display:flex;align-items:center;justify-content:center;padding:20px}
-#ashTourWelcome .atw-card{width:min(420px,100%);background:rgba(16,16,22,.97);color:#f5efe2;border:1px solid rgba(232,182,76,.55);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative;font-family:inherit}
-#ashTourWelcome h2{margin:0 0 10px;font-size:24px}
-#ashTourWelcome p{margin:0 0 20px;color:rgba(245,239,226,.78);line-height:1.6;font-size:15.5px}
-#ashTourWelcome .atw-start{width:100%;cursor:pointer;border:0;border-radius:99px;padding:14px;background:#e8b64c;color:#17130a;font-size:16px;font-weight:800;font-family:inherit}
-#ashTourWelcome .atw-skip{margin-top:10px;cursor:pointer;border:0;background:transparent;color:rgba(245,239,226,.7);font-size:14.5px;font-weight:700;font-family:inherit;padding:8px}
-#ashTourWelcome .atw-x{position:absolute;top:10px;right:14px;cursor:pointer;border:0;background:transparent;color:rgba(245,239,226,.7);font-size:22px;line-height:1}
-#ashTourBtn{position:fixed;z-index:99990;right:14px;bottom:14px;cursor:pointer;border:1px solid rgba(232,182,76,.6);background:rgba(16,16,22,.92);color:#e8b64c;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:800;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-@media(prefers-reduced-motion:reduce){#ashTourArrow{animation:none}#ashTourRing,#ashTourArrow{transition:none}}
-</style>
-<script>
-(function(){
-var KEY="gym",STEPS=[{"s": "#h1", "bn": "এটা জিম সিস্টেম ডেমো। আমি ধাপে ধাপে দেখাচ্ছি — শুধু “পরেরটা” চাপুন।", "en": "This is the gym system demo. I will guide you step by step — just tap Next."}, {"s": "#surfaces", "bn": "৪টা আলাদা লিংক: মালিক, রিসেপশন, মেম্বার, ওয়েবসাইট। যার ফোনে যার লিংক।", "en": "4 separate links: owner, reception, member, website. Each person gets their own link."}, {"s": "#ownerGate", "bn": "মালিকের লিংক: Gmail দিয়ে লগইন (ডেমোতে যেকোনো লিখলেই হবে)। ভেতরে আয়, বকেয়া, কে জিমে আছে।", "en": "Owner link: log in with Gmail (anything works in demo). Inside: income, dues, who is in the gym.", "click": "#surfaces button:nth-child(1)"}, {"s": "#entryGate", "bn": "রিসেপশনের লিংক: PIN 1234। মেম্বার স্ক্যান করলে সবুজ = স্বাগতম, হলুদ = ফি বাকি, লাল = এন্ট্রি বন্ধ।", "en": "Reception link: PIN 1234. Scan a member — green = welcome, yellow = fee due, red = entry blocked.", "click": ["#backBtn", "#surfaces button:nth-child(2)"]}, {"s": "#entryGate", "bn": "এই স্ক্যানটাই রিসেপশনের একজন করবেন, বাকি হিসাব অটো।", "en": "One reception person does this scan; the rest is automatic."}, {"s": "#memberGate", "bn": "মেম্বারের লিংক: মোবাইল + PIN 1234। নিজের QR (৩০ সেকেন্ডে বদলায়), উপস্থিতি, পেমেন্ট হিসাব।", "en": "Member link: mobile + PIN 1234. Their own QR (changes every 30s), attendance, payment history.", "click": ["#backBtn", "#surfaces button:nth-child(3)"]}, {"s": "#memberGate", "bn": "কার্ড শেয়ার করলেও ধরা পড়বে — QR বারবার বদলায়।", "en": "Card sharing gets caught — the QR keeps changing."}, {"s": "#trialForm", "bn": "ওয়েবসাইট: নতুন মানুষ ফ্রি ট্রায়াল ফর্ম ভরলে নাম সরাসরি মালিকের প্যানেলে উঠবে।", "en": "Website: a free-trial form puts the lead straight into the owner's panel.", "click": ["#backBtn", "#surfaces button:nth-child(4)"]}, {"s": "#surfaces", "bn": "ব্যস! এবার নিজে যেকোনো লিংকে ঢুকে চেষ্টা করুন।", "en": "Done! Now open any link and try it yourself.", "click": "#backBtn"}];
-function lang(){try{return localStorage.getItem('ash-tour-lang')==='en'?'en':'bn'}catch(e){return 'bn'}}
-var L=lang(),i=-1,ring,arrow,card,btn;
-var muted=false,spokenI=-2;try{muted=localStorage.getItem('ash-tour-voice')==='0'}catch(e){}
-var tourAudio=null,tourEnd=0,TOUR_OFF={"bn": [0, 6.42, 13.66, 21.84, 31.74, 36.44, 45.46, 50.06, 56.32], "en": [0, 7.05, 15.3, 24.36, 34.82, 39.88, 49.86, 54.29, 59.9]},TOUR_DUR={"bn": [6.02, 6.84, 7.78, 9.5, 4.3, 8.62, 4.2, 5.86, 4.94], "en": [6.65, 7.85, 8.66, 10.06, 4.66, 9.58, 4.03, 5.21, 4.87]};
-function stopVoice(){try{if(tourAudio)tourAudio.pause()}catch(e){}}
-function speakNote(st,force){if(muted||!st)return;if(!force&&spokenI===i)return;spokenI=i;
- try{stopVoice();if(!tourAudio||tourAudio.dataset.lang!==L){tourAudio=new Audio('tour-voice/'+L+'.mp3');tourAudio.dataset.lang=L;tourAudio.preload='auto';tourAudio.ontimeupdate=function(){if(tourEnd&&tourAudio.currentTime>=tourEnd){tourAudio.pause();tourEnd=0}}}
- var off=TOUR_OFF[L][i]||0;tourEnd=off+(TOUR_DUR[L][i]||0)+0.15;
- var go=function(){try{tourAudio.currentTime=off;tourAudio.play().catch(function(){})}catch(e){}};
- if(tourAudio.readyState>=1)go();else tourAudio.addEventListener('loadedmetadata',go,{once:true});
- }catch(e){}}
-var T={bn:{step:'ধাপ',next:'পরেরটা →',back:'← আগেরটা',skip:'বাদ দিন',done:'শেষ ✓ নিজে চেষ্টা করুন',guide:'▶ গাইড দেখুন'},
-en:{step:'Step',next:'Next →',back:'← Back',skip:'Skip',done:'Done ✓ Try it yourself',guide:'▶ Watch guide'}};
-function el(s){return document.querySelector(s)}
-function makeBtn(){btn=document.createElement('button');btn.id='ashTourBtn';btn.type='button';btn.textContent=T[L].guide;btn.onclick=function(){start()};document.body.appendChild(btn)}
-function start(){L=lang();i=0;spokenI=-2;if(btn)btn.style.display='none';
- ring=document.createElement('div');ring.id='ashTourRing';
- arrow=document.createElement('div');arrow.id='ashTourArrow';arrow.textContent='▼';
- card=document.createElement('div');card.id='ashTourCard';card.setAttribute('role','dialog');
- document.body.appendChild(ring);document.body.appendChild(arrow);document.body.appendChild(card);show()}
-function end(){stopVoice();spokenI=-2;[ring,arrow,card].forEach(function(x){if(x)x.remove()});ring=arrow=card=null;i=-1;
- try{localStorage.setItem('ash-tour-'+KEY,'1')}catch(e){}
- if(btn){btn.style.display='';btn.textContent=T[L].guide}}
-function show(){var st=STEPS[i];if(!st)return end();
- if(st.click){(Array.isArray(st.click)?st.click:[st.click]).forEach(function(s,idx){setTimeout(function(){var c=el(s);if(c)c.click()},idx*350)})}
- setTimeout(function(){var t=el(st.s);if(!t){i++;return show()}
-  t.scrollIntoView({behavior:'smooth',block:'center'});
-  setTimeout(function(){place(t,st)},420)},st.click?(Array.isArray(st.click)?st.click.length*350+260:260):30)}
-function place(t,st){if(!card)return;var r=t.getBoundingClientRect(),pad=7;
- ring.style.left=(r.left-pad)+'px';ring.style.top=(r.top-pad)+'px';
- ring.style.width=(r.width+pad*2)+'px';ring.style.height=(r.height+pad*2)+'px';
- var below=r.bottom>innerHeight-230;
- arrow.textContent=below?'▲':'▼';
- arrow.style.left=(r.left+r.width/2)+'px';
- arrow.style.top=(below?r.top-pad-42:r.bottom+pad+4)+'px';
- var last=i===STEPS.length-1;
- card.innerHTML='<div class="at-step">'+T[L].step+' '+(i+1)+' / '+STEPS.length+'</div>'+
- '<div class="at-note">'+st[L]+'</div><div class="at-bar"><i style="width:'+((i+1)/STEPS.length*100)+'%"></i></div>'+
- '<div class="at-row">'+(i>0?'<button type="button" id="atBack">'+T[L].back+'</button>':'')+
- '<button type="button" class="at-next" id="atNext">'+(last?T[L].done:T[L].next)+'</button>'+
- (last?'':'<button type="button" class="at-skip" id="atSkip">'+T[L].skip+'</button>')+'<button type="button" class="at-voice" id="atVoice" aria-label="'+(L==='bn'?'ভয়েস চালু বা বন্ধ করুন':'Turn voice on or off')+'">'+(muted?'🔇':'🔊')+'</button><button type="button" class="at-lang" id="atLang" aria-label="'+(L==='bn'?'Switch guide to English':'গাইড বাংলায় করুন')+'">'+(L==='bn'?'EN':'বাংলা')+'</button></div>';speakNote(st);
- el('#atVoice').onclick=function(){muted=!muted;try{localStorage.setItem('ash-tour-voice',muted?'0':'1')}catch(e){}this.textContent=muted?'🔇':'🔊';if(muted)stopVoice();else speakNote(st,true)};
- el('#atLang').onclick=function(){L=L==='bn'?'en':'bn';try{localStorage.setItem('ash-tour-lang',L)}catch(e){}spokenI=-2;place(t,st)};
- el('#atNext').onclick=function(){i++;if(i>=STEPS.length)end();else show()};
- var b=el('#atBack');if(b)b.onclick=function(){i--;show()};
- var sk=el('#atSkip');if(sk)sk.onclick=end}
-addEventListener('resize',function(){if(i>=0&&card)show()});
-document.addEventListener('click',function(e){var id=e.target&&e.target.id;
- if(id==='bBN'||id==='langBn')L='bn';if(id==='bEN'||id==='langEn')L='en';
- if(btn&&i<0)btn.textContent=T[L].guide},true);
-makeBtn();
-var q=new URLSearchParams(location.search),seen=false;
-try{seen=!!localStorage.getItem('ash-tour-'+KEY)}catch(e){}
-function welcome(){L=lang();var w=document.createElement('div');w.id='ashTourWelcome';
- w.innerHTML='<div class="atw-card" role="dialog" aria-modal="true"><button type="button" class="atw-x" aria-label="Close">×</button><h2>'+(L==='bn'?'জিম সিস্টেম ডেমোতে স্বাগতম':'Welcome to the Gym System demo')+'</h2><p>'+(L==='bn'?'ছোট্ট একটি গাইডেড ট্যুরে মালিক, রিসেপশন, মেম্বার আর ওয়েবসাইট — ৪টা লিংকই দেখে নিন। ভয়েসসহ, মাত্র এক মিনিটে।':'A short guided tour of all 4 links — owner, reception, member and website. With voice, in about a minute.')+'</p><button type="button" class="atw-start">▶ '+(L==='bn'?'গাইড শুরু করুন':'Start the guide')+'</button><br><button type="button" class="atw-skip">'+(L==='bn'?'নিজে দেখব':"I'll explore myself")+'</button></div>';
- document.body.appendChild(w);
- var close=function(){w.remove();try{localStorage.setItem('ash-tour-'+KEY,'1')}catch(e){}};
- w.querySelector('.atw-start').onclick=function(){w.remove();start()};
- w.querySelector('.atw-skip').onclick=close;
- w.querySelector('.atw-x').onclick=close;
- w.addEventListener('click',function(e){if(e.target===w)close()});
- document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',esc)}})}
-if(q.get('tour')==='1'||!seen)setTimeout(welcome,700);
-})();
-</script>
-</body>
-</html>
+var L='bn';function t(en,bn){return L==='en'?en:bn}
+var members=[
+{name:'Rahim Uddin',bn:'রহিম উদ্দিন',due:1500,days:6,status:'yellow',inside:true},
+{name:'Karim Hasan',bn:'করিম হাসান',due:0,days:0,status:'green',inside:true},
+{name:'Tanvir Ahmed',bn:'তানভীর আহমেদ',due:3000,days:21,status:'red',inside:false},
+{name:'Shakib Rahman',bn:'সাকিব রহমান',due:0,days:0,status:'green',inside:true},
+{name:'Nabil Chowdhury',bn:'নাবিল চৌধুরী',due:1200,days:3,status:'yellow',inside:false}];
+var leads=[{name:'Arif (trial)',phone:'017•••1234',stage:1},{name:'Mehedi (trial)',phone:'018•••5678',stage:2}];
+var feedLog=[],entryLog=[],monthCol=184500,todayCol=6500;
+function nm(m){return L==='en'?m.name:m.bn}function money(n){return '৳'+n.toLocaleString('en-IN')}
+function toast(msg){var e=document.getElementById('toast');e.textContent=msg;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},3200)}
+function go(v){location.hash=v}
+function route(){var v=(location.hash||'#home').slice(1);if(['home','owner','entry','member','site'].indexOf(v)<0)v='home';
+document.querySelectorAll('.view').forEach(function(s){s.classList.remove('on')});document.getElementById('v-'+v).classList.add('on');window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+function setLang(l){L=l;document.documentElement.lang=l;
+document.getElementById('btnEn').classList.toggle('on',l==='en');document.getElementById('btnBn').classList.toggle('on',l==='bn');
+document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[l]});renderAll();if(qrTimer)qrTick()}
+function renderAuto(){var cards=[
+['💬',t('Dues WhatsApp auto','বকেয়া WhatsApp অটো'),t('Fee due? Reminder sends itself on day 1, 3 and 7. Owner does nothing.','ফি বকেয়া? ১, ৩, ৭ দিনে রিমাইন্ডার নিজে নিজে যায়। মালিকের কিছু করতে হয় না।'),t('● 3 reminders sent today','● আজ ৩টা রিমাইন্ডার গেছে')],
+['🚦',t('Entry light auto','এন্ট্রি লাইট অটো'),t('QR scan: green paid, yellow due, red blocked. Card sharing caught.','QR স্ক্যান: সবুজ ফি দেওয়া, হলুদ বকেয়া, লাল ব্লক। কার্ড শেয়ার ধরা পড়ে।'),t('● 42 entries today','● আজ ৪২টা এন্ট্রি')],
+['🎯',t('Trial follow-up auto','ট্রায়াল ফলো-আপ অটো'),t('New trial lead gets WhatsApp follow-up itself. No lead lost.','নতুন ট্রায়াল লিডে WhatsApp ফলো-আপ নিজে নিজে যায়। লিড হারায় না।'),t('● 2 leads in follow-up','● ২টা লিড ফলো-আপে')],
+['📊',t('Owner alert auto','মালিক অ্যালার্ট অটো'),t('Daily collection, dues and card-share alert reach owner itself.','দৈনিক কালেকশন, বকেয়া, কার্ড-শেয়ার অ্যালার্ট মালিকের কাছে নিজে নিজে পৌঁছায়।'),t('● Today '+money(todayCol),'● আজ '+money(todayCol))]];
+document.getElementById('autoCards').innerHTML=cards.map(function(c){return '<div class="acard"><div class="ic">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><div class="live">'+c[3]+'</div></div>'}).join('');
+var tick=[t('DUES REMINDER AUTO','বকেয়া রিমাইন্ডার অটো'),t('QR ENTRY','QR এন্ট্রি'),t('FEE ALERT AUTO','ফি অ্যালার্ট অটো'),t('TRIAL FOLLOW-UP AUTO','ট্রায়াল ফলো-আপ অটো'),t('CARD SHARE ALERT','কার্ড শেয়ার অ্যালার্ট')];
+document.getElementById('tick').innerHTML=tick.concat(tick).map(function(x){return '<span>✦ '+x+'</span>'}).join('')}
+function renderOwner(){var dues=members.filter(function(m){return m.due>0});
+var totalDue=dues.reduce(function(s,m){return s+m.due},0);
+var k=[[t('Today collection','আজকের কালেকশন'),money(todayCol),'▲ '+t('auto report sent','অটো রিপোর্ট গেছে')],
+[t('Month collection','মাসের কালেকশন'),money(monthCol),''],
+[t('Total dues','মোট বকেয়া'),money(totalDue),dues.length+' '+t('members','মেম্বার')],
+[t('Active members','সক্রিয় মেম্বার'),'128',''],
+[t('Inside now','এখন ভিতরে'),members.filter(function(m){return m.inside}).length+'','● '+t('live','লাইভ')]];
+document.getElementById('kpis').innerHTML=k.map(function(x){return '<div class="kpi"><small>'+x[0]+'</small><b>'+x[1]+'</b><span class="up">'+x[2]+'</span></div>'}).join('');
+document.getElementById('bars').innerHTML=[45,62,38,80,55,92,70].map(function(h){return '<i style="height:'+h+'%"></i>'}).join('');
+document.getElementById('dues').innerHTML=dues.length?dues.map(function(m){var i=members.indexOf(m);
+return '<div class="row"><div><b>'+nm(m)+'</b><small>'+money(m.due)+' · '+m.days+' '+t('days due','দিন বকেয়া')+' · '+t('auto reminder sent','অটো রিমাইন্ডার গেছে')+'</small></div><div><span class="tag '+(m.status==='red'?'red':'yel')+'">'+(m.status==='red'?t('BLOCKED','ব্লক'):t('DUE','বকেয়া'))+'</span> <button class="btn" onclick="paid('+i+')">'+t('Got money','টাকা পেয়েছি')+'</button></div></div>'}).join('')
+:'<p style="color:#c6ff3a;font-weight:700">'+t('No dues. All clear.','বকেয়া নেই। সব পরিষ্কার।')+'</p>';
+if(!feedLog.length)feedLog=[
+t('WhatsApp reminder sent to Rahim — ৳1,500 due','রহিমকে WhatsApp রিমাইন্ডার গেছে — ৳১,৫০০ বকেয়া'),
+t('Card-share alert: Tanvir card scanned twice in 5 min','কার্ড-শেয়ার অ্যালার্ট: তানভীরের কার্ড ৫ মিনিটে ২বার স্ক্যান'),
+t('Trial follow-up sent to Arif automatically','আরিফকে ট্রায়াল ফলো-আপ নিজে নিজে গেছে'),
+t('Daily collection report sent to owner','দৈনিক কালেকশন রিপোর্ট মালিকের কাছে গেছে')];
+document.getElementById('feed').innerHTML=feedLog.map(function(f){return '<div class="row"><span class="dot"></span><span>'+f+'</span></div>'}).join('');
+document.getElementById('leads').innerHTML=leads.map(function(l){return '<div class="row"><div><b>'+l.name+'</b><small>'+l.phone+'</small></div><span class="tag grn">'+t('Auto follow-up step ','অটো ফলো-আপ ধাপ ')+l.stage+'/3</span></div>'}).join('');
+document.getElementById('inside').innerHTML=members.filter(function(m){return m.inside}).map(function(m){return '<div class="row"><b>'+nm(m)+'</b><span class="tag grn">● '+t('IN','ভিতরে')+'</span></div>'}).join('')}
+function paid(i){var m=members[i];todayCol+=m.due;monthCol+=m.due;
+feedLog.unshift(t('Payment received: ','পেমেন্ট এসেছে: ')+nm(m)+' '+money(m.due));
+m.due=0;m.days=0;m.status='green';renderAll();toast(t('Money added. Dues cleared.','টাকা যোগ হয়েছে। বকেয়া শেষ।'))}
+function ownerIn(){document.getElementById('ownerLogin').style.display='none';document.getElementById('ownerDash').style.display='block';renderOwner()}
+function renderEntry(){document.getElementById('eMember').innerHTML=members.map(function(m,i){return '<option value="'+i+'">'+nm(m)+'</option>'}).join('');
+document.getElementById('elog').innerHTML=entryLog.length?entryLog.map(function(e){return '<div class="row"><b>'+e[0]+'</b><span class="tag '+e[1]+'">'+e[2]+'</span></div>'}).join('')
+:'<p style="color:#aeb9a0">'+t('No scan yet.','এখনো স্ক্যান হয়নি।')+'</p>'}
+function entryIn(){if(document.getElementById('ePin').value!=='1234'){toast(t('Wrong PIN. Demo PIN 1234','ভুল PIN। ডেমো PIN 1234'));return}
+document.getElementById('entryLogin').style.display='none';document.getElementById('entryMain').style.display='block';renderEntry()}
+function scan(){var m=members[+document.getElementById('eMember').value];
+var light=document.getElementById('light');light.className='light '+m.status;
+var label=m.status==='green'?t('🟢 WELCOME','🟢 স্বাগতম'):m.status==='yellow'?t('🟡 FEE DUE '+money(m.due),'🟡 ফি বকেয়া '+money(m.due)):t('🔴 BLOCKED','🔴 ব্লক');
+light.textContent=nm(m)+' — '+label;
+entryLog.unshift([nm(m),m.status==='green'?'grn':m.status==='yellow'?'yel':'red',label]);
+if(m.status!=='red')m.inside=true;
+feedLog.unshift(t('Entry scan: ','এন্ট্রি স্ক্যান: ')+nm(m)+' — '+label);renderEntry();renderOwner()}
+var qrSeed=7,qrLeft=30,qrTimer=null;
+function drawQR(){var c=document.getElementById('qr'),x=c.getContext('2d'),n=21,s=210/n;
+x.fillStyle='#fff';x.fillRect(0,0,210,210);x.fillStyle='#10130c';var seed=qrSeed*9973;
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+for(var i=0;i<n;i++)for(var j=0;j<n;j++){if(rnd()>0.52)x.fillRect(i*s,j*s,s-1,s-1)}
+[[0,0],[n-7,0],[0,n-7]].forEach(function(p){x.fillStyle='#10130c';x.fillRect(p[0]*s,p[1]*s,7*s,7*s);
+x.fillStyle='#fff';x.fillRect((p[0]+1)*s,(p[1]+1)*s,5*s,5*s);
+x.fillStyle='#c6ff3a';x.fillRect((p[0]+2)*s,(p[1]+2)*s,3*s,3*s)});
+document.getElementById('qrTxt').textContent='GYM-'+(1000+qrSeed*137%9000)}
+function qrTick(){qrLeft--;if(qrLeft<=0){qrLeft=30;qrSeed+=137;drawQR()}
+document.getElementById('qrBar').style.width=(qrLeft/30*100)+'%';
+document.getElementById('qrCount').textContent=t('QR renews in ','QR বদলাবে ')+qrLeft+t('s — screenshot will not work',' সেকেন্ডে — স্ক্রিনশট চলবে না')}
+function memberIn(){if(document.getElementById('mPin').value!=='1234'){toast(t('Wrong PIN. Demo PIN 1234','ভুল PIN। ডেমো PIN 1234'));return}
+document.getElementById('memberLogin').style.display='none';document.getElementById('memberMain').style.display='block';
+renderMember();drawQR();qrLeft=30;qrTick();if(qrTimer)clearInterval(qrTimer);qrTimer=setInterval(qrTick,1000)}
+function renderMember(){document.getElementById('mName').textContent=nm(members[1])+' · '+t('Monthly plan','মাসিক প্ল্যান');
+document.getElementById('mInfo').innerHTML=
+'<div class="row"><span>'+t('Attendance this month','এই মাসে উপস্থিতি')+'</span><b>18 '+t('days','দিন')+'</b></div>'+
+'<div class="row"><span>'+t('Last payment','শেষ পেমেন্ট')+'</span><b>৳1,500 ✓</b></div>'+
+'<div class="row"><span>'+t('Next fee date','পরের ফি তারিখ')+'</span><b>01 Jan</b></div>'+
+'<div class="row"><span>'+t('Auto reminder','অটো রিমাইন্ডার')+'</span><span class="tag grn">ON</span></div>'}
+function renderSite(){var p=[[t('Monthly','মাসিক'),'৳1,500'],[t('3 Months','৩ মাস'),'৳3,900'],[t('Yearly','বাৎসরিক'),'৳12,000']];
+document.getElementById('plans').innerHTML=p.map(function(x){return '<div class="kpi"><small>'+x[0]+' ('+t('sample','নমুনা')+')</small><b>'+x[1]+'</b></div>'}).join('')}
+function trial(){var n=document.getElementById('tName').value.trim(),ph=document.getElementById('tPhone').value.trim();
+if(!n||!ph){toast(t('Name + mobile needed','নাম + মোবাইল লাগবে'));return}
+leads.unshift({name:n+' (trial)',phone:ph,stage:1});
+feedLog.unshift(t('New trial lead: ','নতুন ট্রায়াল লিড: ')+n+t(' — auto follow-up sent',' — অটো ফলো-আপ গেছে'));
+renderOwner();toast(t('Trial booked. Auto follow-up sent on WhatsApp.','ট্রায়াল বুক হয়েছে। WhatsApp অটো ফলো-আপ গেছে।'))}
+function renderAll(){renderAuto();renderOwner();renderEntry();renderMember();renderSite()}
+var TOUR_OFF={bn:[0,6.42,13.66,21.84,31.74,36.44,45.46,50.06,56.32],en:[0,7.05,15.3,24.36,34.82,39.88,49.86,54.29,59.9]};
+var TOUR_DUR={bn:[6.02,6.84,7.78,9.5,4.3,8.62,4.2,5.86,4.94],en:[6.65,7.85,8.66,10.06,4.66,9.58,4.03,5.21,4.87]};
+function steps(){return [
+['home',t('Welcome','স্বাগতম'),t('Gym automation demo. Dues, entry, trial — everything automatic.','জিম অটোমেশন ডেমো। বকেয়া, এন্ট্রি, ট্রায়াল — সব নিজে নিজে।')],
+['owner',t('Owner dashboard','মালিক ড্যাশবোর্ড'),t('Collection, dues, live members — one screen.','কালেকশন, বকেয়া, লাইভ মেম্বার — এক স্ক্রিনে।')],
+['owner',t('Dues auto reminder','বকেয়া অটো রিমাইন্ডার'),t('WhatsApp reminder sends itself. Tap Got money when paid.','WhatsApp রিমাইন্ডার নিজে নিজে যায়। টাকা পেলে বাটন চাপুন।')],
+['entry',t('Entry QR light','এন্ট্রি QR লাইট'),t('Green paid, yellow due, red blocked.','সবুজ ফি দেওয়া, হলুদ বকেয়া, লাল ব্লক।')],
+['member',t('Member live QR','মেম্বার লাইভ QR'),t('QR renews every 30 seconds. Screenshot useless.','QR প্রতি ৩০ সেকেন্ডে বদলায়। স্ক্রিনশট কাজে লাগে না।')],
+['site',t('Trial auto follow-up','ট্রায়াল অটো ফলো-আপ'),t('Trial form lead gets follow-up itself.','ট্রায়াল ফর্মের লিডে ফলো-আপ নিজে নিজে যায়।')],
+['home',t('Automation first','অটোমেশন আগে'),t('Website small. Automation big. That is the system.','ওয়েবসাইট ছোট। অটোমেশন বড়। এটাই সিস্টেম।')],
+['home',t('EN / Bangla','EN / বাংলা'),t('Full English, full Bangla toggle.','পুরো English, পুরো বাংলা টগল।')],
+['home',t('Done','শেষ'),t('Sample data. Real system after advance.','নমুনা ডেটা। আসল সিস্টেম অগ্রিমের পর।')]]}
+var tourI=-1,audio=null,audioEnd=0;
+function speak(i){try{if(!audio){audio=new Audio();audio.ontimeupdate=function(){if(audioEnd&&audio.currentTime>=audioEnd){audio.pause();audioEnd=0}}}
+audio.src='tour-voice/'+L+'.mp3';audio.currentTime=TOUR_OFF[L][i]||0;audioEnd=(TOUR_OFF[L][i]||0)+(TOUR_DUR[L][i]||0)+0.15;
+var p=audio.play();if(p)p.catch(function(){})}catch(e){}}
+function openTour(){tourI=-1;document.getElementById('modal').classList.add('on');
+document.getElementById('mTitle').textContent=t('Welcome — Gym System Demo','স্বাগতম — জিম সিস্টেম ডেমো');
+document.getElementById('mBody').textContent=t('Short guide with voice. Automation first: dues, entry, trial.','ভয়েসসহ ছোট গাইড। অটোমেশন আগে: বকেয়া, এন্ট্রি, ট্রায়াল।');
+document.getElementById('mNext').textContent=t('▶ Start guide','▶ গাইড শুরু করুন');
+document.getElementById('mSkip').textContent=t('I will look myself','নিজে দেখব')}
+function tourNext(){tourI++;var st=steps();
+if(tourI>=st.length){closeTour();return}
+var s=st[tourI];go(s[0]);
+if(s[0]==='owner')ownerIn();
+if(s[0]==='entry'&&document.getElementById('entryMain').style.display==='none'){document.getElementById('ePin').value='1234';entryIn()}
+if(s[0]==='member'&&document.getElementById('memberMain').style.display==='none'){document.getElementById('mPin').value='1234';memberIn()}
+document.getElementById('mTitle').textContent=(tourI+1)+'/'+st.length+' · '+s[1];
+document.getElementById('mBody').textContent=s[2];
+document.getElementById('mNext').textContent=tourI===st.length-1?t('Finish','শেষ করুন'):t('Next →','পরের →');
+document.getElementById('mSkip').textContent=t('Close','বন্ধ করুন');speak(tourI)}
+function closeTour(){document.getElementById('modal').classList.remove('on');if(audio)audio.pause();
+try{localStorage.setItem('gym-tour-seen','1')}catch(e){}}
+renderAll();route();
+try{if(location.search.indexOf('tour=1')>-1||!localStorage.getItem('gym-tour-seen'))setTimeout(openTour,600)}catch(e){setTimeout(openTour,600)}
+</script></body></html>
