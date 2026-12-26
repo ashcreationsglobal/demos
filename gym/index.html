@@ -24,7 +24,7 @@ h1{font-family:Archivo,'Hind Siliguri';font-weight:900;font-size:clamp(40px,8.5v
 .sub{color:#c9d1ba;font-size:clamp(16px,2.6vw,20px);max-width:640px;line-height:1.55}
 .ticker{overflow:hidden;border-block:1px solid rgba(198,255,58,.35);margin:26px -16px;padding:10px 0;background:rgba(198,255,58,.06)}
 .ticker div{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:tick 26s linear infinite;font-family:Archivo;font-weight:700;letter-spacing:.08em;font-size:13px;color:#e7ffb0}
-.auto,.surfaces,.grid,.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+.auto,.surfaces,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
 .grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 .acard{background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;animation:rise .7s both}
 .acard .ic{font-size:26px}.acard h3{font-size:19px;margin:8px 0 4px}.acard p{color:#c9d1ba;line-height:1.5;font-size:15px}.acard .live{margin-top:12px;font-size:13px;color:#c6ff3a;font-weight:700}
@@ -51,7 +51,7 @@ label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin
 .phone{max-width:380px;margin:18px auto;background:linear-gradient(165deg,#171c12,#0d100b);border:1px solid rgba(198,255,58,.35);border-radius:36px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .qrbox{background:#fff;border-radius:20px;padding:16px;text-align:center}.qrbox canvas{width:210px;height:210px;max-width:100%}
 .ring{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:12px 0}.ring i{display:block;height:100%;background:#c6ff3a;transition:width 1s linear}
-.plan .kpi b{color:#c6ff3a}footer{color:#8b967c;text-align:center;padding:26px 0 6px;font-size:14px}
+footer{color:#8b967c;text-align:center;padding:26px 0 6px;font-size:14px}
 .guidebtn{position:fixed;right:16px;bottom:16px;z-index:40;background:#c6ff3a;color:#141a08;border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .modal{position:fixed;inset:0;background:rgba(4,6,3,.08);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:14px;pointer-events:none}.modal.on{display:flex}
 #tourRing{position:fixed;z-index:65;border:4px solid #c6ff3a;border-radius:22px;box-shadow:0 0 0 8px rgba(198,255,58,.35),0 0 44px rgba(198,255,58,.55);pointer-events:none;display:none;transition:all .45s ease}
@@ -123,7 +123,6 @@ label{font-weight:700;color:#d6dcc8;font-size:14px}.login{max-width:420px;margin
 <div class="hero"><div class="kick">IRON PARADISE GYM · DHAKA</div>
 <h1 style="font-size:clamp(36px,7vw,64px)"><span data-en="Stronger" data-bn="শক্তিশালী">শক্তিশালী</span> <span class="v" data-en="every day." data-bn="প্রতিদিন।">প্রতিদিন।</span></h1>
 <p class="sub" data-en="Sample gym website. Trial form below — lead goes to owner, follow-up message goes automatically." data-bn="নমুনা জিম ওয়েবসাইট। নিচে ট্রায়াল ফর্ম — লিড মালিকের কাছে যায়, ফলো-আপ মেসেজ নিজে নিজে যায়।">নমুনা জিম ওয়েবসাইট। নিচে ট্রায়াল ফর্ম — লিড মালিকের কাছে যায়, ফলো-আপ মেসেজ নিজে নিজে যায়।</p></div>
-<div class="plan" id="plans"></div>
 <div class="panel" id="trialPanel" style="max-width:520px"><h3 data-en="🎁 Free trial booking" data-bn="🎁 ফ্রি ট্রায়াল বুকিং">🎁 ফ্রি ট্রায়াল বুকিং</h3>
 <label data-en="Name" data-bn="নাম">নাম</label><input id="tName" placeholder="Your name">
 <label data-en="Mobile / WhatsApp" data-bn="মোবাইল / WhatsApp">মোবাইল / WhatsApp</label><input id="tPhone" placeholder="01XXXXXXXXX">
@@ -213,14 +212,13 @@ document.getElementById('qrCount').textContent=t('QR renews in ','QR বদল�
 function memberIn(){if(document.getElementById('mPin').value!=='1234'){toast(t('Wrong PIN. Demo PIN 1234','ভুল PIN। ডেমো PIN 1234'));return}
 document.getElementById('memberLogin').style.display='none';document.getElementById('memberMain').style.display='block';
 renderMember();drawQR();qrLeft=30;qrTick();if(qrTimer)clearInterval(qrTimer);qrTimer=setInterval(qrTick,1000)}
-function renderMember(){document.getElementById('mName').textContent=nm(members[1])+' · '+t('Monthly plan','মাসিক প্ল্যান');
+function renderMember(){document.getElementById('mName').textContent=nm(members[1])+' · '+t('Member','মেম্বার');
 document.getElementById('mInfo').innerHTML=
 '<div class="row"><span>'+t('Attendance this month','এই মাসে উপস্থিতি')+'</span><b>18 '+t('days','দিন')+'</b></div>'+
 '<div class="row"><span>'+t('Last payment','শেষ পেমেন্ট')+'</span><b>৳1,500 ✓</b></div>'+
 '<div class="row"><span>'+t('Next fee date','পরের ফি তারিখ')+'</span><b>01 Jan</b></div>'+
 '<div class="row"><span>'+t('Auto reminder','অটো রিমাইন্ডার')+'</span><span class="tag grn">ON</span></div>'}
-function renderSite(){var p=[[t('Monthly','মাসিক'),'৳1,500'],[t('3 Months','৩ মাস'),'৳3,900'],[t('Yearly','বাৎসরিক'),'৳12,000']];
-document.getElementById('plans').innerHTML=p.map(function(x){return '<div class="kpi"><small>'+x[0]+' ('+t('sample','নমুনা')+')</small><b>'+x[1]+'</b></div>'}).join('')}
+function renderSite(){}
 function trial(){var n=document.getElementById('tName').value.trim(),ph=document.getElementById('tPhone').value.trim();
 if(!n||!ph){toast(t('Name + mobile needed','নাম + মোবাইল লাগবে'));return}
 leads.unshift({name:n+' (trial)',phone:ph,stage:1});
