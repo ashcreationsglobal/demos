@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhabarAudit BD — Aggregator Mismatch & Bazar MVP Prototype</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .tab-active { background: #0f172a; color: #ffffff; }
+    .tab-inactive { background: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
+    .tab-inactive:hover { background: #f1f5f9; }
+    pre { white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">KA</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">KhabarAudit BD</h1>
+          <p class="text-xs text-slate-500">Bolt-on MVP Prototype · Illustrative Sample Data</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span> No POS Change Needed
+        </span>
+        <button id="langToggle" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 transition">
+          BN / EN
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button data-tab="audit" class="nav-tab tab-active text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl whitespace-nowrap transition">
+        1. CSV Mismatch Audit
+      </button>
+      <button data-tab="bazar" class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl whitespace-nowrap transition">
+        2. Bazar &amp; Baki
+      </button>
+      <button data-tab="margin" class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl whitespace-nowrap transition">
+        3. Dish Margin Calc
+      </button>
+      <button data-tab="digest" class="nav-tab tab-inactive text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl whitespace-nowrap transition">
+        4. WhatsApp &amp; Core Logic
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+    <!-- TAB 1: CSV MISMATCH AUDITOR -->
+    <section id="tab-audit" class="space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-lg font-bold text-slate-900" data-i18n="auditTitle">Aggregator Settlement Mismatch Auditor</h2>
+            <p class="text-xs sm:text-sm text-slate-600" data-i18n="auditSub">Foodpanda, Foodi, ba Pathao Food er settlement CSV upload korun ba sample data te contract rate change kore leak check korun.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+              <span>Upload CSV</span>
+              <input id="csvUpload" type="file" accept=".csv,text/csv" class="hidden" />
+            </label>
+            <button id="downloadSampleCsv" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition">
+              Sample CSV
+            </button>
+            <button id="resetDemoBtn" class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+              Reset Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Platform filter + Contract Rate Controls -->
+        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Platform Filter</label>
+            <select id="platformFilter" class="w-full text-sm font-medium border border-slate-300 rounded-xl px-3 py-2 bg-white">
+              <option value="all">All Platforms</option>
+              <option value="Foodpanda">Foodpanda</option>
+              <option value="Foodi">Foodi</option>
+              <option value="Pathao Food">Pathao Food</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Foodpanda Contract %</label>
+            <input id="fpRate" type="number" step="0.5" min="5" max="45" value="30" class="w-full text-sm font-semibold border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Foodi / Pathao %</label>
+            <input id="otherRate" type="number" step="0.5" min="5" max="35" value="15" class="w-full text-sm font-semibold border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">VAT on Commission %</label>
+            <input id="vatRate" type="number" step="0.5" min="0" max="25" value="15" class="w-full text-sm font-semibold border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Gross Food Sales</p>
+          <p id="kpiGross" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">৳0</p>
+          <p id="kpiOrders" class="text-[11px] text-slate-500 mt-1">0 orders</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Expected Payout</p>
+          <p id="kpiExpected" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">৳0</p>
+          <p class="text-[11px] text-slate-500 mt-1">After contract % + VAT</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Actual Reported Payout</p>
+          <p id="kpiActual" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">৳0</p>
+          <p class="text-[11px] text-slate-500 mt-1">From CSV statement</p>
+        </div>
+        <div class="bg-rose-50 rounded-2xl border border-rose-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-rose-700">Total Mismatch (Leak)</p>
+          <p id="kpiLeak" class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-1">৳0</p>
+          <p id="kpiFlagged" class="text-[11px] text-rose-600 mt-1">0 flagged orders</p>
+        </div>
+      </div>
+
+      <!-- Orders Audit Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">Order-Level Reconciliation Breakdown</h3>
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+            <input id="onlyFlagged" type="checkbox" class="rounded border-slate-300 text-rose-600" />
+            <span>Show Only Flagged Leaks</span>
+          </label>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Order ID</th>
+                <th class="px-4 py-3">Platform</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Gross</th>
+                <th class="px-4 py-3 text-right">Expected Net</th>
+                <th class="px-4 py-3 text-right">Actual Net</th>
+                <th class="px-4 py-3 text-right">Diff / Leak</th>
+                <th class="px-4 py-3">Detected Reason</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BAZAR & BAKI LEDGER -->
+    <section id="tab-bazar" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <!-- Quick Entry Form -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Daily Bazar &amp; Baki Entry</h2>
+            <p class="text-xs text-slate-500">Manager quick entry (simulated Bangla slip / manual tap).</p>
+          </div>
+
+          <form id="bazarForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Ingredient (Raw Material)</label>
+              <select id="bazarItem" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                <option value="Chicken (Broiler)" data-prev="200">Chicken (Broiler) — Last: ৳200/kg</option>
+                <option value="Soybean Oil" data-prev="185">Soybean Oil — Last: ৳185/L</option>
+                <option value="Beef (Bone-in)" data-prev="750">Beef (Bone-in) — Last: ৳750/kg</option>
+                <option value="Onion (Local)" data-prev="90">Onion (Local) — Last: ৳90/kg</option>
+                <option value="Burger Bun" data-prev="14">Burger Bun — Last: ৳14/pcs</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Qty</label>
+                <input id="bazarQty" type="number" step="0.5" min="1" value="10" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2" required />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Unit Price (৳)</label>
+                <input id="bazarRate" type="number" step="1" min="1" value="230" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2" required />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Supplier</label>
+              <input id="bazarSupplier" type="text" value="Karim Poultry" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Cash Paid Today (৳)</label>
+              <input id="bazarPaid" type="number" step="10" min="0" value="1800" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2" required />
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 flex items-center justify-between text-xs font-semibold">
+              <span class="text-slate-600">Total Bill / Auto Baki:</span>
+              <span id="bazarPreviewCalc" class="text-slate-900">৳2,300 (Baki: ৳500)</span>
+            </div>
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-2.5 rounded-xl transition">
+              Confirm &amp; Save Entry
+            </button>
+          </form>
+        </div>
+
+        <!-- Summary + Ledger List -->
+        <div class="lg:col-span-3 space-y-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-medium text-slate-500">Total Bazar</p>
+              <p id="bazarTotalKpi" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">৳0</p>
+            </div>
+            <div class="bg-amber-50 rounded-2xl border border-amber-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-amber-800">Market Baki Due</p>
+              <p id="bazarBakiKpi" class="text-lg sm:text-xl font-extrabold text-amber-800 mt-1">৳0</p>
+            </div>
+            <div class="bg-rose-50 rounded-2xl border border-rose-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-rose-700">Price Spikes (≥10%)</p>
+              <p id="bazarSpikeKpi" class="text-lg sm:text-xl font-extrabold text-rose-700 mt-1">0</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-100">
+              <h3 class="text-sm font-bold text-slate-900">Recent Bazar Logs &amp; Baki Settlement</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-2.5">Item</th>
+                    <th class="px-4 py-2.5">Supplier</th>
+                    <th class="px-4 py-2.5 text-right">Total</th>
+                    <th class="px-4 py-2.5 text-right">Baki</th>
+                    <th class="px-4 py-2.5">Alert / Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bazarTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DISH MARGIN CALCULATOR -->
+    <section id="tab-margin" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">Counter vs. Foodpanda vs. Foodi/Pathao Margin</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Same menu price rakhle 30% commission + 15% VAT on commission (34.5% effective cut) apnar dish er net profit koto kamaye dey ta live dekhun.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Counter Dish Price (৳)</label>
+            <input id="dishPrice" type="number" value="500" min="50" step="10" class="w-full text-sm font-bold border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Food + Packaging Cost (৳)</label>
+            <input id="dishCost" type="number" value="225" min="10" step="5" class="w-full text-sm font-bold border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">App Discount Funded by You (৳)</label>
+            <input id="dishDiscount" type="number" value="25" min="0" step="5" class="w-full text-sm font-bold border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Break-Even App Price (Foodpanda)</label>
+            <div id="breakEvenPrice" class="w-full text-base font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2">৳763</div>
+          </div>
+        </div>
+
+        <div id="marginCards" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WHATSAPP DIGEST & CORE PARSING LOGIC -->
+    <section id="tab-digest" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <!-- WhatsApp Mock Preview -->
+        <div class="lg:col-span-2 bg-emerald-950 rounded-2xl p-5 text-white shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-emerald-800">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-emerald-500 text-emerald-950 font-bold text-xs flex items-center justify-center">WA</div>
+                <div>
+                  <p class="text-sm font-bold leading-tight">KhabarAudit Nightly Bot</p>
+                  <p class="text-[11px] text-emerald-300">Auto-sent daily at 11:30 PM BST</p>
+                </div>
+              </div>
+              <button id="copyDigestBtn" class="text-[11px] font-semibold bg-emerald-800 hover:bg-emerald-700 px-2.5 py-1 rounded-lg transition">Copy</button>
+            </div>
+            <div id="whatsappPreview" class="mt-4 bg-emerald-900/70 border border-emerald-700 rounded-2xl rounded-tl-sm p-4 text-xs sm:text-sm leading-relaxed space-y-1 font-medium text-emerald-50 whitespace-pre-line"></div>
+          </div>
+          <p class="text-[11px] text-emerald-300/80 mt-4">Live synced from Tabs 1 &amp; 2 — owner never has to log in to check daily leaks.</p>
+        </div>
+
+        <!-- Core Parsing Logic Code Block -->
+        <div class="lg:col-span-3 bg-slate-900 text-slate-100 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">Core CSV Mismatch Audit Logic (Node.js / Browser JS)</h3>
+              <p class="text-[11px] text-slate-400">Copy straight into your Next.js API route or Supabase Edge Function.</p>
+            </div>
+            <button id="copyLogicBtn" class="text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg transition">Copy Code</button>
+          </div>
+          <pre id="logicCodeBlock" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-[11px] sm:text-xs text-emerald-300 overflow-x-auto leading-relaxed">function auditOrderRow(row, config) {
+  const gross = Number(row.gross_sale || 0);
+  const actualNet = Number(row.actual_payout || 0);
+  const approvedDiscount = Number(row.approved_discount || 0);
+  const contractPct = row.platform === 'Foodpanda'
+    ? config.foodpandaRate : config.otherRate;
+
+  // 1. Cancelled order rule (e.g., platform covers 40% food cost)
+  if (row.status === 'Cancelled') {
+    const expectedRecovery = Math.round(gross * 0.40);
+    const diff = expectedRecovery - actualNet;
+    return {
+      expectedNet: expectedRecovery,
+      diff,
+      flagged: diff > 2,
+      reason: diff > 2 ? 'CANCEL_RECOVERY_SHORT' : 'OK'
+    };
+  }
+
+  // 2. Standard completed order formula (incl. VAT on commission)
+  const expectedComm = gross * (contractPct / 100);
+  const expectedVatOnComm = expectedComm * (config.vatRate / 100);
+  const expectedNet = Math.round(
+    gross - expectedComm - expectedVatOnComm - approvedDiscount
+  );
+  const diff = expectedNet - actualNet;
+
+  // 3. Classify anomaly reason
+  const reasons = [];
+  if (Number(row.commission_charged) > expectedComm + 2) reasons.push('COMM_OVERCHARGE');
+  if (Number(row.vat_charged) > expectedVatOnComm + 1) reasons.push('VAT_MISMATCH');
+  if (Number(row.extra_fee || 0) > 0) reasons.push('HIDDEN_FEE');
+  if (diff > 2 && reasons.length === 0) reasons.push('PAYOUT_SHORTFALL');
+
+  return {
+    expectedNet,
+    diff,
+    flagged: diff > 2 || reasons.length > 0,
+    reason: reasons.length ? reasons.join(', ') : 'OK'
+  };
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const INITIAL_ORDERS = [
+      { id: 'FP-88210', platform: 'Foodpanda', status: 'Completed', gross: 1000, commission_charged: 300, vat_charged: 45, approved_discount: 0, extra_fee: 0, actual_payout: 655 },
+      { id: 'FP-88244', platform: 'Foodpanda', status: 'Completed', gross: 800, commission_charged: 280, vat_charged: 42, approved_discount: 0, extra_fee: 0, actual_payout: 478 },
+      { id: 'FP-88291', platform: 'Foodpanda', status: 'Completed', gross: 1200, commission_charged: 360, vat_charged: 54, approved_discount: 60, extra_fee: 48, actual_payout: 678 },
+      { id: 'FP-88305', platform: 'Foodpanda', status: 'Cancelled', gross: 650, commission_charged: 0, vat_charged: 0, approved_discount: 0, extra_fee: 0, actual_payout: 110 },
+      { id: 'FD-10912', platform: 'Foodi', status: 'Completed', gross: 900, commission_charged: 135, vat_charged: 20, approved_discount: 0, extra_fee: 0, actual_payout: 745 },
+      { id: 'FD-10938', platform: 'Foodi', status: 'Completed', gross: 750, commission_charged: 150, vat_charged: 23, approved_discount: 0, extra_fee: 0, actual_payout: 577 },
+      { id: 'PF-55401', platform: 'Pathao Food', status: 'Completed', gross: 1100, commission_charged: 165, vat_charged: 25, approved_discount: 50, extra_fee: 0, actual_payout: 860 },
+      { id: 'PF-55422', platform: 'Pathao Food', status: 'Completed', gross: 600, commission_charged: 90, vat_charged: 14, approved_discount: 0, extra_fee: 35, actual_payout: 461 }
+    ];
+
+    const INITIAL_BAZAR = [
+      { id: 1, item: 'Chicken (Broiler)', qty: 15, rate: 225, prevRate: 200, supplier: 'Karim Poultry', total: 3375, paid: 2875, baki: 500 },
+      { id: 2, item: 'Soybean Oil', qty: 10, rate: 185, prevRate: 185, supplier: 'Bismillah Grocery', total: 1850, paid: 1850, baki: 0 },
+      { id: 3, item: 'Onion (Local)', qty: 12, rate: 105, prevRate: 90, supplier: 'Karim Poultry', total: 1260, paid: 860, baki: 400 }
+    ];
+
+    let state = {
+      lang: 'bn',
+      orders: JSON.parse(JSON.stringify(INITIAL_ORDERS)),
+      bazar: JSON.parse(JSON.stringify(INITIAL_BAZAR)),
+      fpRate: 30,
+      otherRate: 15,
+      vatRate: 15,
+      platformFilter: 'all',
+      onlyFlagged: false
+    };
+
+    const fmt = (n) => '৳' + Math.round(n).toLocaleString('en-IN');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(okMsg);
+    }
+
+    function auditOrderRow(row) {
+      const gross = Number(row.gross || 0);
+      const actualNet = Number(row.actual_payout || 0);
+      const approvedDiscount = Number(row.approved_discount || 0);
+      const contractPct = row.platform === 'Foodpanda' ? state.fpRate : state.otherRate;
+
+      if (row.status === 'Cancelled') {
+        const expectedNet = Math.round(gross * 0.40);
+        const diff = expectedNet - actualNet;
+        return {
+          expectedNet,
+          diff,
+          flagged: diff > 2,
+          reason: diff > 2 ? 'CANCEL_RECOVERY_SHORT' : 'OK'
+        };
+      }
+
+      const expectedComm = gross * (contractPct / 100);
+      const expectedVat = expectedComm * (state.vatRate / 100);
+      const expectedNet = Math.round(gross - expectedComm - expectedVat - approvedDiscount);
+      const diff = expectedNet - actualNet;
+
+      const reasons = [];
+      if (Number(row.commission_charged || 0) > expectedComm + 2) reasons.push('COMM_OVERCHARGE');
+      if (Number(row.vat_charged || 0) > expectedVat + 1) reasons.push('VAT_MISMATCH');
+      if (Number(row.extra_fee || 0) > 0) reasons.push('HIDDEN_FEE');
+      if (diff > 2 && reasons.length === 0) reasons.push('PAYOUT_SHORTFALL');
+
+      return {
+        expectedNet,
+        diff,
+        flagged: diff > 2 || reasons.length > 0,
+        reason: reasons.length ? reasons.join(', ') : 'OK'
+      };
+    }
+
+    function renderAudit() {
+      const filtered = state.orders.filter(o => state.platformFilter === 'all' || o.platform === state.platformFilter);
+      let grossSum = 0, expectedSum = 0, actualSum = 0, leakSum = 0, flaggedCount = 0;
+
+      const rowsHtml = [];
+      filtered.forEach(o => {
+        const res = auditOrderRow(o);
+        grossSum += o.gross;
+        expectedSum += res.expectedNet;
+        actualSum += o.actual_payout;
+        if (res.diff > 0) leakSum += res.diff;
+        if (res.flagged) flaggedCount++;
+        if (state.onlyFlagged && !res.flagged) return;
+
+        const badgeClass = res.flagged
+          ? 'bg-rose-50 text-rose-700 border border-rose-200'
+          : 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+        const diffClass = res.diff > 2 ? 'text-rose-700 font-bold' : 'text-emerald-700 font-medium';
+
+        rowsHtml.push(`
+          <tr class="${res.flagged ? 'bg-rose-50/30' : 'hover:bg-slate-50'}">
+            <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${o.id}</td>
+            <td class="px-4 py-3 text-slate-700 whitespace-nowrap">${o.platform}</td>
+            <td class="px-4 py-3 text-xs whitespace-nowrap">${o.status}</td>
+            <td class="px-4 py-3 text-right font-medium">${fmt(o.gross)}</td>
+            <td class="px-4 py-3 text-right text-emerald-700 font-semibold">${fmt(res.expectedNet)}</td>
+            <td class="px-4 py-3 text-right font-semibold">${fmt(o.actual_payout)}</td>
+            <td class="px-4 py-3 text-right ${diffClass}">${res.diff > 0 ? '-' + fmt(res.diff) : fmt(0)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${badgeClass}">${res.reason}</span>
+            </td>
+          </tr>
+        `);
+      });
+
+      document.getElementById('kpiGross').textContent = fmt(grossSum);
+      document.getElementById('kpiOrders').textContent = `${filtered.length} orders audited`;
+      document.getElementById('kpiExpected').textContent = fmt(expectedSum);
+      document.getElementById('kpiActual').textContent = fmt(actualSum);
+      document.getElementById('kpiLeak').textContent = fmt(leakSum);
+      document.getElementById('kpiFlagged').textContent = `${flaggedCount} flagged orders`;
+
+      document.getElementById('auditTableBody').innerHTML = rowsHtml.length
+        ? rowsHtml.join('')
+        : `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400 text-sm">Kono matching order pawa jayni.</td></tr>`;
+
+      renderDigest(leakSum, flaggedCount, grossSum);
+    }
+
+    function renderBazar() {
+      let total = 0, baki = 0, spikes = 0;
+      const rows = state.bazar.map(entry => {
+        total += entry.total;
+        baki += entry.baki;
+        const pct = entry.prevRate > 0 ? ((entry.rate - entry.prevRate) / entry.prevRate) * 100 : 0;
+        const isSpike = pct >= 10;
+        if (isSpike) spikes++;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3">
+              <div class="font-semibold text-slate-900">${entry.item}</div>
+              <div class="text-[11px] text-slate-500">${entry.qty} × ${fmt(entry.rate)}</div>
+            </td>
+            <td class="px-4 py-3 text-slate-700">${entry.supplier}</td>
+            <td class="px-4 py-3 text-right font-semibold">${fmt(entry.total)}</td>
+            <td class="px-4 py-3 text-right font-bold ${entry.baki > 0 ? 'text-amber-700' : 'text-emerald-700'}">${fmt(entry.baki)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                ${isSpike ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">+${pct.toFixed(0)}% spike</span>` : `<span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">Normal</span>`}
+                ${entry.baki > 0 ? `<button data-pay="${entry.id}" class="pay-baki-btn text-[11px] font-semibold bg-slate-900 hover:bg-slate-700 text-white px-2.5 py-1 rounded-lg">Pay Baki</button>` : `<span class="text-[11px] text-slate-400">Paid</span>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      document.getElementById('bazarTotalKpi').textContent = fmt(total);
+      document.getElementById('bazarBakiKpi').textContent = fmt(baki);
+      document.getElementById('bazarSpikeKpi').textContent = spikes;
+      document.getElementById('bazarTableBody').innerHTML = rows.join('');
+
+      document.querySelectorAll('.pay-baki-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.pay);
+          const item = state.bazar.find(x => x.id === id);
+          if (item && item.baki > 0) {
+            item.paid = item.total;
+            item.baki = 0;
+            renderBazar();
+            renderAudit();
+            showToast(`${item.supplier} er baki paid mark kora hoyeche.`);
+          }
+        });
+      });
+    }
+
+    function renderMargins() {
+      const price = Number(document.getElementById('dishPrice').value || 0);
+      const cost = Number(document.getElementById('dishCost').value || 0);
+      const discount = Number(document.getElementById('dishDiscount').value || 0);
+      const fpEff = (state.fpRate * (1 + state.vatRate / 100)) / 100;
+      const otherEff = (state.otherRate * (1 + state.vatRate / 100)) / 100;
+
+      const breakEven = fpEff < 0.99 ? Math.round((price + discount) / (1 - fpEff)) : price;
+      document.getElementById('breakEvenPrice').textContent = fmt(breakEven);
+
+      const channels = [
+        { name: 'Direct Counter / QR', cutPct: 0, netKeep: price, profit: price - cost, color: 'emerald' },
+        { name: `Foodi / Pathao (${(otherEff * 100).toFixed(1)}% eff.)`, cutPct: otherEff * 100, netKeep: price - discount - price * otherEff, profit: price - discount - price * otherEff - cost, color: 'amber' },
+        { name: `Foodpanda (${(fpEff * 100).toFixed(1)}% eff.)`, cutPct: fpEff * 100, netKeep: price - discount - price * fpEff, profit: price - discount - price * fpEff - cost, color: 'rose' }
+      ];
+
+      document.getElementById('marginCards').innerHTML = channels.map(c => {
+        const marginPct = price > 0 ? (c.profit / price) * 100 : 0;
+        const borderCls = c.profit < 50 ? 'border-rose-300 bg-rose-50/60' : (c.color === 'emerald' ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-200 bg-amber-50/40');
+        return `
+          <div class="rounded-2xl border ${borderCls} p-4 space-y-2">
+            <h3 class="text-sm font-bold text-slate-900">${c.name}</h3>
+            <div class="flex justify-between text-xs text-slate-600"><span>Net Payout:</span><span class="font-semibold text-slate-900">${fmt(c.netKeep)}</span></div>
+            <div class="flex justify-between text-xs text-slate-600"><span>Food + Pack Cost:</span><span class="font-semibold text-slate-900">-${fmt(cost)}</span></div>
+            <div class="pt-2 border-t border-slate-200/70 flex justify-between items-baseline">
+              <span class="text-xs font-semibold text-slate-700">Profit / Dish</span>
+              <span class="text-lg font-extrabold ${c.profit <= 0 ? 'text-rose-700' : 'text-slate-900'}">${fmt(c.profit)} (${marginPct.toFixed(1)}%)</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDigest(leakSum, flaggedCount, grossSum) {
+      const totalBazar = state.bazar.reduce((s, x) => s + x.total, 0);
+      const totalBaki = state.bazar.reduce((s, x) => s + x.baki, 0);
+      const spikeItems = state.bazar.filter(x => x.prevRate > 0 && ((x.rate - x.prevRate) / x.prevRate) >= 0.10);
+
+      const spikeText = spikeItems.length
+        ? spikeItems.map(x => `• ${x.item}: ৳${x.prevRate} → ৳${x.rate} (+${Math.round(((x.rate - x.prevRate) / x.prevRate) * 100)}%)`).join('\n')
+        : '• Kono price spike nei';
+
+      const msg = `Assalamu Alaikum! Aajker Nightly Digest (11:30 PM)\n\n📊 Online Gross Audited: ${fmt(grossSum)}\n🚨 Aggregator Leak Found: ${fmt(leakSum)} (${flaggedCount} flagged orders)\n🛒 Aajker Bazar Cost: ${fmt(totalBazar)}\n📒 Market Baki Due: ${fmt(totalBaki)}\n\n🔥 Price Spike Alerts:\n${spikeText}\n\nNext Action: Flagged Foodpanda/Foodi orders e dispute ticket open korun.`;
+      document.getElementById('whatsappPreview').textContent = msg;
+    }
+
+    function updateBazarPreview() {
+      const qty = Number(document.getElementById('bazarQty').value || 0);
+      const rate = Number(document.getElementById('bazarRate').value || 0);
+      const paid = Number(document.getElementById('bazarPaid').value || 0);
+      const total = qty * rate;
+      const baki = Math.max(0, total - paid);
+      document.getElementById('bazarPreviewCalc').textContent = `${fmt(total)} (Baki: ${fmt(baki)})`;
+    }
+
+    // Parse CSV uploaded by user
+    document.getElementById('csvUpload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const lines = reader.result.trim().split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) throw new Error('Empty CSV');
+          const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+          const parsed = lines.slice(1).map(line => {
+            const vals = line.split(',').map(v => v.trim());
+            const obj = {};
+            headers.forEach((h, i) => obj[h] = vals[i]);
+            return {
+              id: obj.id || obj.order_id || 'ORD-' + Math.floor(Math.random() * 9999),
+              platform: obj.platform || 'Foodpanda',
+              status: obj.status || 'Completed',
+              gross: Number(obj.gross || obj.gross_sale || 0),
+              commission_charged: Number(obj.commission_charged || obj.commission || 0),
+              vat_charged: Number(obj.vat_charged || obj.vat || 0),
+              approved_discount: Number(obj.approved_discount || obj.discount || 0),
+              extra_fee: Number(obj.extra_fee || 0),
+              actual_payout: Number(obj.actual_payout || obj.payout || 0)
+            };
+          });
+          state.orders = parsed;
+          renderAudit();
+          showToast(`${parsed.length} ta order CSV theke audit kora hoyeche!`);
+        } catch (err) {
+          showToast('CSV format check korun (Sample CSV download kore dekhen).');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('downloadSampleCsv').addEventListener('click', () => {
+      const header = 'id,platform,status,gross,commission_charged,vat_charged,approved_discount,extra_fee,actual_payout\n';
+      const rows = INITIAL_ORDERS.map(o => `${o.id},${o.platform},${o.status},${o.gross},${o.commission_charged},${o.vat_charged},${o.approved_discount},${o.extra_fee},${o.actual_payout}`).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sample_bd_aggregator_settlement.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Sample CSV download shuru hoyeche.');
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state.orders = JSON.parse(JSON.stringify(INITIAL_ORDERS));
+      state.fpRate = 30;
+      state.otherRate = 15;
+      state.vatRate = 15;
+      document.getElementById('fpRate').value = 30;
+      document.getElementById('otherRate').value = 15;
+      document.getElementById('vatRate').value = 15;
+      document.getElementById('platformFilter').value = 'all';
+      state.platformFilter = 'all';
+      renderAudit();
+      renderMargins();
+      showToast('Demo data reset kora hoyeche.');
+    });
+
+    ['fpRate', 'otherRate', 'vatRate'].forEach(id => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state[id] = Number(e.target.value || 0);
+        renderAudit();
+        renderMargins();
+      });
+    });
+
+    document.getElementById('platformFilter').addEventListener('change', (e) => {
+      state.platformFilter = e.target.value;
+      renderAudit();
+    });
+
+    document.getElementById('onlyFlagged').addEventListener('change', (e) => {
+      state.onlyFlagged = e.target.checked;
+      renderAudit();
+    });
+
+    ['bazarQty', 'bazarRate', 'bazarPaid'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateBazarPreview);
+    });
+
+    document.getElementById('bazarItem').addEventListener('change', (e) => {
+      const prev = Number(e.target.selectedOptions[0].dataset.prev || 0);
+      document.getElementById('bazarRate').value = prev;
+      updateBazarPreview();
+    });
+
+    document.getElementById('bazarForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sel = document.getElementById('bazarItem');
+      const item = sel.value;
+      const prevRate = Number(sel.selectedOptions[0].dataset.prev || 0);
+      const qty = Number(document.getElementById('bazarQty').value || 0);
+      const rate = Number(document.getElementById('bazarRate').value || 0);
+      const paid = Number(document.getElementById('bazarPaid').value || 0);
+      const supplier = document.getElementById('bazarSupplier').value.trim() || 'Local Market';
+      const total = qty * rate;
+      const baki = Math.max(0, total - paid);
+
+      state.bazar.unshift({ id: Date.now(), item, qty, rate, prevRate, supplier, total, paid, baki });
+      renderBazar();
+      renderAudit();
+      showToast(`${item} saved! (${baki > 0 ? 'Baki ' + fmt(baki) : 'Full Paid'})`);
+    });
+
+    ['dishPrice', 'dishCost', 'dishDiscount'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderMargins);
+    });
+
+    document.getElementById('copyDigestBtn').addEventListener('click', () => {
+      copyText(document.getElementById('whatsappPreview').textContent, 'WhatsApp digest copied!');
+    });
+
+    document.getElementById('copyLogicBtn').addEventListener('click', () => {
+      copyText(document.getElementById('logicCodeBlock').textContent, 'Core parsing logic copied!');
+    });
+
+    // Tab switching
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.nav-tab').forEach(b => {
+          b.classList.toggle('tab-active', b === btn);
+          b.classList.toggle('tab-inactive', b !== btn);
+        });
+        ['audit', 'bazar', 'margin', 'digest'].forEach(id => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    // Simple BN/EN subtitle toggle
+    document.getElementById('langToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'bn' ? 'en' : 'bn';
+      const sub = document.querySelector('[data-i18n="auditSub"]');
+      sub.textContent = state.lang === 'bn'
+        ? 'Foodpanda, Foodi, ba Pathao Food er settlement CSV upload korun ba sample data te contract rate change kore leak check korun.'
+        : 'Upload a Foodpanda, Foodi, or Pathao Food settlement CSV or tweak contract rates below to detect payout leaks instantly.';
+      showToast(state.lang === 'bn' ? 'Language: Banglish' : 'Language: English');
+    });
+
+    // Init
+    updateBazarPreview();
+    renderBazar();
+    renderMargins();
+    renderAudit();
+  </script>
+</body>
+</html>
