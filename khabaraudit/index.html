@@ -1,302 +1,553 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KhabarAudit — Restaurant accounts, made simple</title>
-<meta name="description" content="Foodpanda and Foodi payout leaks, daily market shopping and supplier credit — all in one place. No need to change your POS.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Check aggregator payouts, daily market shopping and credit, dish profit, and a nightly summary. Sample-data demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6f1e7;--ink:#1d2b23;--green:#14532d;--green2:#1b6b3a;--mustard:#d97706;--red:#b42318;--line:#ddd0b8;--card:#fffdf7;--muted:#6b6a5e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.55}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(20,83,45,.045) 31px 32px)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px;flex-wrap:wrap}
-.brand{display:flex;gap:12px;align-items:center}.stamp{width:46px;height:46px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;color:var(--green);transform:rotate(-6deg);background:#fff8}
-.brand b{font-family:Fraunces,serif;font-size:24px;letter-spacing:-.02em}.brand small{display:block;color:var(--muted);margin-top:-4px}
-.lang{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer}
-.lang:hover{background:var(--ink);color:var(--paper)}
-.hero{padding:34px 0 10px;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:end}
-.kicker{color:var(--mustard);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0}
-h1{font-family:Fraunces,serif;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.025em;margin:10px 0 14px}
-h1 em{color:var(--green);font-style:normal;border-bottom:5px solid #f2c14e}
-.lede{font-size:18px;color:#3f4a42;max-width:34em;margin:0}
-.note{background:#fff3c4;border:1px solid #ecd27a;padding:16px 18px;transform:rotate(1.2deg);box-shadow:0 10px 24px rgba(60,45,10,.12);font-size:15px}
-.note b{color:var(--red)}
-nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0;border-bottom:2px solid var(--ink)}
-nav.tabs button{font:inherit;font-weight:600;background:transparent;border:1.5px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:10px 18px;cursor:pointer;color:var(--muted)}
-nav.tabs button.on{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:0 -3px 0 var(--mustard) inset}
-section.panel{display:none;background:var(--card);border:1.5px solid var(--ink);border-top:none;border-radius:0 0 18px 18px;padding:26px;margin-bottom:26px;animation:rise .45s ease both}
-section.panel.on{display:block}
-@keyframes rise{from{transform:translateY(6px)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){section.panel{animation-duration:.01s}html{scroll-behavior:auto}}
-h2{font-family:Fraunces,serif;font-size:30px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--muted);margin:0 0 20px;max-width:42em}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
-.stat small{color:var(--muted);display:block}.stat b{font-family:"IBM Plex Mono",monospace;font-size:26px}
-.stat.bad b{color:var(--red)}.stat.good b{color:var(--green2)}
-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
-th{text-align:left;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
-td{border-bottom:1px dashed var(--line);padding:10px 6px;font-family:"IBM Plex Mono",monospace;font-size:14px}
-td:first-child{font-family:inherit}
-.flag{color:var(--red);font-weight:700}.ok{color:var(--green2);font-weight:600}
-form{display:grid;grid-template-columns:1.4fr .7fr .7fr auto;gap:10px;margin-bottom:18px}
-input{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%}
-input:focus{outline:2px solid var(--mustard);border-color:transparent}
-.btn{font:inherit;font-weight:700;background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px 20px;cursor:pointer}
-.btn:hover{background:var(--green2)}
-ul.ledger{list-style:none;margin:0;padding:0}
-ul.ledger li{display:flex;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px dashed var(--line)}
-ul.ledger .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
-.baki{color:var(--mustard);font-weight:700}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-label.f{display:block;margin-bottom:14px;font-weight:600}label.f input{margin-top:5px}
-.result{background:var(--green);color:#eef7ee;border-radius:16px;padding:22px}
-.result b.big{font-family:Fraunces,serif;font-size:44px;display:block;line-height:1.1}
-.result .row{display:flex;justify-content:space-between;border-bottom:1px dashed #ffffff44;padding:8px 0;font-family:"IBM Plex Mono",monospace;font-size:14px}
-.phone{max-width:380px;margin:0 auto;background:#0b141a;border-radius:34px;padding:14px;box-shadow:0 24px 50px rgba(20,30,20,.28)}
-.screen{background:#ece5dd;border-radius:24px;padding:18px 14px 22px;min-height:420px}
-.wa-head{display:flex;gap:10px;align-items:center;border-bottom:1px solid #d8cfc2;padding-bottom:12px;margin-bottom:14px}
-.wa-head .av{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
-.bubble{background:#dcf8c6;border-radius:4px 14px 14px 14px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.15);font-size:15px}
-.bubble .t{display:block;text-align:right;color:#667781;font-size:12px;margin-top:6px}
-footer{padding:8px 0 44px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.sample{display:inline-block;background:#fff3c4;border:1px dashed var(--mustard);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;color:#92400e}
-
-/* polish pass: hover / focus / press, gentle motion */
-:root{--ease:cubic-bezier(.22,.61,.36,1);--shadow:0 1px 2px rgba(29,43,35,.06),0 12px 32px -12px rgba(29,43,35,.18)}
-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:#f2c14e;color:var(--ink)}
-button,label.btn,input{-webkit-tap-highlight-color:transparent}
-button:focus-visible,label.btn:focus-within,input:focus-visible{outline:3px solid rgba(217,119,6,.55);outline-offset:2px}
-.lang{transition:background .25s var(--ease),color .25s var(--ease),transform .18s var(--ease),box-shadow .25s var(--ease)}
-.lang:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-.lang:active,.btn:active,nav.tabs button:active{transform:translateY(1px) scale(.985)}
-.brand .stamp{transition:transform .45s var(--ease)}
-.brand:hover .stamp{transform:rotate(3deg) scale(1.05)}
-.note{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.note:hover{transform:rotate(0deg) translateY(-2px);box-shadow:0 16px 34px rgba(60,45,10,.16)}
-nav.tabs button{transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .18s var(--ease),box-shadow .25s var(--ease)}
-nav.tabs button:hover{color:var(--ink);background:#fff8ec;border-color:#c9b98f;transform:translateY(-2px)}
-nav.tabs button.on:hover{background:var(--card);transform:none}
-section.panel{box-shadow:var(--shadow)}
-.stat{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
-.stat:hover{transform:translateY(-3px);border-color:#c9b98f;box-shadow:var(--shadow)}
-.btn{transition:background .25s var(--ease),color .25s var(--ease),transform .18s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease);box-shadow:0 6px 16px -8px rgba(20,83,45,.55)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(20,83,45,.6)}
-label.btn:hover{background:#eef6ee!important}
-input{transition:border-color .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
-input:hover{border-color:#c9b98f}
-input:focus{outline:none;border-color:var(--mustard);box-shadow:0 0 0 3px rgba(217,119,6,.22);background:#fffef9}
-tbody tr{transition:background .2s var(--ease)}
-tbody tr:hover{background:#fbf4df}
-ul.ledger li{transition:background .2s var(--ease),padding-left .25s var(--ease);border-radius:8px}
-ul.ledger li:hover{background:#fbf4df;padding-left:10px}
-.result{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.result:hover{transform:translateY(-3px);box-shadow:0 18px 36px -14px rgba(20,83,45,.55)}
-.phone{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.phone:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 32px 60px rgba(20,30,20,.32)}
-.bubble{transition:transform .3s var(--ease)}
-.bubble:hover{transform:translateY(-2px)}
-.sample{transition:background .25s var(--ease),transform .25s var(--ease)}
-.sample:hover{background:#ffe9a8;transform:translateY(-1px)}
-@media(hover:none){
- .btn:active,.lang:active,nav.tabs button:active{background:var(--green2);color:#fff}
- nav.tabs button{min-height:48px}.btn,.lang{min-height:46px}input{min-height:48px;font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){
- section.panel{animation:rise 1.2s ease both}
- .lang,.btn,nav.tabs button,.stat,.note,.result,.phone,.bubble{transition-duration:.6s}
- .lang:hover,.btn:hover,.stat:hover,.result:hover,.phone:hover{transform:none}
-}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.calc{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}.btn{grid-column:1/-1}section.panel{padding:18px}td{font-size:12.5px}}
-
-@media(max-width:820px){
- header{flex-wrap:nowrap}.brand b{font-size:21px}.brand small{font-size:13px}.lang{flex:none}
- .hero{padding-top:22px;gap:20px}
- nav.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:none;margin-top:26px}
- nav.tabs button{border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;text-align:left}
- nav.tabs button.on{border-color:var(--ink);box-shadow:0 -3px 0 var(--mustard) inset}
- section.panel{border-top:1.5px solid var(--ink);border-radius:16px;margin-top:12px}
- h2{font-size:25px}
-}
-</style></head><body><div class="wrap">
+:root{--paper:#f6f1e5;--card:#fffdf7;--ink:#1d2a22;--muted:#68766c;--green:#14532d;--green2:#1b6b3a;--mint:#e3efe2;--amber:#b45309;--amberbg:#fdf3e0;--red:#b42318;--redbg:#fdecea;--line:#e2d9c6;--shadow:0 1px 2px rgba(60,45,10,.06),0 10px 28px -18px rgba(60,45,10,.35);--ease:cubic-bezier(.22,.9,.28,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 420px at 85% -120px,rgba(201,154,44,.18),transparent 60%),repeating-linear-gradient(0deg,transparent 0 31px,rgba(20,83,45,.045) 31px 32px),var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.bn{font-family:"Noto Sans Bengali",Inter,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 56px}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(27,107,58,.45);outline-offset:2px;border-radius:8px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.stamp{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--green);color:var(--green);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:17px;transform:rotate(-7deg);background:rgba(255,253,247,.7);transition:transform .45s var(--ease)}
+header:hover .stamp{transform:rotate(3deg) scale(1.05)}
+.brand h1{margin:0;font-family:Fraunces,"Noto Serif Bengali",serif;font-size:27px;line-height:1.05}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.head-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12.5px;font-weight:700;color:var(--amber);background:var(--amberbg);border:1px solid #eed9ae;border-radius:999px;padding:7px 13px}
+.langbtn{background:var(--card);border:1.5px solid var(--green);color:var(--green);font-weight:800;border-radius:999px;padding:8px 18px;transition:all .25s var(--ease)}
+.langbtn:hover{background:var(--green);color:#fff;transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(20,83,45,.7)}
+.langbtn:active{transform:scale(.96)}
+.hero{margin:26px 0 6px;display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.hero h2{font-family:Fraunces,"Noto Serif Bengali",serif;font-size:clamp(30px,4.6vw,46px);line-height:1.08;margin:0;max-width:640px}
+.hero h2 em{color:var(--green2)}
+.hero p{color:var(--muted);max-width:540px;margin:10px 0 0;font-size:15px;line-height:1.55}
+.note{margin-left:auto;background:#fbeec3;border:1px solid #ecd88f;border-radius:4px 4px 14px 4px;padding:13px 16px;max-width:270px;font-size:13.5px;line-height:1.5;transform:rotate(1.6deg);box-shadow:0 12px 20px -14px rgba(120,90,0,.55);transition:transform .4s var(--ease)}
+.note:hover{transform:rotate(0) translateY(-3px)}.note b{display:block;margin-bottom:2px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 18px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;transition:all .25s var(--ease)}
+.tab:hover{transform:translateY(-2px);border-color:var(--green2);box-shadow:0 10px 16px -12px rgba(20,83,45,.6)}
+.tab:active{transform:scale(.96)}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 12px 20px -12px rgba(20,83,45,.8)}
+.panel{display:none}.panel.on{display:block;animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.on{animation-duration:1.2s}*{transition-duration:.6s!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.card h3{margin:0;font-family:Fraunces,"Noto Serif Bengali",serif;font-size:21px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:6px 0 0;max-width:660px}
+.rowhead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.actions{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{border-radius:12px;padding:11px 18px;font-weight:800;font-size:14px;border:1.5px solid transparent;transition:all .25s var(--ease);display:inline-block;text-align:center}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--green2);color:#fff;box-shadow:0 12px 20px -12px rgba(27,107,58,.9);cursor:pointer}
+.btn.primary:hover{background:var(--green)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--green2);color:var(--green)}
+.btn.quiet{background:transparent;color:var(--muted)}
+.btn.quiet:hover{color:var(--red);background:var(--redbg)}
+.controls{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px;margin-top:20px;border-top:1.5px dashed var(--line);padding-top:18px}
+label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+body.bn label{letter-spacing:0;text-transform:none;font-size:13px}
+label.btn{text-transform:none;letter-spacing:0;margin:0}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:600;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover{border-color:#c9b98f}
+input:focus,select:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 4px rgba(27,107,58,.14)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 19px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 18px 26px -18px rgba(60,45,10,.5)}
+.kpi .k{font-size:12px;font-weight:700;color:var(--muted)}
+.kpi .v{font-size:29px;font-weight:800;margin-top:5px;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:3px}
+.kpi.good .v{color:var(--green2)}
+.kpi.bad{background:var(--redbg);border-color:#f3c6c0}.kpi.bad .v,.kpi.bad .s{color:var(--red)}
+.kpi.warn{background:var(--amberbg);border-color:#eed9ae}.kpi.warn .v{color:var(--amber)}
+.tablecard{margin-top:16px;padding:0;overflow:hidden}
+.tablehead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:17px 22px;border-bottom:1px solid var(--line)}
+.tablehead h3{font-size:17px}
+.flagtoggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;transition:all .25s var(--ease);user-select:none;text-transform:none;letter-spacing:0}
+.flagtoggle:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px)}
+.flagtoggle input{width:17px;height:17px;accent-color:var(--red);cursor:pointer}
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:840px}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 16px;background:#faf5e9;border-bottom:1px solid var(--line);white-space:nowrap}
+body.bn th{letter-spacing:0;text-transform:none;font-size:12.5px}
+td{padding:13px 16px;border-bottom:1px solid #efe8d6;white-space:nowrap;vertical-align:middle}
+tbody tr{transition:background .2s}tbody tr:hover{background:#fbf7ec}
+tr.flagged{background:rgba(253,236,234,.55)}tr.flagged:hover{background:rgba(253,236,234,.95)}
+.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}
+.strong{font-weight:800}.green{color:var(--green2);font-weight:800}.red{color:var(--red);font-weight:800}.amber{color:var(--amber);font-weight:800}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid;margin:1px 2px 1px 0}
+.badge.ok{color:var(--green);background:var(--mint);border-color:#bcd6bc}
+.badge.bad{color:var(--red);background:#fff;border-color:#f0b8b1}
+.badge.warn{color:var(--amber);background:#fff;border-color:#eed9ae}
+.empty{text-align:center;color:var(--muted);padding:34px 16px!important}
+.grid2{display:grid;grid-template-columns:2fr 3fr;gap:16px;align-items:start}
+form .field{margin-bottom:13px}.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{background:#faf5e9;border:1.5px dashed var(--line);border-radius:12px;padding:13px 15px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;margin:4px 0 14px}
+.wfull{width:100%}.kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.paybtn{background:var(--ink);color:#fff;border:none;border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:800;transition:all .25s var(--ease)}
+.paybtn:hover{background:var(--green2);transform:translateY(-2px)}.paybtn:active{transform:scale(.95)}
+.receipt{border:1.5px dashed #c9b98f;border-radius:14px;padding:14px;background:#faf5e9;margin-bottom:14px;transition:border-color .25s,background .25s}
+.receipt:hover{border-color:var(--green2);background:#f4f9f1}
+.receipt img{max-width:100%;max-height:220px;border-radius:10px;display:none;margin-top:10px;box-shadow:var(--shadow)}
+.receipt img.show{display:block}
+.ocrstatus{font-size:13px;font-weight:700;color:var(--muted);margin-top:9px;line-height:1.5}
+.ocrtext{display:none;white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:9px;max-height:130px;overflow:auto}
+.ocrtext.show{display:block}
+.paidtxt{color:var(--muted);font-size:12.5px;font-weight:700}
+.small{font-size:12px;color:var(--muted);margin-top:2px}
+.margincontrols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.breakeven{background:#eef2e4;border:1.5px solid #cfdcb4;border-radius:12px;padding:10px 13px;font-size:19px;font-weight:800;color:var(--green)}
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.channel{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:#fff;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.channel:hover{transform:translateY(-4px);box-shadow:0 18px 26px -18px rgba(60,45,10,.5)}
+.channel h4{margin:0 0 12px;font-size:14.5px}
+.channel .line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:4px 0}
+.channel .line b{color:var(--ink)}
+.channel .profit{border-top:1.5px dashed var(--line);margin-top:10px;padding-top:11px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700}
+.channel .profit b{font-size:20px}
+.channel.best{border-color:#bcd6bc;background:#f4f9f1}
+.channel.risky{border-color:#f0b8b1;background:#fdf4f3}
+.phonewrap{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+.phone{background:#0c2b1a;border-radius:30px;padding:20px;color:#eafff1;box-shadow:0 26px 40px -24px rgba(12,43,26,.8);transition:transform .4s var(--ease)}
+.phone:hover{transform:translateY(-4px) rotate(-.4deg)}
+.phonehead{display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:14px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#25d366;color:#06351a;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.phonehead b{display:block;font-size:14.5px}.phonehead span{font-size:12px;color:#9fd8b4}
+.copybtn{margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:7px 13px;font-weight:800;font-size:12.5px;transition:all .25s var(--ease)}
+.copybtn:hover{background:#25d366;color:#06351a;transform:translateY(-2px)}
+.bubble{margin-top:16px;background:#14532d;border:1px solid rgba(255,255,255,.12);border-radius:16px 16px 16px 4px;padding:16px;font-size:14px;line-height:1.65;white-space:pre-line}
+.phonefoot{font-size:12px;color:#9fd8b4;margin:15px 2px 0;line-height:1.5}
+.howto li{margin-bottom:11px;line-height:1.6;font-size:14.5px}
+.howto{padding-left:20px;margin:14px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 18px 30px -14px rgba(0,0,0,.55);transition:transform .45s var(--ease);z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
+@media(max-width:900px){.controls{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2,.phonewrap{grid-template-columns:1fr}.margincontrols{grid-template-columns:1fr 1fr}.channels{grid-template-columns:1fr}.note{margin-left:0}.actions{margin-left:0}}
+@media(max-width:560px){.wrap{padding:16px 13px 44px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:12px 8px;font-size:13px;min-height:48px}.kpis3{gap:9px}.kpi{padding:13px}.kpi .v{font-size:21px}.card{padding:17px}.btn{padding:11px 14px}table{min-width:780px}}
+</style>
+</head>
+<body>
+<div class="wrap">
 <header>
-  <div class="brand"><div class="stamp" data-en="KA" data-bn="খা">KA</div><div><b data-en="KhabarAudit" data-bn="খাবারঅডিট">KhabarAudit</b><small data-en="Restaurant accounts, made simple" data-bn="রেস্টুরেন্টের হিসাব, সহজ করে">Restaurant accounts, made simple</small></div></div>
-  <button class="lang" id="langBtn" aria-label="Language">বাংলা</button>
+<div class="stamp" aria-hidden="true">KA</div>
+<div class="brand"><h1 data-t="brand"></h1><p data-t="brandSub"></p></div>
+<div class="head-right"><span class="pill" data-t="noPos"></span><button class="langbtn" id="langBtn" type="button"></button></div>
 </header>
 <div class="hero">
-  <div>
-    <p class="kicker" data-en="For restaurant owners" data-bn="রেস্টুরেন্ট মালিকদের জন্য">For restaurant owners</p>
-    <h1 data-en="Where did the money <em>actually</em> go?" data-bn="টাকাটা <em>আসলে</em> গেল কোথায়?">Where did the money <em>actually</em> go?</h1>
-    <p class="lede" data-en="See how much Foodpanda, Foodi and Pathao Food deducted, what today's market shopping cost, and how much supplier credit is due — all in one place. No need to change your POS." data-bn="ফুডপান্ডা, ফুডি আর পাঠাও ফুড থেকে কত কাটা গেল, আজকের বাজার কত, সাপ্লায়ারের বাকি কত — সব এক জায়গায়। আপনার পিওএস বদলাতে হবে না।">See how much Foodpanda, Foodi and Pathao Food deducted, what today's market shopping cost, and how much supplier credit is due — all in one place. No need to change your POS.</p>
-  </div>
-  <aside class="note"><b data-en="Demo with sample data." data-bn="স্যাম্পল ডেটা দিয়ে ডেমো।">Demo with sample data.</b><br><span data-en="Everything below is an example. Give us your real report and the accounts will be worked out the same way." data-bn="নিচে যা দেখছেন সব উদাহরণ। আপনার আসল রিপোর্ট দিলে একইভাবে হিসাব বের হবে।">Everything below is an example. Give us your real report and the accounts will be worked out the same way.</span></aside>
+<div><h2 id="heroTitle"></h2><p data-t="heroSub"></p></div>
+<div class="note"><b data-t="noteTitle"></b><span data-t="noteBody"></span></div>
 </div>
-<nav class="tabs" role="tablist">
-  <button class="on" data-tab="audit" data-en="1 · Payout check" data-bn="১ · পেআউট চেক">1 · Payout check</button>
-  <button data-tab="bazar" data-en="2 · Market shopping &amp; credit" data-bn="২ · বাজার ও বাকি">2 · Market shopping &amp; credit</button>
-  <button data-tab="dish" data-en="3 · Dish profit" data-bn="৩ · ডিশের লাভ">3 · Dish profit</button>
-  <button data-tab="digest" data-en="4 · Nightly WhatsApp" data-bn="৪ · রাতের হোয়াটসঅ্যাপ">4 · Nightly WhatsApp</button>
+<nav class="tabs">
+<button class="tab on" data-tab="audit" type="button"></button>
+<button class="tab" data-tab="bazar" type="button"></button>
+<button class="tab" data-tab="margin" type="button"></button>
+<button class="tab" data-tab="digest" type="button"></button>
 </nav>
-<section class="panel on" id="audit">
-  <h2 data-en="What the platform deducted vs. what you should have received" data-bn="প্ল্যাটফর্ম কত কাটল, কত পাওয়ার কথা ছিল">What the platform deducted vs. what you should have received</h2>
-  <p class="sub" data-en="Upload the weekly settlement report and every order is checked line by line. Any extra deduction is marked in red." data-bn="সাপ্তাহিক সেটেলমেন্ট রিপোর্ট আপলোড করলেই প্রতিটি অর্ডার মিলিয়ে দেখা হয়। বেশি কাটা পড়লে লাল দাগ দিয়ে দেখায়।">Upload the weekly settlement report and every order is checked line by line. Any extra deduction is marked in red.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
-    <button class="btn" id="aCheck" type="button" data-en="Check with sample data" data-bn="স্যাম্পল দিয়ে চেক করুন">Check with sample data</button>
-    <label class="btn" style="background:#fff;color:var(--green);border:1.5px solid var(--green);cursor:pointer"><span data-en="CSV report upload" data-bn="সিএসভি রিপোর্ট আপলোড">CSV report upload</span><input id="aFile" type="file" accept=".csv,text/csv" hidden></label>
-    <span id="aMsg" style="align-self:center;color:var(--muted)"></span>
-  </div>
-  <div class="grid">
-    <div class="stat"><small data-en="Total sales (online)" data-bn="মোট বিক্রি (অনলাইন)">Total sales (online)</small><b id="aSales">৳7,000</b></div>
-    <div class="stat bad"><small data-en="Extra deducted (leak)" data-bn="বেশি কাটা (লিক)">Extra deducted (leak)</small><b id="aLeak">৳324</b></div>
-    <div class="stat"><small data-en="Orders to question" data-bn="সন্দেহজনক অর্ডার">Orders to question</small><b id="aFlag">3</b></div>
-  </div>
-  <div style="overflow-x:auto"><table>
-    <tr><th data-en="Order" data-bn="অর্ডার">Order</th><th data-en="Platform" data-bn="প্ল্যাটফর্ম">Platform</th><th data-en="Sales" data-bn="বিক্রি">Sales</th><th data-en="Should receive" data-bn="পাওয়ার কথা">Should receive</th><th data-en="Received" data-bn="পেয়েছেন">Received</th><th></th></tr><tbody id="aRows">
-    <tr><td>#FP-8841</td><td>Foodpanda</td><td>৳850</td><td>৳612</td><td>৳540</td><td class="flag">−৳72</td></tr>
-    <tr><td>#FP-8856</td><td>Foodpanda</td><td>৳1,240</td><td>৳893</td><td>৳893</td><td class="ok">Correct</td></tr>
-    <tr><td>#FD-2210</td><td>Foodi</td><td>৳620</td><td>৳465</td><td>৳398</td><td class="flag">−৳67</td></tr>
-    <tr><td>#PF-0934</td><td>Pathao Food</td><td>৳980</td><td>৳706</td><td>৳706</td><td class="ok">Correct</td></tr>
-    <tr><td>#FP-8902</td><td>Foodpanda</td><td>৳1,510</td><td>৳1,087</td><td>৳902</td><td class="flag">−৳185</td></tr></tbody>
-  </table></div>
-  <p style="margin-top:14px"><span class="sample" data-en="Sample accounts" data-bn="স্যাম্পল হিসাব">Sample accounts</span></p>
-</section>
-<section class="panel" id="bazar">
-  <h2 data-en="Today's market shopping and supplier credit" data-bn="আজকের বাজার, সাপ্লায়ারের বাকি">Today's market shopping and supplier credit</h2>
-  <p class="sub" data-en="The manager only writes what was bought, the total cost, and how much is on credit. No lost notebook, no wrong totals. Try adding an entry below." data-bn="ম্যানেজার শুধু লিখে দেবে কী কিনল, কত টাকা, কত বাকি। খাতা হারাবে না, হিসাবও ভুল হবে না। নিচে নিজে একটা এন্ট্রি দিয়ে দেখুন।">The manager only writes what was bought, the total cost, and how much is on credit. No lost notebook, no wrong totals. Try adding an entry below.</p>
-  <form id="bazarForm">
-    <input id="fItem" required placeholder="What was bought? E.g. Chicken 20 kg" data-en-ph="What was bought? E.g. Chicken 20 kg" data-bn-ph="কী কিনলেন? যেমন: মুরগি ২০ কেজি" aria-label="Item">
-    <input id="fTotal" required type="number" min="1" placeholder="Total cost ৳" data-en-ph="Total cost ৳" data-bn-ph="মোট টাকা ৳" aria-label="Total">
-    <input id="fBaki" type="number" min="0" placeholder="On credit ৳" data-en-ph="On credit ৳" data-bn-ph="বাকি ৳" aria-label="Credit due">
-    <button class="btn" type="submit" data-en="Add entry" data-bn="যোগ করুন">Add entry</button>
-  </form>
-  <ul class="ledger" id="ledger"></ul>
-  <div class="grid" style="margin-top:18px">
-    <div class="stat"><small data-en="Total market shopping today" data-bn="আজকের মোট বাজার">Total market shopping today</small><b id="sumTotal">৳0</b></div>
-    <div class="stat bad"><small data-en="Total credit due" data-bn="মোট বাকি বকেয়া">Total credit due</small><b id="sumBaki">৳0</b></div>
-    <div class="stat good"><small data-en="Paid in cash" data-bn="নগদ দেওয়া হয়েছে">Paid in cash</small><b id="sumCash">৳0</b></div>
-  </div>
-</section>
-<section class="panel" id="dish">
-  <h2 data-en="How much is really left from one plate?" data-bn="এক প্লেটে আসলে কত থাকে?">How much is really left from one plate?</h2>
-  <p class="sub" data-en="Selling at the counter leaves one amount; Foodpanda commission leaves another. Enter your prices and see for yourself." data-bn="কাউন্টারে বেচলে এক রকম, ফুডপান্ডায় কমিশন কেটে আরেক রকম। দাম বসিয়ে নিজে দেখুন।">Selling at the counter leaves one amount; Foodpanda commission leaves another. Enter your prices and see for yourself.</p>
-  <div class="calc">
-    <div>
-      <label class="f"><span data-en="Dish price (৳)" data-bn="ডিশের দাম (৳)">Dish price (৳)</span><input id="dPrice" type="number" value="350" min="1"></label>
-      <label class="f"><span data-en="Cost to make (৳)" data-bn="বানাতে খরচ (৳)">Cost to make (৳)</span><input id="dCost" type="number" value="140" min="0"></label>
-      <label class="f"><span data-en="Platform commission (%)" data-bn="প্ল্যাটফর্ম কমিশন (%)">Platform commission (%)</span><input id="dComm" type="number" value="28" min="0" max="60"></label>
-    </div>
-    <div class="result">
-      <small data-en="Left per plate when sold through Foodpanda" data-bn="ফুডপান্ডা দিয়ে বেচলে প্লেট প্রতি থাকে">Left per plate when sold through Foodpanda</small>
-      <b class="big" id="rNet">৳112</b>
-      <div class="row"><span data-en="At the counter it would be" data-bn="কাউন্টারে থাকত">At the counter it would be</span><span id="rCounter">৳210</span></div>
-      <div class="row"><span data-en="Commission deducted" data-bn="কমিশন কাটল">Commission deducted</span><span id="rComm">−৳98</span></div>
-      <div class="row"><span data-en="Margin" data-bn="মার্জিন">Margin</span><span id="rMargin">32%</span></div>
-    </div>
-  </div>
-</section>
-<section class="panel" id="digest">
-  <h2 data-en="The day's accounts on WhatsApp at 11:30 PM" data-bn="রাত ১১:৩০টায় হোয়াটসঅ্যাপে দিনের হিসাব">The day's accounts on WhatsApp at 11:30 PM</h2>
-  <p class="sub" data-en="No need to open a dashboard. One message after closing tells you how the day went." data-bn="ড্যাশবোর্ড খুলতে হবে না। দোকান বন্ধ হওয়ার পর একটা মেসেজেই বুঝবেন দিনটা কেমন গেল।">No need to open a dashboard. One message after closing tells you how the day went.</p>
-  <div class="phone"><div class="screen">
-    <div class="wa-head"><div class="av" data-en="KA" data-bn="খা">KA</div><div><b data-en="KhabarAudit" data-bn="খাবারঅডিট">KhabarAudit</b><br><small style="color:#667781" data-en="online" data-bn="অনলাইন">online</small></div></div>
-    <div class="bubble" id="waBubble"></div>
-  </div></div>
-</section>
-<footer>
-  <span data-en="KhabarAudit · ASH Creations" data-bn="খাবারঅডিট · এএসএইচ ক্রিয়েশনস">KhabarAudit · ASH Creations</span>
-  <span data-en="Demo — sample data. In the real system, your own accounts will be entered." data-bn="ডেমো — স্যাম্পল ডেটা। আসল সিস্টেমে আপনার নিজের হিসাব বসবে।">Demo — sample data. In the real system, your own accounts will be entered.</span>
-</footer>
+<section class="panel on" id="panel-audit">
+<div class="card">
+<div class="rowhead">
+<div><h3 data-t="auditTitle"></h3><p class="sub" data-t="auditSub"></p></div>
+<div class="actions">
+<label class="btn primary" for="csvUpload" data-t="uploadCsv"></label>
+<input id="csvUpload" type="file" accept=".csv,text/csv" hidden>
+<button class="btn ghost" id="sampleBtn" type="button" data-t="sampleCsv"></button>
+<button class="btn quiet" id="resetBtn" type="button" data-t="reset"></button>
+</div></div>
+<div class="controls">
+<div><label for="platformFilter" data-t="platformFilter"></label>
+<select id="platformFilter"><option value="all"></option><option value="Foodpanda"></option><option value="Foodi"></option><option value="Pathao Food"></option></select></div>
+<div><label for="fpRate" data-t="fpRate"></label><input id="fpRate" type="number" step="0.5" min="0" max="60" value="30"></div>
+<div><label for="otherRate" data-t="otherRate"></label><input id="otherRate" type="number" step="0.5" min="0" max="60" value="15"></div>
+<div><label for="vatRate" data-t="vatRate"></label><input id="vatRate" type="number" step="0.5" min="0" max="40" value="15"></div>
+</div></div>
+<div class="kpis">
+<div class="kpi"><div class="k" data-t="kGross"></div><div class="v" id="kpiGross"></div><div class="s" id="kpiOrders"></div></div>
+<div class="kpi good"><div class="k" data-t="kExpected"></div><div class="v" id="kpiExpected"></div><div class="s" data-t="kExpectedSub"></div></div>
+<div class="kpi"><div class="k" data-t="kActual"></div><div class="v" id="kpiActual"></div><div class="s" data-t="kActualSub"></div></div>
+<div class="kpi bad"><div class="k" data-t="kLeak"></div><div class="v" id="kpiLeak"></div><div class="s" id="kpiFlagged"></div></div>
 </div>
+<div class="card tablecard">
+<div class="tablehead"><h3 data-t="tableTitle"></h3>
+<label class="flagtoggle"><input type="checkbox" id="onlyFlagged"><span data-t="onlyFlagged"></span></label></div>
+<div class="tscroll"><table>
+<thead><tr><th data-t="thOrder"></th><th data-t="thPlatform"></th><th data-t="thStatus"></th><th class="num" data-t="thGross"></th><th class="num" data-t="thExpected"></th><th class="num" data-t="thActual"></th><th class="num" data-t="thDiff"></th><th data-t="thReason"></th></tr></thead>
+<tbody id="auditBody"></tbody></table></div>
+</div>
+</section>
+<section class="panel" id="panel-bazar">
+<div class="grid2">
+<div class="card">
+<h3 data-t="bazarTitle"></h3><p class="sub" data-t="bazarSub"></p>
+<form id="bazarForm" style="margin-top:16px">
+<div class="receipt">
+<label class="btn ghost wfull" for="receiptUpload" data-t="receiptBtn"></label>
+<input id="receiptUpload" type="file" accept="image/*" capture="environment" hidden>
+<img id="receiptPreview" alt="">
+<div class="ocrstatus" id="ocrStatus"></div>
+<div class="ocrtext" id="ocrText"></div>
+</div>
+<div class="field"><label for="bazarItem" data-t="fItem"></label><select id="bazarItem"></select></div>
+<div class="frow">
+<div class="field"><label for="bazarQty" data-t="fQty"></label><input id="bazarQty" type="number" step="0.5" min="0" value="10" required></div>
+<div class="field"><label for="bazarRate" data-t="fRate"></label><input id="bazarRate" type="number" step="1" min="0" value="230" required></div>
+</div>
+<div class="field"><label for="bazarSupplier" data-t="fSupplier"></label><input id="bazarSupplier" type="text" required></div>
+<div class="field"><label for="bazarPaid" data-t="fPaid"></label><input id="bazarPaid" type="number" step="10" min="0" value="1800" required></div>
+<div class="preview"><span data-t="fPreview"></span><span id="bazarPreview"></span></div>
+<button class="btn primary wfull" type="submit" data-t="fSave"></button>
+</form></div>
+<div>
+<div class="kpis3">
+<div class="kpi"><div class="k" data-t="kBazarTotal"></div><div class="v" id="bazarTotal"></div></div>
+<div class="kpi warn"><div class="k" data-t="kBaki"></div><div class="v" id="bazarBaki"></div></div>
+<div class="kpi bad"><div class="k" data-t="kSpikes"></div><div class="v" id="bazarSpikes"></div></div>
+</div>
+<div class="card tablecard">
+<div class="tablehead"><h3 data-t="bazarTableTitle"></h3></div>
+<div class="tscroll"><table style="min-width:620px">
+<thead><tr><th data-t="thItem"></th><th data-t="thSupplier"></th><th class="num" data-t="thTotal"></th><th class="num" data-t="thBaki"></th><th data-t="thAlert"></th></tr></thead>
+<tbody id="bazarBody"></tbody></table></div>
+</div></div></div>
+</section>
+<section class="panel" id="panel-margin">
+<div class="card">
+<h3 data-t="marginTitle"></h3><p class="sub" data-t="marginSub"></p>
+<div class="margincontrols">
+<div><label for="dishPrice" data-t="fDishPrice"></label><input id="dishPrice" type="number" value="500" min="0" step="10"></div>
+<div><label for="dishCost" data-t="fDishCost"></label><input id="dishCost" type="number" value="225" min="0" step="5"></div>
+<div><label for="dishDiscount" data-t="fDishDiscount"></label><input id="dishDiscount" type="number" value="25" min="0" step="5"></div>
+<div><label data-t="fBreakEven"></label><div class="breakeven" id="breakEven"></div></div>
+</div>
+<div class="channels" id="channels"></div>
+</div>
+</section>
+<section class="panel" id="panel-digest">
+<div class="phonewrap">
+<div class="phone">
+<div class="phonehead"><div class="avatar" id="waAvatar"></div>
+<div><b data-t="waName"></b><span data-t="waSub"></span></div>
+<button class="copybtn" id="copyBtn" type="button" data-t="copy"></button></div>
+<div class="bubble" id="waBubble"></div>
+<p class="phonefoot" data-t="waFoot"></p>
+</div>
+<div class="card"><h3 data-t="howTitle"></h3><ol class="howto" id="howList"></ol></div>
+</div>
+</section>
+<footer data-t="footer"></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-var lang='en';
-document.querySelectorAll('nav.tabs button').forEach(function(b){b.onclick=function(){
-  document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.remove('on')});
-  document.querySelectorAll('section.panel').forEach(function(x){x.classList.remove('on')});
-  b.classList.add('on');document.getElementById(b.dataset.tab).classList.add('on');
-}});
-document.getElementById('langBtn').onclick=function(){
-  lang=lang==='en'?'bn':'en';this.textContent=lang==='en'?'বাংলা':'English';
-  document.documentElement.lang=lang==='en'?'en':'bn';
-  document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.dataset[lang]});
-  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.placeholder=el.dataset[lang+'Ph']});
-  document.title=lang==='bn'?'খাবারঅডিট — রেস্টুরেন্টের হিসাব, সহজ করে':'KhabarAudit — Restaurant accounts, made simple';
-  renderLedger();calcDish();runAudit(lastAuditRows,lastAuditLabel);
-};
-var rows=[
- {itemEn:'Chicken (broiler) 25 kg — Karim',itemBn:'মুরগি (ব্রয়লার) ২৫ কেজি — করিম',total:5625,baki:900},
- {itemEn:'Onion + potato — New Market',itemBn:'পেঁয়াজ + আলু — নিউ মার্কেট',total:860,baki:0}
-];
-function fmt(n){return '৳'+n.toLocaleString(lang==='bn'?'bn-BD':'en-IN')}
-function num(n){return n.toLocaleString(lang==='bn'?'bn-BD':'en-IN')}
-function renderLedger(){
-  var ul=document.getElementById('ledger');ul.innerHTML='';var t=0,b=0;
-  rows.forEach(function(r){t+=r.total;b+=r.baki;
-    var li=document.createElement('li');
-    li.innerHTML='<span>'+(lang==='bn'?(r.itemBn||r.item):(r.itemEn||r.item))+(r.baki?' <span class="baki">· '+(lang==='bn'?'বাকি':'credit due')+' '+fmt(r.baki)+'</span>':'')+'</span><span class="amt">'+fmt(r.total)+'</span>';
-    ul.appendChild(li);});
-  document.getElementById('sumTotal').textContent=fmt(t);
-  document.getElementById('sumBaki').textContent=fmt(b);
-  document.getElementById('sumCash').textContent=fmt(t-b);
-  renderWa(t,b);
+const T={
+en:{title:"KhabarAudit — Restaurant accounts, made simple",brand:"KhabarAudit",brandSub:"Restaurant accounts, made simple",noPos:"● No need to change your POS",langBtn:"বাংলা",
+heroTitle:'Where did the <em>money</em> actually go?',heroSub:"Food delivery apps take commission, tax and fees from every order. This checks each order, your daily market shopping and supplier credit — so nothing quietly leaks away.",
+noteTitle:"Sample data",noteBody:"Every number here is sample data for the demo. Upload your own report to check real orders.",
+tabs:{audit:"1 · Payout check",bazar:"2 · Market shopping & credit",margin:"3 · Dish profit",digest:"4 · Nightly WhatsApp"},
+auditTitle:"Aggregator payout check",auditSub:"Upload the settlement report from Foodpanda, Foodi or Pathao Food — or change the contract rates below and watch the leak change on the sample orders.",
+uploadCsv:"Upload report",sampleCsv:"Sample report",reset:"Reset demo",
+platformFilter:"Platform",allPlatforms:"All platforms",fpRate:"Foodpanda contract %",otherRate:"Foodi / Pathao %",vatRate:"VAT on commission %",
+kGross:"Total food sales",kExpected:"Should receive",kExpectedSub:"After contract % and VAT",kActual:"Actually received",kActualSub:"From the report",kLeak:"Total leak",
+ordersAudited:n=>n+" orders checked",flaggedOrders:n=>n+" suspicious orders",
+tableTitle:"Order-by-order check",onlyFlagged:"Show only leaks",
+thOrder:"Order",thPlatform:"Platform",thStatus:"Status",thGross:"Sales",thExpected:"Should receive",thActual:"Received",thDiff:"Short by",thReason:"Why flagged",
+completed:"Completed",cancelled:"Cancelled",ok:"Correct",
+reasons:{COMM:"Commission overcharged",VAT:"VAT mismatch",FEE:"Hidden fee",SHORT:"Payout shortfall",CANCEL:"Cancelled-order refund short"},
+noOrders:"No matching orders found.",
+bazarTitle:"Daily market shopping & credit",bazarSub:"Write down what was bought, what was paid in cash, and what is still owed to the supplier.",
+fItem:"Item",fQty:"Quantity",fRate:"Price per unit (৳)",fSupplier:"Supplier",fPaid:"Cash paid today (৳)",fPreview:"Total bill / credit due:",fSave:"Save entry",receiptBtn:"📷 Upload receipt photo",receiptReading:"Reading the receipt… this can take a little while.",receiptDone:"Read done. The form below is filled from the receipt — please check every number, fix anything wrong, then save.",receiptFail:"The receipt could not be read clearly. The photo is shown above — please type the items and amounts yourself below, then save.",receiptNone:"No photo yet. Upload a clear receipt photo and the items and amounts will be filled in for you to confirm.",
+kBazarTotal:"Total shopping",kBaki:"Supplier credit due",kSpikes:"Price jumps (10%+)",
+bazarTableTitle:"Recent shopping & credit settlement",thItem:"Item",thSupplier:"Supplier",thTotal:"Total",thBaki:"Credit due",thAlert:"Alert / action",
+spike:p=>"+"+p+"% price jump",normal:"Normal price",payBaki:"Pay credit",paid:"Paid",creditWord:"credit",
+marginTitle:"Counter vs app — profit on one dish",marginSub:"Keep the same menu price and the app cut quietly eats the profit. Change the numbers and see it live.",
+fDishPrice:"Counter dish price (৳)",fDishCost:"Food + packaging cost (৳)",fDishDiscount:"App discount you fund (৳)",fBreakEven:"App price needed to match counter",
+chCounter:"Direct counter",chOther:r=>"Foodi / Pathao ("+r+"% effective cut)",chFp:r=>"Foodpanda ("+r+"% effective cut)",
+netKeep:"You keep",foodCost:"Food + packaging",profitDish:"Profit per dish",
+waName:"KhabarAudit nightly summary",waSub:"Sent every night at 11:30",copy:"Copy",waAvatar:"KA",
+waFoot:"This updates live from the payout check and shopping tabs — the owner never has to log in to see the day's leaks.",
+howTitle:"How the owner uses it",
+how:["Download the settlement report from the Foodpanda, Foodi or Pathao Food partner portal.","Upload it here. Orders where money was cut extra are marked red, with the reason.","The manager writes down daily market shopping and supplier credit in one minute.","Every night the owner gets one WhatsApp message: sales, leak, shopping, credit due and price jumps."],
+footer:"KhabarAudit demo · Sample data only · Nothing you upload leaves this page",
+toastCsv:n=>n+" orders checked from your report.",toastCsvBad:"That file could not be read. Download the sample report to see the format.",
+toastSample:"Sample report downloaded.",toastReset:"Demo reset to sample data.",toastCopy:"Message copied.",
+toastBakiPaid:s=>"Credit for "+s+" marked as paid.",toastSaved:(i,b)=>i+" saved"+(b>0?". Credit due "+b:". Fully paid."),
+waMsg:(g,l,f,b,k,spikes)=>"Hello! Here are today's accounts (11:30 PM)\n\nOnline sales checked: "+g+"\nExtra money cut found: "+l+" ("+f+" suspicious orders)\nToday's market shopping: "+b+"\nSupplier credit due: "+k+"\n\nPrice jump alerts:\n"+spikes+"\n\nNext step: open a dispute for the flagged orders.",
+waNoSpike:"• No price jumps today",
+items:[["Chicken (broiler)","kg"],["Soybean oil","litre"],["Beef (bone-in)","kg"],["Onion (local)","kg"],["Burger bun","piece"]],
+lastPrice:"last price",supplierDefault:"Karim Poultry"},
+bn:{title:"খাবারঅডিট — রেস্টুরেন্টের হিসাব, সহজ করে",brand:"খাবারঅডিট",brandSub:"রেস্টুরেন্টের হিসাব, সহজ করে",noPos:"● পিওএস বদলাতে হবে না",langBtn:"English",
+heroTitle:'টাকাটা আসলে <em>গেল</em> কোথায়?',heroSub:"খাবার ডেলিভারি অ্যাপ প্রতিটি অর্ডার থেকে কমিশন, কর আর ফি কেটে নেয়। এখানে প্রতিটি অর্ডার, প্রতিদিনের বাজার আর সরবরাহকারীর বাকি যাচাই হয় — যাতে টাকা চুপিচুপি হারিয়ে না যায়।",
+noteTitle:"নমুনা তথ্য",noteBody:"এখানকার সব সংখ্যা ডেমোর নমুনা। আসল অর্ডার যাচাই করতে নিজের রিপোর্ট আপলোড করুন।",
+tabs:{audit:"১ · পেআউট চেক",bazar:"২ · বাজার ও বাকি",margin:"৩ · ডিশের লাভ",digest:"৪ · রাতের হোয়াটসঅ্যাপ"},
+auditTitle:"অ্যাগ্রিগেটর পেআউট যাচাই",auditSub:"ফুডপান্ডা, ফুডি বা পাঠাও ফুডের সেটেলমেন্ট রিপোর্ট আপলোড করুন — অথবা নিচের চুক্তির হার বদলে নমুনা অর্ডারে লিক বদলাতে দেখুন।",
+uploadCsv:"রিপোর্ট আপলোড",sampleCsv:"নমুনা রিপোর্ট",reset:"ডেমো রিসেট",
+platformFilter:"প্ল্যাটফর্ম",allPlatforms:"সব প্ল্যাটফর্ম",fpRate:"ফুডপান্ডা চুক্তি %",otherRate:"ফুডি / পাঠাও %",vatRate:"কমিশনে ভ্যাট %",
+kGross:"মোট খাবার বিক্রি",kExpected:"পাওয়ার কথা",kExpectedSub:"চুক্তির হার ও ভ্যাট বাদে",kActual:"আসলে পেয়েছেন",kActualSub:"রিপোর্ট অনুযায়ী",kLeak:"মোট লিক",
+ordersAudited:n=>n+"টি অর্ডার যাচাই হয়েছে",flaggedOrders:n=>n+"টি সন্দেহজনক অর্ডার",
+tableTitle:"অর্ডার ধরে ধরে যাচাই",onlyFlagged:"শুধু লিক দেখান",
+thOrder:"অর্ডার",thPlatform:"প্ল্যাটফর্ম",thStatus:"অবস্থা",thGross:"বিক্রি",thExpected:"পাওয়ার কথা",thActual:"পেয়েছেন",thDiff:"কম পেয়েছেন",thReason:"কেন চিহ্নিত",
+completed:"সম্পন্ন",cancelled:"বাতিল",ok:"সঠিক",
+reasons:{COMM:"কমিশন বেশি কাটা",VAT:"ভ্যাটে গরমিল",FEE:"লুকানো ফি",SHORT:"পেআউট কম",CANCEL:"বাতিল অর্ডারের ফেরত কম"},
+noOrders:"মিলে যাওয়া কোনো অর্ডার পাওয়া যায়নি।",
+bazarTitle:"প্রতিদিনের বাজার ও বাকি",bazarSub:"কী কেনা হলো, নগদ কত দেওয়া হলো আর সরবরাহকারীর কাছে কত বাকি রইল — লিখে রাখুন।",
+fItem:"জিনিস",fQty:"পরিমাণ",fRate:"একক দাম (৳)",fSupplier:"সরবরাহকারী",fPaid:"আজ নগদ দেওয়া (৳)",fPreview:"মোট বিল / বাকি:",fSave:"এন্ট্রি সেভ করুন",receiptBtn:"📷 রসিদের ছবি আপলোড করুন",receiptReading:"রসিদ পড়া হচ্ছে… একটু সময় লাগতে পারে।",receiptDone:"পড়া শেষ। নিচের ফর্ম রসিদ থেকে ভরা হয়েছে — প্রতিটি সংখ্যা যাচাই করুন, ভুল থাকলে ঠিক করে তারপর সেভ করুন।",receiptFail:"রসিদটি পরিষ্কার পড়া যায়নি। ছবিটি উপরে দেখা যাচ্ছে — জিনিস আর টাকার পরিমাণ নিজে নিচে লিখে সেভ করুন।",receiptNone:"এখনো ছবি নেই। পরিষ্কার রসিদের ছবি আপলোড করুন, জিনিস আর টাকার পরিমাণ ভরে দেওয়া হবে — আপনি যাচাই করে সেভ করবেন।",
+kBazarTotal:"মোট বাজার",kBaki:"সরবরাহকারীর বাকি",kSpikes:"দাম বেড়েছে (১০%+)",
+bazarTableTitle:"সাম্প্রতিক বাজার ও বাকি পরিশোধ",thItem:"জিনিস",thSupplier:"সরবরাহকারী",thTotal:"মোট",thBaki:"বাকি",thAlert:"সতর্কতা / কাজ",
+spike:p=>"+"+p+"% দাম বেড়েছে",normal:"দাম স্বাভাবিক",payBaki:"বাকি শোধ",paid:"শোধ হয়েছে",creditWord:"বাকি",
+marginTitle:"কাউন্টার বনাম অ্যাপ — এক ডিশের লাভ",marginSub:"মেনুর দাম এক রাখলে অ্যাপের কাটা অংশ চুপিচুপি লাভ খেয়ে ফেলে। সংখ্যা বদলে সরাসরি দেখুন।",
+fDishPrice:"কাউন্টারে ডিশের দাম (৳)",fDishCost:"খাবার + প্যাকেজিং খরচ (৳)",fDishDiscount:"আপনার দেওয়া অ্যাপ ছাড় (৳)",fBreakEven:"কাউন্টারের সমান পেতে অ্যাপের দাম",
+chCounter:"সরাসরি কাউন্টার",chOther:r=>"ফুডি / পাঠাও (কার্যকর কাটা "+r+"%)",chFp:r=>"ফুডপান্ডা (কার্যকর কাটা "+r+"%)",
+netKeep:"আপনি রাখেন",foodCost:"খাবার + প্যাকেজিং",profitDish:"ডিশপ্রতি লাভ",
+waName:"খাবারঅডিট রাতের হিসাব",waSub:"প্রতিরাত ১১:৩০-এ পাঠানো হয়",copy:"কপি",waAvatar:"খঅ",
+waFoot:"পেআউট যাচাই আর বাজারের ট্যাব থেকে এটি সরাসরি হালনাগাদ হয় — দিনের লিক দেখতে মালিককে লগইন করতে হয় না।",
+howTitle:"মালিক যেভাবে ব্যবহার করবেন",
+how:["ফুডপান্ডা, ফুডি বা পাঠাও ফুডের পার্টনার পোর্টাল থেকে সেটেলমেন্ট রিপোর্ট ডাউনলোড করুন।","এখানে আপলোড করুন। যেসব অর্ডারে বাড়তি টাকা কাটা হয়েছে সেগুলো কারণসহ লাল চিহ্নিত হবে।","ম্যানেজার এক মিনিটে প্রতিদিনের বাজার আর সরবরাহকারীর বাকি লিখে রাখবেন।","প্রতিরাতে মালিক একটি হোয়াটসঅ্যাপ বার্তা পাবেন: বিক্রি, লিক, বাজার, বাকি আর দাম বাড়ার খবর।"],
+footer:"খাবারঅডিট ডেমো · শুধু নমুনা তথ্য · আপলোড করা কিছুই এই পেজ ছেড়ে যায় না",
+toastCsv:n=>"আপনার রিপোর্ট থেকে "+n+"টি অর্ডার যাচাই হয়েছে।",toastCsvBad:"ফাইলটি পড়া যায়নি। ফরম্যাট দেখতে নমুনা রিপোর্ট ডাউনলোড করুন।",
+toastSample:"নমুনা রিপোর্ট ডাউনলোড হয়েছে।",toastReset:"ডেমো নমুনা তথ্যে ফিরে গেছে।",toastCopy:"বার্তা কপি হয়েছে।",
+toastBakiPaid:s=>s+"-এর বাকি শোধ হিসেবে চিহ্নিত হয়েছে।",toastSaved:(i,b)=>i+" সেভ হয়েছে"+(b>0?"। বাকি "+b:"। পুরো শোধ।"),
+waMsg:(g,l,f,b,k,spikes)=>"আসসালামু আলাইকুম! আজকের হিসাব (রাত ১১:৩০)\n\nঅনলাইন বিক্রি যাচাই: "+g+"\nবাড়তি কাটা টাকা পাওয়া গেছে: "+l+" ("+f+"টি সন্দেহজনক অর্ডার)\nআজকের বাজার খরচ: "+b+"\nসরবরাহকারীর বাকি: "+k+"\n\nদাম বাড়ার সতর্কতা:\n"+spikes+"\n\nপরের কাজ: চিহ্নিত অর্ডারগুলোর জন্য ডিসপিউট খুলুন।",
+waNoSpike:"• আজ দাম বাড়েনি",
+items:[["মুরগি (ব্রয়লার)","কেজি"],["সয়াবিন তেল","লিটার"],["গরুর মাংস (হাড়সহ)","কেজি"],["পেঁয়াজ (দেশি)","কেজি"],["বার্গার বান","পিস"]],
+lastPrice:"আগের দাম",supplierDefault:"করিম পোল্ট্রি"}};
+const PLATFORM_BN={"Foodpanda":"ফুডপান্ডা","Foodi":"ফুডি","Pathao Food":"পাঠাও ফুড"};
+const ITEM_KEYS=["chicken","oil","beef","onion","bun"];
+const ITEM_PREV=[200,185,750,90,14];
+const SUPPLIER_BN={"Karim Poultry":"করিম পোল্ট্রি","Bismillah Grocery":"বিসমিল্লাহ মুদি"};
+const INITIAL_ORDERS=[
+{id:"FP-88210",platform:"Foodpanda",status:"Completed",gross:1000,commission_charged:300,vat_charged:45,approved_discount:0,extra_fee:0,actual_payout:655},
+{id:"FP-88244",platform:"Foodpanda",status:"Completed",gross:800,commission_charged:280,vat_charged:42,approved_discount:0,extra_fee:0,actual_payout:478},
+{id:"FP-88291",platform:"Foodpanda",status:"Completed",gross:1200,commission_charged:360,vat_charged:54,approved_discount:60,extra_fee:48,actual_payout:678},
+{id:"FP-88305",platform:"Foodpanda",status:"Cancelled",gross:650,commission_charged:0,vat_charged:0,approved_discount:0,extra_fee:0,actual_payout:110},
+{id:"FD-10912",platform:"Foodi",status:"Completed",gross:900,commission_charged:135,vat_charged:20,approved_discount:0,extra_fee:0,actual_payout:745},
+{id:"FD-10938",platform:"Foodi",status:"Completed",gross:750,commission_charged:150,vat_charged:23,approved_discount:0,extra_fee:0,actual_payout:577},
+{id:"PF-55401",platform:"Pathao Food",status:"Completed",gross:1100,commission_charged:165,vat_charged:25,approved_discount:50,extra_fee:0,actual_payout:860},
+{id:"PF-55422",platform:"Pathao Food",status:"Completed",gross:600,commission_charged:90,vat_charged:14,approved_discount:0,extra_fee:35,actual_payout:461}];
+const INITIAL_BAZAR=[
+{id:1,itemIdx:0,qty:15,rate:225,prevRate:200,supplier:"Karim Poultry",total:3375,paid:2875,baki:500},
+{id:2,itemIdx:1,qty:10,rate:185,prevRate:185,supplier:"Bismillah Grocery",total:1850,paid:1850,baki:0},
+{id:3,itemIdx:3,qty:12,rate:105,prevRate:90,supplier:"Karim Poultry",total:1260,paid:860,baki:400}];
+let state={lang:"en",orders:structuredClone(INITIAL_ORDERS),bazar:structuredClone(INITIAL_BAZAR),fpRate:30,otherRate:15,vatRate:15,platformFilter:"all",onlyFlagged:false};
+const $=id=>document.getElementById(id);
+const t=()=>T[state.lang];
+const BN_DIGITS="০১২৩৪৫৬৭৮৯";
+const num=n=>{let s=String(n);return state.lang==="bn"?s.replace(/\d/g,d=>BN_DIGITS[d]):s};
+const fmt=n=>(n<0?"-৳":"৳")+num(Math.abs(Math.round(n)).toLocaleString("en-IN"));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function platformName(p){return state.lang==="bn"?(PLATFORM_BN[p]||p):p}
+function orderId(id){if(state.lang!=="bn")return id;return num(id.replace("FP","এফপি").replace("FD","এফডি").replace("PF","পিএফ"))}
+function supplierName(s){return state.lang==="bn"?(SUPPLIER_BN[s]||s):s}
+let toastTimer;
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2800)}
+function auditRow(o){
+  const gross=+o.gross||0,actual=+o.actual_payout||0,disc=+o.approved_discount||0;
+  const pct=o.platform==="Foodpanda"?state.fpRate:state.otherRate;
+  if(o.status==="Cancelled"){const exp=Math.round(gross*0.40),diff=exp-actual;
+    return{exp,diff,flagged:diff>2,reasons:diff>2?["CANCEL"]:[]};}
+  const comm=gross*pct/100,vat=comm*state.vatRate/100;
+  const exp=Math.round(gross-comm-vat-disc),diff=exp-actual,reasons=[];
+  if((+o.commission_charged||0)>comm+2)reasons.push("COMM");
+  if((+o.vat_charged||0)>vat+1)reasons.push("VAT");
+  if((+o.extra_fee||0)>0)reasons.push("FEE");
+  if(diff>2&&!reasons.length)reasons.push("SHORT");
+  return{exp,diff,flagged:diff>2||reasons.length>0,reasons};
 }
-document.getElementById('bazarForm').onsubmit=function(e){e.preventDefault();
-  var item=document.getElementById('fItem').value.trim();
-  var total=+document.getElementById('fTotal').value||0;
-  var baki=Math.min(+document.getElementById('fBaki').value||0,total);
-  if(!item||!total)return;
-  rows.unshift({item:item,total:total,baki:baki});this.reset();renderLedger();
-};
-function calcDish(){
-  var p=+document.getElementById('dPrice').value||0,c=+document.getElementById('dCost').value||0,pc=+document.getElementById('dComm').value||0;
-  var comm=Math.round(p*pc/100),net=p-comm-c;
-  document.getElementById('rNet').textContent=fmt(net);
-  document.getElementById('rCounter').textContent=fmt(p-c);
-  document.getElementById('rComm').textContent='−'+fmt(comm);
-  document.getElementById('rMargin').textContent=num(p?Math.round(net/p*100):0)+(lang==='bn'?'%':'%');
+let lastAudit={gross:0,leak:0,flagged:0};
+function renderAudit(){
+  const L=t(),rows=state.orders.filter(o=>state.platformFilter==="all"||o.platform===state.platformFilter);
+  let gross=0,exp=0,act=0,leak=0,flagged=0,html="";
+  for(const o of rows){const r=auditRow(o);gross+=+o.gross||0;exp+=r.exp;act+=+o.actual_payout||0;
+    if(r.diff>0)leak+=r.diff;if(r.flagged)flagged++;
+    if(state.onlyFlagged&&!r.flagged)continue;
+    const badges=r.flagged?r.reasons.map(k=>'<span class="badge bad">'+esc(L.reasons[k])+"</span>").join(""):'<span class="badge ok">'+esc(L.ok)+"</span>";
+    html+='<tr class="'+(r.flagged?"flagged":"")+'"><td class="strong">'+esc(orderId(o.id))+"</td><td>"+esc(platformName(o.platform))+"</td><td>"+esc(o.status==="Cancelled"?L.cancelled:L.completed)+'</td><td class="num">'+fmt(o.gross)+'</td><td class="num green">'+fmt(r.exp)+'</td><td class="num strong">'+fmt(o.actual_payout)+'</td><td class="num '+(r.diff>2?"red":"green")+'">'+(r.diff>0?"-"+fmt(r.diff).slice(0):fmt(0))+"</td><td>"+badges+"</td></tr>";
+  }
+  $("kpiGross").textContent=fmt(gross);$("kpiOrders").textContent=L.ordersAudited(num(rows.length));
+  $("kpiExpected").textContent=fmt(exp);$("kpiActual").textContent=fmt(act);
+  $("kpiLeak").textContent=fmt(leak);$("kpiFlagged").textContent=L.flaggedOrders(num(flagged));
+  $("auditBody").innerHTML=html||'<tr><td class="empty" colspan="8">'+esc(L.noOrders)+"</td></tr>";
+  lastAudit={gross,leak,flagged};renderDigest();
 }
-['dPrice','dCost','dComm'].forEach(function(id){document.getElementById(id).oninput=calcDish});
-function renderWa(t,b){
-  var msg=lang==='bn'
-   ?'আসসালামু আলাইকুম! আজকের হিসাব:\n\nঅনলাইন বিক্রি যাচাই: '+fmt(7000)+'\nবেশি কাটা ধরা পড়েছে: '+fmt(324)+' ('+num(3)+'টি অর্ডার)\nআজকের বাজার: '+fmt(t)+'\nসাপ্লায়ার বাকি: '+fmt(b)+'\n\nদাম বেড়েছে: মুরগি '+fmt(200)+' → '+fmt(225)+' (+'+num(13)+'%)\n\nকরণীয়: ফুডপান্ডা/ফুডির ওই '+num(3)+'টি অর্ডারে ডিসপিউট খুলুন।'
-   :'Hello! Here are today\'s accounts:\n\nOnline sales checked: '+fmt(7000)+'\nExtra deductions found: '+fmt(324)+' (3 orders)\nMarket shopping today: '+fmt(t)+'\nSupplier credit due: '+fmt(b)+'\n\nPrice rise: Chicken '+fmt(200)+' → '+fmt(225)+' (+13%)\n\nAction needed: Open a dispute for those 3 Foodpanda/Foodi orders.';
-  document.getElementById('waBubble').innerHTML=msg.replace(/\n/g,'<br>')+'<span class="t">'+(lang==='bn'?'রাত ১১:৩০':'11:30 PM')+' ✓✓</span>';
-}
-
-var auditRows=[
- {id:'#FP-8841',platform:'Foodpanda',gross:850,expected:612,received:540},
- {id:'#FP-8856',platform:'Foodpanda',gross:1240,expected:893,received:893},
- {id:'#FD-2210',platform:'Foodi',gross:620,expected:465,received:398},
- {id:'#PF-0934',platform:'Pathao Food',gross:980,expected:706,received:706},
- {id:'#FP-8902',platform:'Foodpanda',gross:1510,expected:1087,received:902},
- {id:'#FD-2244',platform:'Foodi',gross:1800,expected:1350,received:1350}
-];
-var lastAuditRows=auditRows,lastAuditLabel='Sample';
-function bnText(x){var m={Foodpanda:'ফুডপান্ডা',Foodi:'ফুডি','Pathao Food':'পাঠাও ফুড'};if(m[x])return m[x];
-  return String(x).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]}).replace(/FP/g,'এফপি').replace(/FD/g,'এফডি').replace(/PF/g,'পিএফ');}
-function runAudit(rows,label){
-  lastAuditRows=rows;lastAuditLabel=label;
-  var sales=0,leak=0,flag=0,html='';
-  rows.forEach(function(r){sales+=r.gross;var diff=r.expected-r.received;
-    if(diff>2){leak+=diff;flag++;}
-    html+='<tr><td>'+(lang==='bn'?bnText(r.id):r.id)+'</td><td>'+(lang==='bn'?bnText(r.platform):r.platform)+'</td><td>'+fmt(r.gross)+'</td><td>'+fmt(r.expected)+'</td><td>'+fmt(r.received)+'</td><td class="'+(diff>2?'flag':'ok')+'">'+(diff>2?'−'+fmt(diff):(lang==='bn'?'ঠিক আছে':'Correct'))+'</td></tr>';});
-  document.getElementById('aRows').innerHTML=html;
-  document.getElementById('aSales').textContent=fmt(sales);
-  document.getElementById('aLeak').textContent=fmt(leak);
-  document.getElementById('aFlag').textContent=num(flag);
-  document.getElementById('aMsg').textContent=(lang==='bn'&&label==='Sample'?'স্যাম্পল':label)+(lang==='bn'?' — চেক শেষ':' — check done');
-}
-document.getElementById('aCheck').onclick=function(){runAudit(auditRows,'Sample')};
-document.getElementById('aFile').onchange=function(){
-  var f=this.files[0];if(!f)return;
-  f.text().then(function(txt){
-    var lines=txt.trim().split(/\r?\n/);if(lines.length<2)return;
-    var head=lines[0].toLowerCase().split(',').map(function(x){return x.trim()});
-    function idx(names){for(var i=0;i<names.length;i++){var j=head.indexOf(names[i]);if(j>-1)return j}return -1}
-    var iId=idx(['order','order_id','id']),iPl=idx(['platform']),iGr=idx(['gross','gross_sale','sale','bikri']),iEx=idx(['expected','expected_net','paoar_kotha']),iRe=idx(['received','actual_payout','payout','peyechen']);
-    if(iGr<0||iEx<0||iRe<0){document.getElementById('aMsg').textContent=lang==='bn'?'সিএসভি কলাম মিলল না: প্রয়োজনীয় কলাম পাওয়া যায়নি':'CSV columns missing: gross, expected, received needed';return;}
-    var rows=lines.slice(1).filter(function(l){return l.trim()}).map(function(l,n){var c=l.split(',');
-      return{id:iId>-1?c[iId]:'#'+(n+1),platform:iPl>-1?c[iPl]:'—',gross:+c[iGr]||0,expected:+c[iEx]||0,received:+c[iRe]||0};});
-    runAudit(rows,f.name);
+function renderBazar(){
+  const L=t();let total=0,baki=0,spikes=0,html="";
+  for(const e of state.bazar){total+=e.total;baki+=e.baki;
+    const pct=e.prevRate>0?(e.rate-e.prevRate)/e.prevRate*100:0,isSpike=pct>=10;if(isSpike)spikes++;
+    const itemName=e.itemIdx!=null?L.items[e.itemIdx][0]:e.itemCustom;
+    html+="<tr><td><div class='strong'>"+esc(itemName)+"</div><div class='small'>"+num(e.qty)+" × "+fmt(e.rate)+"</div></td><td>"+esc(supplierName(e.supplier))+"</td><td class='num strong'>"+fmt(e.total)+"</td><td class='num "+(e.baki>0?"amber":"green")+"'>"+fmt(e.baki)+"</td><td>"+
+    (isSpike?'<span class="badge bad">'+esc(L.spike(num(Math.round(pct))))+"</span>":'<span class="badge ok">'+esc(L.normal)+"</span>")+
+    (e.baki>0?' <button type="button" class="paybtn" data-pay="'+e.id+'">'+esc(L.payBaki)+"</button>":' <span class="paidtxt">'+esc(L.paid)+"</span>")+"</td></tr>";
+  }
+  $("bazarTotal").textContent=fmt(total);$("bazarBaki").textContent=fmt(baki);$("bazarSpikes").textContent=num(spikes);
+  $("bazarBody").innerHTML=html;
+  document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{
+    const e=state.bazar.find(x=>x.id==b.dataset.pay);
+    if(e&&e.baki>0){e.paid=e.total;e.baki=0;renderBazar();renderDigest();toast(t().toastBakiPaid(supplierName(e.supplier)));}
   });
+}
+function renderMargins(){
+  const L=t(),price=+$("dishPrice").value||0,cost=+$("dishCost").value||0,disc=+$("dishDiscount").value||0;
+  const fpEff=state.fpRate*(1+state.vatRate/100)/100,otEff=state.otherRate*(1+state.vatRate/100)/100;
+  $("breakEven").textContent=fmt(fpEff<0.99?(price+disc)/(1-fpEff):price);
+  const chans=[
+    {name:L.chCounter,keep:price,cls:"best"},
+    {name:L.chOther(num((otEff*100).toFixed(1))),keep:price-disc-price*otEff,cls:""},
+    {name:L.chFp(num((fpEff*100).toFixed(1))),keep:price-disc-price*fpEff,cls:"risky"}];
+  $("channels").innerHTML=chans.map(c=>{const profit=c.keep-cost,pct=price>0?(profit/price*100):0;
+    return '<div class="channel '+c.cls+'"><h4>'+esc(c.name)+'</h4>'+
+    '<div class="line"><span>'+esc(L.netKeep)+"</span><b>"+fmt(c.keep)+"</b></div>"+
+    '<div class="line"><span>'+esc(L.foodCost)+"</span><b>-"+fmt(cost)+"</b></div>"+
+    '<div class="profit"><span>'+esc(L.profitDish)+'</span><b class="'+(profit<=0?"red":"")+'">'+fmt(profit)+" ("+num(pct.toFixed(1))+"%)</b></div></div>"}).join("");
+}
+function renderDigest(){
+  const L=t(),total=state.bazar.reduce((s,x)=>s+x.total,0),baki=state.bazar.reduce((s,x)=>s+x.baki,0);
+  const spikes=state.bazar.filter(x=>x.prevRate>0&&(x.rate-x.prevRate)/x.prevRate>=0.10);
+  const spikeText=spikes.length?spikes.map(x=>{
+    const name=x.itemIdx!=null?L.items[x.itemIdx][0]:x.itemCustom;
+    return "• "+name+": "+fmt(x.prevRate)+" → "+fmt(x.rate)+" (+"+num(Math.round((x.rate-x.prevRate)/x.prevRate*100))+"%)"}).join("\n"):L.waNoSpike;
+  $("waBubble").textContent=L.waMsg(fmt(lastAudit.gross),fmt(lastAudit.leak),num(lastAudit.flagged),fmt(total),fmt(baki),spikeText);
+}
+function updatePreview(){
+  const L=t(),qty=+$("bazarQty").value||0,rate=+$("bazarRate").value||0,paid=+$("bazarPaid").value||0;
+  const total=qty*rate,baki=Math.max(0,total-paid);
+  $("bazarPreview").textContent=fmt(total)+" ("+L.creditWord+": "+fmt(baki)+")";
+}
+function applyLang(){
+  const L=t();document.documentElement.lang=state.lang;document.title=L.title;
+  document.body.classList.toggle("bn",state.lang==="bn");
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=L[el.dataset.t]});
+  $("heroTitle").innerHTML=L.heroTitle;$("langBtn").textContent=L.langBtn;$("waAvatar").textContent=L.waAvatar;
+  document.querySelectorAll(".tab").forEach(b=>b.textContent=L.tabs[b.dataset.tab]);
+  const pf=$("platformFilter"),cur=pf.value;
+  [...pf.options].forEach(o=>o.textContent=o.value==="all"?L.allPlatforms:platformName(o.value));pf.value=cur;
+  const sel=$("bazarItem"),selCur=sel.value||"0";
+  sel.innerHTML=L.items.map((it,i)=>'<option value="'+i+'">'+esc(it[0])+" — "+esc(L.lastPrice)+" "+fmt(ITEM_PREV[i])+"/"+esc(it[1])+"</option>").join("");
+  sel.value=selCur;
+  if(!$("bazarSupplier").dataset.touched)$("bazarSupplier").value=L.supplierDefault;
+  $("howList").innerHTML=L.how.map(s=>"<li>"+esc(s)+"</li>").join("");
+  $("toast").classList.remove("show");$("toast").textContent="";
+  $("ocrStatus").textContent=L[window.__ocrKey||"receiptNone"];
+  renderAudit();renderBazar();renderMargins();updatePreview();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+b.dataset.tab));
+});
+$("langBtn").onclick=()=>{state.lang=state.lang==="en"?"bn":"en";applyLang()};
+$("platformFilter").onchange=e=>{state.platformFilter=e.target.value;renderAudit()};
+$("onlyFlagged").onchange=e=>{state.onlyFlagged=e.target.checked;renderAudit()};
+[["fpRate","fpRate"],["otherRate","otherRate"],["vatRate","vatRate"]].forEach(([id,key])=>{
+  $(id).addEventListener("input",e=>{state[key]=+e.target.value||0;renderAudit();renderMargins()});});
+["dishPrice","dishCost","dishDiscount"].forEach(id=>$(id).addEventListener("input",renderMargins));
+["bazarQty","bazarRate","bazarPaid"].forEach(id=>$(id).addEventListener("input",updatePreview));
+$("bazarSupplier").addEventListener("input",e=>e.target.dataset.touched="1");
+$("bazarItem").addEventListener("change",e=>{$("bazarRate").value=ITEM_PREV[+e.target.value];updatePreview()});
+$("bazarForm").addEventListener("submit",e=>{
+  e.preventDefault();const idx=+$("bazarItem").value,qty=+$("bazarQty").value||0,rate=+$("bazarRate").value||0,paid=+$("bazarPaid").value||0;
+  const total=qty*rate,baki=Math.max(0,total-paid);
+  state.bazar.unshift({id:Date.now(),itemIdx:idx,qty,rate,prevRate:ITEM_PREV[idx],supplier:$("bazarSupplier").value.trim()||t().supplierDefault,total,paid,baki});
+  renderBazar();renderDigest();toast(t().toastSaved(t().items[idx][0],baki>0?fmt(baki):0));
+});
+function parseCsv(text){
+  const lines=text.trim().split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)throw 0;
+  const split=l=>{const out=[];let cur="",q=false;for(const c of l){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(v=>v.trim().replace(/^"|"$/g,""))};
+  const head=split(lines[0]).map(h=>h.toLowerCase());
+  const need=["gross","actual_payout"];const alias={gross:["gross","gross_sale","sales"],actual_payout:["actual_payout","payout","received","actual_net"]};
+  for(const n of need)if(!alias[n].some(a=>head.includes(a)))throw 0;
+  return lines.slice(1).map((line,i)=>{const v=split(line),o={};head.forEach((h,j)=>o[h]=v[j]);
+    const get=(...ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!=="")return o[k];return ""};
+    const platRaw=get("platform")||"Foodpanda";
+    const plat=/foodi/i.test(platRaw)?"Foodi":/pathao/i.test(platRaw)?"Pathao Food":"Foodpanda";
+    return{id:get("id","order_id")||"ORD-"+(i+1),platform:plat,
+      status:/cancel/i.test(get("status"))?"Cancelled":"Completed",
+      gross:+get("gross","gross_sale","sales")||0,
+      commission_charged:+get("commission_charged","commission")||0,
+      vat_charged:+get("vat_charged","vat")||0,
+      approved_discount:+get("approved_discount","discount")||0,
+      extra_fee:+get("extra_fee","fee")||0,
+      actual_payout:+get("actual_payout","payout","received","actual_net")||0};});
+}
+$("csvUpload").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(text=>{try{const parsed=parseCsv(text);if(!parsed.length)throw 0;
+    state.orders=parsed;renderAudit();toast(t().toastCsv(num(parsed.length)));}
+    catch(_){toast(t().toastCsvBad)}e.target.value="";});
+});
+$("sampleBtn").onclick=()=>{
+  const head="id,platform,status,gross,commission_charged,vat_charged,approved_discount,extra_fee,actual_payout\n";
+  const rows=INITIAL_ORDERS.map(o=>[o.id,o.platform,o.status,o.gross,o.commission_charged,o.vat_charged,o.approved_discount,o.extra_fee,o.actual_payout].join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([head+rows],{type:"text/csv"}));
+  a.download="khabaraudit-sample-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  toast(t().toastSample);
 };
-renderLedger();calcDish();runAudit(auditRows,'Sample');
-</script></body></html>
+$("resetBtn").onclick=()=>{
+  state.orders=structuredClone(INITIAL_ORDERS);state.bazar=structuredClone(INITIAL_BAZAR);
+  state.fpRate=30;state.otherRate=15;state.vatRate=15;state.platformFilter="all";state.onlyFlagged=false;
+  $("fpRate").value=30;$("otherRate").value=15;$("vatRate").value=15;
+  $("platformFilter").value="all";$("onlyFlagged").checked=false;
+  renderAudit();renderBazar();renderMargins();toast(t().toastReset);
+};
+$("copyBtn").onclick=async()=>{
+  const txt=$("waBubble").textContent;
+  try{await navigator.clipboard.writeText(txt)}catch(_){
+    const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  toast(t().toastCopy);
+};
+
+// Receipt photo -> browser OCR (Tesseract.js CDN, lazy-loaded). Demo only:
+// accuracy depends on photo quality; user always confirms before saving.
+let receiptUrl=null;
+function loadTesseract(){return new Promise((res,rej)=>{
+  if(window.Tesseract)return res();
+  const sc=document.createElement("script");
+  sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+  sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
+const ITEM_WORDS=[["chicken","মুরগি","broiler"],["oil","তেল","soybean"],["beef","গরু"],["onion","পেঁয়াজ"],["bun","বান","burger"]];
+function fillFromReceipt(text){
+  const low=text.toLowerCase();let filled=false;
+  for(let i=0;i<ITEM_WORDS.length;i++){
+    if(ITEM_WORDS[i].some(w=>low.includes(w))){$("bazarItem").value=String(i);filled=true;break;}}
+  const nums=(text.match(/\d[\d,]*\.?\d*/g)||[]).map(x=>parseFloat(x.replace(/,/g,""))).filter(n=>n>0);
+  const lines=text.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  const findAfter=keys=>{for(const l of lines){const ll=l.toLowerCase();
+    if(keys.some(k=>ll.includes(k))){const m=l.match(/\d[\d,]*\.?\d*/g);
+      if(m)return parseFloat(m[m.length-1].replace(/,/g,""));}}return null};
+  const total=findAfter(["total","মোট","bill","বিল"]);
+  const paid=findAfter(["paid","cash","নগদ","জমা"]);
+  const baki=findAfter(["due","baki","বাকি","credit"]);
+  const qtyM=text.match(/(\d+\.?\d*)\s*(kg|কেজি|litre|liter|লিটার|pcs|পিস)/i);
+  if(qtyM){$("bazarQty").value=qtyM[1];filled=true;}
+  const rate=findAfter(["rate","price","দাম","per"]);
+  if(rate){$("bazarRate").value=rate;filled=true;}
+  if(total&&!rate){const q=+$("bazarQty").value||1;$("bazarRate").value=Math.round(total/q);filled=true;}
+  if(paid!=null){$("bazarPaid").value=paid;filled=true;}
+  else if(total&&baki!=null){$("bazarPaid").value=Math.max(0,total-baki);filled=true;}
+  updatePreview();return filled;
+}
+$("receiptUpload").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(receiptUrl)URL.revokeObjectURL(receiptUrl);
+  receiptUrl=URL.createObjectURL(f);
+  const img=$("receiptPreview");img.src=receiptUrl;img.classList.add("show");
+  $("ocrText").classList.remove("show");$("ocrText").textContent="";
+  window.__ocrKey="receiptReading";$("ocrStatus").textContent=t().receiptReading;
+  try{
+    await loadTesseract();
+    const {data}=await Tesseract.recognize(f,"eng+ben");
+    const text=(data&&data.text||"").trim();
+    if(!text)throw 0;
+    $("ocrText").textContent=text;$("ocrText").classList.add("show");
+    const filled=fillFromReceipt(text);
+    window.__ocrKey=filled?"receiptDone":"receiptFail";$("ocrStatus").textContent=t()[window.__ocrKey];
+  }catch(_){window.__ocrKey="receiptFail";$("ocrStatus").textContent=t().receiptFail;}
+  e.target.value="";
+});
+applyLang();
+</script>
+</body>
+</html>
