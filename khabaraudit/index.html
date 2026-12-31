@@ -132,6 +132,28 @@ form .field{margin-bottom:13px}.frow{display:grid;grid-template-columns:1fr 1fr;
 footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 @media(max-width:900px){.controls{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2,.phonewrap{grid-template-columns:1fr}.margincontrols{grid-template-columns:1fr 1fr}.channels{grid-template-columns:1fr}.note{margin-left:0}.actions{margin-left:0}}
 @media(max-width:560px){.wrap{padding:16px 13px 44px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:12px 8px;font-size:13px;min-height:48px}.kpis3{gap:9px}.kpi{padding:13px}.kpi .v{font-size:21px}.card{padding:17px}.btn{padding:11px 14px}table{min-width:780px}}
+
+/* Guided tour */
+.tourbtn{background:var(--green);border:1.5px solid var(--green);color:#fff;font-weight:800;border-radius:999px;padding:8px 18px;transition:all .25s var(--ease)}
+.tourbtn:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(20,83,45,.7)}
+.tourbtn:active{transform:scale(.96)}
+.tour-overlay{position:fixed;inset:0;background:rgba(20,32,24,.55);z-index:80;display:none}
+.tour-overlay.on{display:block}
+.tour-overlay.clear{background:transparent}
+.tour-spot{position:fixed;z-index:81;border:3px solid #f2c94c;border-radius:16px;box-shadow:0 0 0 9999px rgba(20,32,24,.55);pointer-events:none;display:none;transition:all .45s var(--ease)}
+.tour-spot.on{display:block}
+.tour-card{position:fixed;z-index:90;left:50%;bottom:22px;transform:translate(-50%,24px);width:min(520px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 50px -20px rgba(0,0,0,.55);padding:22px;opacity:0;pointer-events:none;transition:all .4s var(--ease)}
+.tour-card.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.tour-card h3{margin:0 34px 8px 0;font-family:Fraunces,"Noto Serif Bengali",serif;font-size:22px;line-height:1.2}
+.tour-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.tour-prog{font-size:12px;font-weight:800;color:var(--green2);letter-spacing:.05em;margin-bottom:8px}
+.tour-bar{height:6px;background:var(--mint);border-radius:99px;margin:14px 0 16px;overflow:hidden}
+.tour-bar i{display:block;height:100%;background:var(--green2);border-radius:99px;transition:width .4s var(--ease)}
+.tour-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tour-actions .spacer{flex:1}
+.tour-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--muted);transition:all .25s var(--ease)}
+.tour-x:hover{color:var(--red);border-color:var(--red);transform:rotate(90deg)}
+@media(max-width:560px){.tour-card{bottom:10px;padding:18px}.tour-actions .btn{flex:1;padding:12px 8px}.tour-actions .spacer{display:none}}
 </style>
 </head>
 <body>
@@ -139,7 +161,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 <header>
 <div class="stamp" aria-hidden="true">KA</div>
 <div class="brand"><h1 data-t="brand"></h1><p data-t="brandSub"></p></div>
-<div class="head-right"><span class="pill" data-t="noPos"></span><button class="langbtn" id="langBtn" type="button"></button></div>
+<div class="head-right"><span class="pill" data-t="noPos"></span><button class="tourbtn" id="tourBtn" type="button"></button><button class="langbtn" id="langBtn" type="button"></button></div>
 </header>
 <div class="hero">
 <div><h2 id="heroTitle"></h2><p data-t="heroSub"></p></div>
@@ -243,6 +265,19 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 </section>
 <footer data-t="footer"></footer>
 </div>
+
+<div class="tour-overlay" id="tourOverlay"></div>
+<div class="tour-spot" id="tourSpot"></div>
+<div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+<button class="tour-x" id="tourClose" type="button" aria-label="Close">✕</button>
+<div class="tour-prog" id="tourProg"></div>
+<h3 id="tourTitle"></h3><p id="tourBody"></p>
+<div class="tour-bar"><i id="tourBar"></i></div>
+<div class="tour-actions">
+<button class="btn quiet" id="tourSkip" type="button"></button><span class="spacer"></span>
+<button class="btn ghost" id="tourBack" type="button"></button>
+<button class="btn primary" id="tourNext" type="button"></button>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const T={
@@ -274,6 +309,15 @@ waFoot:"This updates live from the payout check and shopping tabs — the owner 
 howTitle:"How the owner uses it",
 how:["Download the settlement report from the Foodpanda, Foodi or Pathao Food partner portal.","Upload it here. Orders where money was cut extra are marked red, with the reason.","The manager writes down daily market shopping and supplier credit in one minute.","Every night the owner gets one WhatsApp message: sales, leak, shopping, credit due and price jumps."],
 footer:"KhabarAudit demo · Sample data only · Nothing you upload leaves this page",
+tourBtn:"▶ Guide",tourWelcomeTitle:"Welcome to KhabarAudit",tourWelcomeBody:"In under two minutes, see how it finds extra money cut from your orders, tracks market shopping and credit, and sends the owner a nightly summary. Nothing starts until you press Start.",tourStart:"Start tour",tourSkip:"Skip",tourBack:"Back",tourNext:"Next",tourDone:"Finish",tourClose:"Close tour",
+tourSteps:[["Upload the report","Download the settlement report from Foodpanda, Foodi or Pathao Food and upload it here. The sample report shows the format."],
+["Pick platform and rates","See all platforms together or one at a time. Put your real contract rate and VAT — the check updates at once."],
+["See the leak","This red box is the extra money cut. In the sample, ৳324 was cut extra from 5 orders."],
+["Order by order","Every suspicious order is marked red with the reason — commission overcharged, hidden fee, or a short cancelled-order refund. Turn on “Show only leaks” to see just those."],
+["Market shopping and credit","Upload a receipt photo and the items and amounts fill in for you to check and save. Cash paid and supplier credit stay clear."],
+["Profit on one dish","The same dish earns less on an app. Change price, cost and discount to see profit at the counter, on Foodi / Pathao, and on Foodpanda."],
+["Nightly WhatsApp summary","Every night at 11:30 the owner gets one message: sales, leak, shopping, credit due and price jumps. No login needed."],
+["That is the whole system","Upload report, see the leak, write the shopping, get the nightly message. Try the sample data now."]],
 toastCsv:n=>n+" orders checked from your report.",toastCsvBad:"That file could not be read. Download the sample report to see the format.",
 toastSample:"Sample report downloaded.",toastReset:"Demo reset to sample data.",toastCopy:"Message copied.",
 toastBakiPaid:s=>"Credit for "+s+" marked as paid.",toastSaved:(i,b)=>i+" saved"+(b>0?". Credit due "+b:". Fully paid."),
@@ -309,6 +353,15 @@ waFoot:"পেআউট যাচাই আর বাজারের ট্য�
 howTitle:"মালিক যেভাবে ব্যবহার করবেন",
 how:["ফুডপান্ডা, ফুডি বা পাঠাও ফুডের পার্টনার পোর্টাল থেকে সেটেলমেন্ট রিপোর্ট ডাউনলোড করুন।","এখানে আপলোড করুন। যেসব অর্ডারে বাড়তি টাকা কাটা হয়েছে সেগুলো কারণসহ লাল চিহ্নিত হবে।","ম্যানেজার এক মিনিটে প্রতিদিনের বাজার আর সরবরাহকারীর বাকি লিখে রাখবেন।","প্রতিরাতে মালিক একটি হোয়াটসঅ্যাপ বার্তা পাবেন: বিক্রি, লিক, বাজার, বাকি আর দাম বাড়ার খবর।"],
 footer:"খাবারঅডিট ডেমো · শুধু নমুনা তথ্য · আপলোড করা কিছুই এই পেজ ছেড়ে যায় না",
+tourBtn:"▶ গাইড",tourWelcomeTitle:"খাবারঅডিটে স্বাগতম",tourWelcomeBody:"দুই মিনিটের কম সময়ে দেখুন — কীভাবে অর্ডার থেকে বাড়তি কাটা টাকা ধরা পড়ে, বাজার ও বাকির হিসাব থাকে, আর মালিক রাতে হিসাবের বার্তা পান। শুরু বোতাম না চাপলে কিছুই শুরু হবে না।",tourStart:"ট্যুর শুরু করুন",tourSkip:"বাদ দিন",tourBack:"পেছনে",tourNext:"পরেরটি",tourDone:"শেষ করুন",tourClose:"ট্যুর বন্ধ করুন",
+tourSteps:[["রিপোর্ট আপলোড করুন","ফুডপান্ডা, ফুডি বা পাঠাও ফুড থেকে সেটেলমেন্ট রিপোর্ট ডাউনলোড করে এখানে আপলোড করুন। নমুনা রিপোর্টে ফরম্যাট দেখা যাবে।"],
+["প্ল্যাটফর্ম ও হার বেছে নিন","সব প্ল্যাটফর্ম একসাথে বা একটি একটি করে দেখুন। আসল চুক্তির হার ও ভ্যাট বসান — যাচাই সঙ্গে সঙ্গে হালনাগাদ হবে।"],
+["লিক দেখুন","এই লাল বাক্সটাই বাড়তি কাটা টাকা। নমুনায় ৫টি অর্ডার থেকে ৳৩২৪ বাড়তি কাটা হয়েছে।"],
+["অর্ডার ধরে ধরে","সন্দেহজনক প্রতিটি অর্ডার কারণসহ লাল চিহ্নিত — কমিশন বেশি কাটা, লুকানো ফি, বা বাতিল অর্ডারের ফেরত কম। শুধু এগুলো দেখতে “শুধু লিক দেখান” চালু করুন।"],
+["বাজার ও বাকি","রসিদের ছবি আপলোড করুন, জিনিস আর টাকার পরিমাণ ভরে যাবে — যাচাই করে সেভ করুন। নগদ দেওয়া আর সরবরাহকারীর বাকি পরিষ্কার থাকে।"],
+["এক ডিশের লাভ","একই ডিশে অ্যাপে লাভ কম। দাম, খরচ আর ছাড় বদলে কাউন্টার, ফুডি / পাঠাও আর ফুডপান্ডায় লাভ দেখুন।"],
+["রাতের হোয়াটসঅ্যাপ হিসাব","প্রতিরাত ১১:৩০-এ মালিক একটি বার্তা পাবেন: বিক্রি, লিক, বাজার, বাকি আর দাম বাড়ার খবর। লগইন লাগবে না।"],
+["এই হলো পুরো সিস্টেম","রিপোর্ট আপলোড, লিক দেখা, বাজার লেখা, রাতের বার্তা পাওয়া। এখন নমুনা তথ্য দিয়ে চেষ্টা করুন।"]],
 toastCsv:n=>"আপনার রিপোর্ট থেকে "+n+"টি অর্ডার যাচাই হয়েছে।",toastCsvBad:"ফাইলটি পড়া যায়নি। ফরম্যাট দেখতে নমুনা রিপোর্ট ডাউনলোড করুন।",
 toastSample:"নমুনা রিপোর্ট ডাউনলোড হয়েছে।",toastReset:"ডেমো নমুনা তথ্যে ফিরে গেছে।",toastCopy:"বার্তা কপি হয়েছে।",
 toastBakiPaid:s=>s+"-এর বাকি শোধ হিসেবে চিহ্নিত হয়েছে।",toastSaved:(i,b)=>i+" সেভ হয়েছে"+(b>0?"। বাকি "+b:"। পুরো শোধ।"),
@@ -432,6 +485,7 @@ function applyLang(){
   $("howList").innerHTML=L.how.map(s=>"<li>"+esc(s)+"</li>").join("");
   $("toast").classList.remove("show");$("toast").textContent="";
   $("ocrStatus").textContent=L[window.__ocrKey||"receiptNone"];
+  if(typeof renderTourText==="function")renderTourText();
   renderAudit();renderBazar();renderMargins();updatePreview();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
@@ -547,7 +601,52 @@ $("receiptUpload").addEventListener("change",async e=>{
   }catch(_){window.__ocrKey="receiptFail";$("ocrStatus").textContent=t().receiptFail;}
   e.target.value="";
 });
+// Guided tour: welcome popup first, tour starts only on Start click.
+const TOUR_TARGETS=[["audit",".actions"],["audit",".controls"],["audit","#panel-audit .kpis"],["audit","#panel-audit .tablecard"],["bazar",".receipt"],["margin","#channels"],["digest",".phone"],["digest",".phone"]];
+let tourIdx=-1; // -1 = welcome, 0..7 = steps
+function tourShow(){$("tourOverlay").classList.remove("clear");["tourOverlay","tourCard"].forEach(id=>$(id).classList.add("on"));renderTourText();positionTour();}
+function tourHide(){tourIdx=-1;["tourOverlay","tourCard","tourSpot"].forEach(id=>$(id).classList.remove("on"));}
+function switchTab(name){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===name));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+name));}
+function renderTourText(){
+  const L=t();$("tourBtn").textContent=L.tourBtn;$("tourClose").setAttribute("aria-label",L.tourClose);
+  $("tourSkip").textContent=L.tourSkip;$("tourBack").textContent=L.tourBack;
+  if(tourIdx<0){$("tourTitle").textContent=L.tourWelcomeTitle;$("tourBody").textContent=L.tourWelcomeBody;
+    $("tourProg").textContent="";$("tourBar").style.width="0%";$("tourBack").style.display="none";
+    $("tourNext").textContent=L.tourStart;return;}
+  const step=L.tourSteps[tourIdx];
+  $("tourTitle").textContent=step[0];$("tourBody").textContent=step[1];
+  $("tourProg").textContent=num(tourIdx+1)+" / "+num(L.tourSteps.length);
+  $("tourBar").style.width=((tourIdx+1)/L.tourSteps.length*100)+"%";
+  $("tourBack").style.display=tourIdx===0?"none":"";
+  $("tourNext").textContent=tourIdx===L.tourSteps.length-1?L.tourDone:L.tourNext;
+}
+function positionTour(){
+  const spot=$("tourSpot");
+  if(tourIdx<0||!$("tourCard").classList.contains("on")){spot.classList.remove("on");return;}
+  const[tab,sel]=TOUR_TARGETS[tourIdx];switchTab(tab);
+  const el=document.querySelector(sel);if(!el){spot.classList.remove("on");return;}
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(()=>{const r=el.getBoundingClientRect(),pad=8;
+    spot.style.left=Math.max(4,r.left-pad)+"px";spot.style.top=Math.max(4,r.top-pad)+"px";
+    spot.style.width=Math.min(innerWidth-8,r.width+pad*2)+"px";
+    spot.style.height=Math.min(innerHeight-8,r.height+pad*2)+"px";
+    spot.classList.add("on");$("tourOverlay").classList.add("clear");},420);
+}
+$("tourBtn").onclick=()=>{tourIdx=-1;tourShow();};
+$("tourSkip").onclick=tourHide;$("tourClose").onclick=tourHide;$("tourOverlay").onclick=tourHide;
+$("tourBack").onclick=()=>{if(tourIdx>0){tourIdx--;renderTourText();positionTour();}};
+$("tourNext").onclick=()=>{const total=t().tourSteps.length;
+  if(tourIdx>=total-1){tourHide();switchTab("audit");window.scrollTo({top:0,behavior:"smooth"});return;}
+  tourIdx++;renderTourText();positionTour();};
+addEventListener("resize",()=>{if($("tourCard").classList.contains("on"))positionTour();});
+addEventListener("keydown",e=>{if(!$("tourCard").classList.contains("on"))return;
+  if(e.key==="Escape")tourHide();
+  if(e.key==="ArrowRight")$("tourNext").click();
+  if(e.key==="ArrowLeft")$("tourBack").click();});
+
 applyLang();
+tourIdx=-1;tourShow();
 </script>
 </body>
 </html>
