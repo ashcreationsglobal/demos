@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KhabarAudit — Restaurant hisab, shohoj kore</title>
-<meta name="description" content="Foodpanda/Foodi payout leak, daily bazar ar supplier baki — ek jaygay. POS bodlate hobe na.">
+<title>KhabarAudit — Restaurant accounts, made simple</title>
+<meta name="description" content="Foodpanda and Foodi payout leaks, daily market shopping and supplier credit — all in one place. No need to change your POS.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f6f1e7;--ink:#1d2b23;--green:#14532d;--green2:#1b6b3a;--mustard:#d97706;--red:#b42318;--line:#ddd0b8;--card:#fffdf7;--muted:#6b6a5e}
@@ -62,91 +62,91 @@ footer{padding:8px 0 44px;color:var(--muted);font-size:14px;display:flex;justify
 @media(max-width:820px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.calc{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}.btn{grid-column:1/-1}section.panel{padding:18px}td{font-size:12.5px}}
 </style></head><body><div class="wrap">
 <header>
-  <div class="brand"><div class="stamp">KA</div><div><b>KhabarAudit</b><small data-en="Restaurant hisab, shohoj kore" data-bn="রেস্টুরেন্টের হিসাব, সহজ করে">Restaurant hisab, shohoj kore</small></div></div>
+  <div class="brand"><div class="stamp" data-en="KA" data-bn="খা">KA</div><div><b data-en="KhabarAudit" data-bn="খাবারঅডিট">KhabarAudit</b><small data-en="Restaurant accounts, made simple" data-bn="রেস্টুরেন্টের হিসাব, সহজ করে">Restaurant accounts, made simple</small></div></div>
   <button class="lang" id="langBtn" aria-label="Language">বাংলা</button>
 </header>
 <div class="hero">
   <div>
     <p class="kicker" data-en="For restaurant owners" data-bn="রেস্টুরেন্ট মালিকদের জন্য">For restaurant owners</p>
     <h1 data-en="Where did the money <em>actually</em> go?" data-bn="টাকাটা <em>আসলে</em> গেল কোথায়?">Where did the money <em>actually</em> go?</h1>
-    <p class="lede" data-en="Foodpanda, Foodi ar Pathao Food theke koto kata gelo, ajker bazar koto, supplier er baki koto — shob ek jaygay. Apnar POS bodlate hobe na." data-bn="ফুডপান্ডা, ফুডি আর পাঠাও ফুড থেকে কত কাটা গেল, আজকের বাজার কত, সাপ্লায়ারের বাকি কত — সব এক জায়গায়। আপনার POS বদলাতে হবে না।">Foodpanda, Foodi ar Pathao Food theke koto kata gelo, ajker bazar koto, supplier er baki koto — shob ek jaygay. Apnar POS bodlate hobe na.</p>
+    <p class="lede" data-en="See how much Foodpanda, Foodi and Pathao Food deducted, what today's market shopping cost, and how much supplier credit is due — all in one place. No need to change your POS." data-bn="ফুডপান্ডা, ফুডি আর পাঠাও ফুড থেকে কত কাটা গেল, আজকের বাজার কত, সাপ্লায়ারের বাকি কত — সব এক জায়গায়। আপনার পিওএস বদলাতে হবে না।">See how much Foodpanda, Foodi and Pathao Food deducted, what today's market shopping cost, and how much supplier credit is due — all in one place. No need to change your POS.</p>
   </div>
-  <aside class="note"><b data-en="Sample data diye demo." data-bn="স্যাম্পল ডেটা দিয়ে ডেমো।">Sample data diye demo.</b><br><span data-en="Niche ja dekhchen shob udahoron. Apnar asol report dile ekibhabe hisab ber hobe." data-bn="নিচে যা দেখছেন সব উদাহরণ। আপনার আসল রিপোর্ট দিলে একইভাবে হিসাব বের হবে।">Niche ja dekhchen shob udahoron. Apnar asol report dile ekibhabe hisab ber hobe.</span></aside>
+  <aside class="note"><b data-en="Demo with sample data." data-bn="স্যাম্পল ডেটা দিয়ে ডেমো।">Demo with sample data.</b><br><span data-en="Everything below is an example. Give us your real report and the accounts will be worked out the same way." data-bn="নিচে যা দেখছেন সব উদাহরণ। আপনার আসল রিপোর্ট দিলে একইভাবে হিসাব বের হবে।">Everything below is an example. Give us your real report and the accounts will be worked out the same way.</span></aside>
 </div>
 <nav class="tabs" role="tablist">
   <button class="on" data-tab="audit" data-en="1 · Payout check" data-bn="১ · পেআউট চেক">1 · Payout check</button>
-  <button data-tab="bazar" data-en="2 · Bazar &amp; baki" data-bn="২ · বাজার ও বাকি">2 · Bazar &amp; baki</button>
+  <button data-tab="bazar" data-en="2 · Market shopping &amp; credit" data-bn="২ · বাজার ও বাকি">2 · Market shopping &amp; credit</button>
   <button data-tab="dish" data-en="3 · Dish profit" data-bn="৩ · ডিশের লাভ">3 · Dish profit</button>
-  <button data-tab="digest" data-en="4 · Nightly WhatsApp" data-bn="৪ · রাতের WhatsApp">4 · Nightly WhatsApp</button>
+  <button data-tab="digest" data-en="4 · Nightly WhatsApp" data-bn="৪ · রাতের হোয়াটসঅ্যাপ">4 · Nightly WhatsApp</button>
 </nav>
 <section class="panel on" id="audit">
-  <h2 data-en="Platform koto katlo, koto paoar kotha chilo" data-bn="প্ল্যাটফর্ম কত কাটল, কত পাওয়ার কথা ছিল">Platform koto katlo, koto paoar kotha chilo</h2>
-  <p class="sub" data-en="Weekly settlement report upload korlei prottek order miliye dekha hoy. Beshi kata porle lal dag diye dekhay." data-bn="সাপ্তাহিক সেটেলমেন্ট রিপোর্ট আপলোড করলেই প্রতিটি অর্ডার মিলিয়ে দেখা হয়। বেশি কাটা পড়লে লাল দাগ দিয়ে দেখায়।">Weekly settlement report upload korlei prottek order miliye dekha hoy. Beshi kata porle lal dag diye dekhay.</p>
+  <h2 data-en="What the platform deducted vs. what you should have received" data-bn="প্ল্যাটফর্ম কত কাটল, কত পাওয়ার কথা ছিল">What the platform deducted vs. what you should have received</h2>
+  <p class="sub" data-en="Upload the weekly settlement report and every order is checked line by line. Any extra deduction is marked in red." data-bn="সাপ্তাহিক সেটেলমেন্ট রিপোর্ট আপলোড করলেই প্রতিটি অর্ডার মিলিয়ে দেখা হয়। বেশি কাটা পড়লে লাল দাগ দিয়ে দেখায়।">Upload the weekly settlement report and every order is checked line by line. Any extra deduction is marked in red.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
-    <button class="btn" id="aCheck" type="button" data-en="Sample diye check korun" data-bn="স্যাম্পল দিয়ে চেক করুন">Sample diye check korun</button>
-    <label class="btn" style="background:#fff;color:var(--green);border:1.5px solid var(--green);cursor:pointer"><span data-en="CSV report upload" data-bn="CSV রিপোর্ট আপলোড">CSV report upload</span><input id="aFile" type="file" accept=".csv,text/csv" hidden></label>
+    <button class="btn" id="aCheck" type="button" data-en="Check with sample data" data-bn="স্যাম্পল দিয়ে চেক করুন">Check with sample data</button>
+    <label class="btn" style="background:#fff;color:var(--green);border:1.5px solid var(--green);cursor:pointer"><span data-en="CSV report upload" data-bn="সিএসভি রিপোর্ট আপলোড">CSV report upload</span><input id="aFile" type="file" accept=".csv,text/csv" hidden></label>
     <span id="aMsg" style="align-self:center;color:var(--muted)"></span>
   </div>
   <div class="grid">
-    <div class="stat"><small data-en="Mot bikri (online)" data-bn="মোট বিক্রি (অনলাইন)">Mot bikri (online)</small><b id="aSales">৳7,000</b></div>
-    <div class="stat bad"><small data-en="Beshi kata (leak)" data-bn="বেশি কাটা (লিক)">Beshi kata (leak)</small><b id="aLeak">৳324</b></div>
-    <div class="stat"><small data-en="Sondehojonok order" data-bn="সন্দেহজনক অর্ডার">Sondehojonok order</small><b id="aFlag">3</b></div>
+    <div class="stat"><small data-en="Total sales (online)" data-bn="মোট বিক্রি (অনলাইন)">Total sales (online)</small><b id="aSales">৳7,000</b></div>
+    <div class="stat bad"><small data-en="Extra deducted (leak)" data-bn="বেশি কাটা (লিক)">Extra deducted (leak)</small><b id="aLeak">৳324</b></div>
+    <div class="stat"><small data-en="Orders to question" data-bn="সন্দেহজনক অর্ডার">Orders to question</small><b id="aFlag">3</b></div>
   </div>
   <div style="overflow-x:auto"><table>
-    <tr><th>Order</th><th>Platform</th><th data-en="Bikri" data-bn="বিক্রি">Bikri</th><th data-en="Paoar kotha" data-bn="পাওয়ার কথা">Paoar kotha</th><th data-en="Peyechen" data-bn="পেয়েছেন">Peyechen</th><th></th></tr><tbody id="aRows">
+    <tr><th data-en="Order" data-bn="অর্ডার">Order</th><th data-en="Platform" data-bn="প্ল্যাটফর্ম">Platform</th><th data-en="Sales" data-bn="বিক্রি">Sales</th><th data-en="Should receive" data-bn="পাওয়ার কথা">Should receive</th><th data-en="Received" data-bn="পেয়েছেন">Received</th><th></th></tr><tbody id="aRows">
     <tr><td>#FP-8841</td><td>Foodpanda</td><td>৳850</td><td>৳612</td><td>৳540</td><td class="flag">−৳72</td></tr>
-    <tr><td>#FP-8856</td><td>Foodpanda</td><td>৳1,240</td><td>৳893</td><td>৳893</td><td class="ok">thik ache</td></tr>
+    <tr><td>#FP-8856</td><td>Foodpanda</td><td>৳1,240</td><td>৳893</td><td>৳893</td><td class="ok">Correct</td></tr>
     <tr><td>#FD-2210</td><td>Foodi</td><td>৳620</td><td>৳465</td><td>৳398</td><td class="flag">−৳67</td></tr>
-    <tr><td>#PF-0934</td><td>Pathao Food</td><td>৳980</td><td>৳706</td><td>৳706</td><td class="ok">thik ache</td></tr>
+    <tr><td>#PF-0934</td><td>Pathao Food</td><td>৳980</td><td>৳706</td><td>৳706</td><td class="ok">Correct</td></tr>
     <tr><td>#FP-8902</td><td>Foodpanda</td><td>৳1,510</td><td>৳1,087</td><td>৳902</td><td class="flag">−৳185</td></tr></tbody>
   </table></div>
-  <p style="margin-top:14px"><span class="sample" data-en="Sample hisab" data-bn="স্যাম্পল হিসাব">Sample hisab</span></p>
+  <p style="margin-top:14px"><span class="sample" data-en="Sample accounts" data-bn="স্যাম্পল হিসাব">Sample accounts</span></p>
 </section>
 <section class="panel" id="bazar">
-  <h2 data-en="Ajker bazar, supplier er baki" data-bn="আজকের বাজার, সাপ্লায়ারের বাকি">Ajker bazar, supplier er baki</h2>
-  <p class="sub" data-en="Manager shudhu likhe dibe ki kinlo, koto taka, koto baki. Khata harabe na, hisab o bhul hobe na. Niche nije ekta entry diye dekhun." data-bn="ম্যানেজার শুধু লিখে দেবে কী কিনল, কত টাকা, কত বাকি। খাতা হারাবে না, হিসাবও ভুল হবে না। নিচে নিজে একটা এন্ট্রি দিয়ে দেখুন।">Manager shudhu likhe dibe ki kinlo, koto taka, koto baki. Khata harabe na, hisab o bhul hobe na. Niche nije ekta entry diye dekhun.</p>
+  <h2 data-en="Today's market shopping and supplier credit" data-bn="আজকের বাজার, সাপ্লায়ারের বাকি">Today's market shopping and supplier credit</h2>
+  <p class="sub" data-en="The manager only writes what was bought, the total cost, and how much is on credit. No lost notebook, no wrong totals. Try adding an entry below." data-bn="ম্যানেজার শুধু লিখে দেবে কী কিনল, কত টাকা, কত বাকি। খাতা হারাবে না, হিসাবও ভুল হবে না। নিচে নিজে একটা এন্ট্রি দিয়ে দেখুন।">The manager only writes what was bought, the total cost, and how much is on credit. No lost notebook, no wrong totals. Try adding an entry below.</p>
   <form id="bazarForm">
-    <input id="fItem" required placeholder="Ki kinlen? Jemon: Murgi 20 kg" aria-label="Item">
-    <input id="fTotal" required type="number" min="1" placeholder="Mot taka ৳" aria-label="Total">
-    <input id="fBaki" type="number" min="0" placeholder="Baki ৳" aria-label="Baki">
-    <button class="btn" type="submit" data-en="Jog korun" data-bn="যোগ করুন">Jog korun</button>
+    <input id="fItem" required placeholder="What was bought? E.g. Chicken 20 kg" data-en-ph="What was bought? E.g. Chicken 20 kg" data-bn-ph="কী কিনলেন? যেমন: মুরগি ২০ কেজি" aria-label="Item">
+    <input id="fTotal" required type="number" min="1" placeholder="Total cost ৳" data-en-ph="Total cost ৳" data-bn-ph="মোট টাকা ৳" aria-label="Total">
+    <input id="fBaki" type="number" min="0" placeholder="On credit ৳" data-en-ph="On credit ৳" data-bn-ph="বাকি ৳" aria-label="Credit due">
+    <button class="btn" type="submit" data-en="Add entry" data-bn="যোগ করুন">Add entry</button>
   </form>
   <ul class="ledger" id="ledger"></ul>
   <div class="grid" style="margin-top:18px">
-    <div class="stat"><small data-en="Ajker mot bazar" data-bn="আজকের মোট বাজার">Ajker mot bazar</small><b id="sumTotal">৳0</b></div>
-    <div class="stat bad"><small data-en="Mot baki due" data-bn="মোট বাকি বকেয়া">Mot baki due</small><b id="sumBaki">৳0</b></div>
-    <div class="stat good"><small data-en="Nagad deya hoyeche" data-bn="নগদ দেওয়া হয়েছে">Nagad deya hoyeche</small><b id="sumCash">৳0</b></div>
+    <div class="stat"><small data-en="Total market shopping today" data-bn="আজকের মোট বাজার">Total market shopping today</small><b id="sumTotal">৳0</b></div>
+    <div class="stat bad"><small data-en="Total credit due" data-bn="মোট বাকি বকেয়া">Total credit due</small><b id="sumBaki">৳0</b></div>
+    <div class="stat good"><small data-en="Paid in cash" data-bn="নগদ দেওয়া হয়েছে">Paid in cash</small><b id="sumCash">৳0</b></div>
   </div>
 </section>
 <section class="panel" id="dish">
-  <h2 data-en="Ek plate e ashole koto thake?" data-bn="এক প্লেটে আসলে কত থাকে?">Ek plate e ashole koto thake?</h2>
-  <p class="sub" data-en="Counter e bechle ek rokom, Foodpanda te commission kete arek rokom. Dam bosiye nije dekhun." data-bn="কাউন্টারে বেচলে এক রকম, ফুডপান্ডায় কমিশন কেটে আরেক রকম। দাম বসিয়ে নিজে দেখুন।">Counter e bechle ek rokom, Foodpanda te commission kete arek rokom. Dam bosiye nije dekhun.</p>
+  <h2 data-en="How much is really left from one plate?" data-bn="এক প্লেটে আসলে কত থাকে?">How much is really left from one plate?</h2>
+  <p class="sub" data-en="Selling at the counter leaves one amount; Foodpanda commission leaves another. Enter your prices and see for yourself." data-bn="কাউন্টারে বেচলে এক রকম, ফুডপান্ডায় কমিশন কেটে আরেক রকম। দাম বসিয়ে নিজে দেখুন।">Selling at the counter leaves one amount; Foodpanda commission leaves another. Enter your prices and see for yourself.</p>
   <div class="calc">
     <div>
-      <label class="f"><span data-en="Dish er dam (৳)" data-bn="ডিশের দাম (৳)">Dish er dam (৳)</span><input id="dPrice" type="number" value="350" min="1"></label>
-      <label class="f"><span data-en="Banate khoroch (৳)" data-bn="বানাতে খরচ (৳)">Banate khoroch (৳)</span><input id="dCost" type="number" value="140" min="0"></label>
+      <label class="f"><span data-en="Dish price (৳)" data-bn="ডিশের দাম (৳)">Dish price (৳)</span><input id="dPrice" type="number" value="350" min="1"></label>
+      <label class="f"><span data-en="Cost to make (৳)" data-bn="বানাতে খরচ (৳)">Cost to make (৳)</span><input id="dCost" type="number" value="140" min="0"></label>
       <label class="f"><span data-en="Platform commission (%)" data-bn="প্ল্যাটফর্ম কমিশন (%)">Platform commission (%)</span><input id="dComm" type="number" value="28" min="0" max="60"></label>
     </div>
     <div class="result">
-      <small data-en="Foodpanda diye bechle plate proti thake" data-bn="ফুডপান্ডা দিয়ে বেচলে প্লেট প্রতি থাকে">Foodpanda diye bechle plate proti thake</small>
+      <small data-en="Left per plate when sold through Foodpanda" data-bn="ফুডপান্ডা দিয়ে বেচলে প্লেট প্রতি থাকে">Left per plate when sold through Foodpanda</small>
       <b class="big" id="rNet">৳112</b>
-      <div class="row"><span data-en="Counter e thakto" data-bn="কাউন্টারে থাকত">Counter e thakto</span><span id="rCounter">৳210</span></div>
-      <div class="row"><span data-en="Commission katlo" data-bn="কমিশন কাটল">Commission katlo</span><span id="rComm">−৳98</span></div>
-      <div class="row"><span>Margin</span><span id="rMargin">32%</span></div>
+      <div class="row"><span data-en="At the counter it would be" data-bn="কাউন্টারে থাকত">At the counter it would be</span><span id="rCounter">৳210</span></div>
+      <div class="row"><span data-en="Commission deducted" data-bn="কমিশন কাটল">Commission deducted</span><span id="rComm">−৳98</span></div>
+      <div class="row"><span data-en="Margin" data-bn="মার্জিন">Margin</span><span id="rMargin">32%</span></div>
     </div>
   </div>
 </section>
 <section class="panel" id="digest">
-  <h2 data-en="Raat 11:30 tay WhatsApp e diner hisab" data-bn="রাত ১১:৩০টায় WhatsApp-এ দিনের হিসাব">Raat 11:30 tay WhatsApp e diner hisab</h2>
-  <p class="sub" data-en="Dashboard khulte hobe na. Dokan bondho howar por ekta message ei bujhben din ta kemon gelo." data-bn="ড্যাশবোর্ড খুলতে হবে না। দোকান বন্ধ হওয়ার পর একটা মেসেজেই বুঝবেন দিনটা কেমন গেল।">Dashboard khulte hobe na. Dokan bondho howar por ekta message ei bujhben din ta kemon gelo.</p>
+  <h2 data-en="The day's accounts on WhatsApp at 11:30 PM" data-bn="রাত ১১:৩০টায় হোয়াটসঅ্যাপে দিনের হিসাব">The day's accounts on WhatsApp at 11:30 PM</h2>
+  <p class="sub" data-en="No need to open a dashboard. One message after closing tells you how the day went." data-bn="ড্যাশবোর্ড খুলতে হবে না। দোকান বন্ধ হওয়ার পর একটা মেসেজেই বুঝবেন দিনটা কেমন গেল।">No need to open a dashboard. One message after closing tells you how the day went.</p>
   <div class="phone"><div class="screen">
-    <div class="wa-head"><div class="av">KA</div><div><b>KhabarAudit</b><br><small style="color:#667781">online</small></div></div>
+    <div class="wa-head"><div class="av" data-en="KA" data-bn="খা">KA</div><div><b data-en="KhabarAudit" data-bn="খাবারঅডিট">KhabarAudit</b><br><small style="color:#667781" data-en="online" data-bn="অনলাইন">online</small></div></div>
     <div class="bubble" id="waBubble"></div>
   </div></div>
 </section>
 <footer>
-  <span>KhabarAudit · ASH Creations</span>
-  <span data-en="Demo — sample data. Asol system e apnar nijer hisab bosbe." data-bn="ডেমো — স্যাম্পল ডেটা। আসল সিস্টেমে আপনার নিজের হিসাব বসবে।">Demo — sample data. Asol system e apnar nijer hisab bosbe.</span>
+  <span data-en="KhabarAudit · ASH Creations" data-bn="খাবারঅডিট · এএসএইচ ক্রিয়েশনস">KhabarAudit · ASH Creations</span>
+  <span data-en="Demo — sample data. In the real system, your own accounts will be entered." data-bn="ডেমো — স্যাম্পল ডেটা। আসল সিস্টেমে আপনার নিজের হিসাব বসবে।">Demo — sample data. In the real system, your own accounts will be entered.</span>
 </footer>
 </div>
 <script>
@@ -160,18 +160,21 @@ document.getElementById('langBtn').onclick=function(){
   lang=lang==='en'?'bn':'en';this.textContent=lang==='en'?'বাংলা':'English';
   document.documentElement.lang=lang==='en'?'en':'bn';
   document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.dataset[lang]});
-  renderLedger();
+  document.querySelectorAll('[data-en-ph]').forEach(function(el){el.placeholder=el.dataset[lang+'Ph']});
+  document.title=lang==='bn'?'খাবারঅডিট — রেস্টুরেন্টের হিসাব, সহজ করে':'KhabarAudit — Restaurant accounts, made simple';
+  renderLedger();calcDish();runAudit(lastAuditRows,lastAuditLabel);
 };
 var rows=[
- {item:'Murgi (broiler) 25 kg — Karim Bhai',total:5625,baki:900},
- {item:'Peyaj + alu — New Market',total:860,baki:0}
+ {itemEn:'Chicken (broiler) 25 kg — Karim',itemBn:'মুরগি (ব্রয়লার) ২৫ কেজি — করিম',total:5625,baki:900},
+ {itemEn:'Onion + potato — New Market',itemBn:'পেঁয়াজ + আলু — নিউ মার্কেট',total:860,baki:0}
 ];
-function fmt(n){return '৳'+n.toLocaleString('en-IN')}
+function fmt(n){return '৳'+n.toLocaleString(lang==='bn'?'bn-BD':'en-IN')}
+function num(n){return n.toLocaleString(lang==='bn'?'bn-BD':'en-IN')}
 function renderLedger(){
   var ul=document.getElementById('ledger');ul.innerHTML='';var t=0,b=0;
   rows.forEach(function(r){t+=r.total;b+=r.baki;
     var li=document.createElement('li');
-    li.innerHTML='<span>'+r.item+(r.baki?' <span class="baki">· baki '+fmt(r.baki)+'</span>':'')+'</span><span class="amt">'+fmt(r.total)+'</span>';
+    li.innerHTML='<span>'+(lang==='bn'?(r.itemBn||r.item):(r.itemEn||r.item))+(r.baki?' <span class="baki">· '+(lang==='bn'?'বাকি':'credit due')+' '+fmt(r.baki)+'</span>':'')+'</span><span class="amt">'+fmt(r.total)+'</span>';
     ul.appendChild(li);});
   document.getElementById('sumTotal').textContent=fmt(t);
   document.getElementById('sumBaki').textContent=fmt(b);
@@ -191,14 +194,14 @@ function calcDish(){
   document.getElementById('rNet').textContent=fmt(net);
   document.getElementById('rCounter').textContent=fmt(p-c);
   document.getElementById('rComm').textContent='−'+fmt(comm);
-  document.getElementById('rMargin').textContent=(p?Math.round(net/p*100):0)+'%';
+  document.getElementById('rMargin').textContent=num(p?Math.round(net/p*100):0)+(lang==='bn'?'%':'%');
 }
 ['dPrice','dCost','dComm'].forEach(function(id){document.getElementById(id).oninput=calcDish});
 function renderWa(t,b){
   var msg=lang==='bn'
-   ?'আসসালামু আলাইকুম! আজকের হিসাব:\n\nঅনলাইন বিক্রি যাচাই: ৳7,000\nবেশি কাটা ধরা পড়েছে: ৳324 (3টি অর্ডার)\nআজকের বাজার: '+fmt(t)+'\nসাপ্লায়ার বাকি: '+fmt(b)+'\n\nদাম বেড়েছে: মুরগি ৳200 → ৳225 (+13%)\n\nকরণীয়: ফুডপান্ডা/ফুডির ওই 3টি অর্ডারে ডিসপিউট খুলুন।'
-   :'Assalamu Alaikum! Aajker hisab:\n\nOnline bikri check: ৳7,000\nBeshi kata dhora poreche: ৳324 (3 order)\nAajker bazar: '+fmt(t)+'\nSupplier baki: '+fmt(b)+'\n\nDam bereche: Murgi ৳200 → ৳225 (+13%)\n\nKoroniyo: Foodpanda/Foodi er oi 3 order e dispute khulun.';
-  document.getElementById('waBubble').innerHTML=msg.replace(/\n/g,'<br>')+'<span class="t">11:30 PM ✓✓</span>';
+   ?'আসসালামু আলাইকুম! আজকের হিসাব:\n\nঅনলাইন বিক্রি যাচাই: '+fmt(7000)+'\nবেশি কাটা ধরা পড়েছে: '+fmt(324)+' ('+num(3)+'টি অর্ডার)\nআজকের বাজার: '+fmt(t)+'\nসাপ্লায়ার বাকি: '+fmt(b)+'\n\nদাম বেড়েছে: মুরগি '+fmt(200)+' → '+fmt(225)+' (+'+num(13)+'%)\n\nকরণীয়: ফুডপান্ডা/ফুডির ওই '+num(3)+'টি অর্ডারে ডিসপিউট খুলুন।'
+   :'Hello! Here are today\'s accounts:\n\nOnline sales checked: '+fmt(7000)+'\nExtra deductions found: '+fmt(324)+' (3 orders)\nMarket shopping today: '+fmt(t)+'\nSupplier credit due: '+fmt(b)+'\n\nPrice rise: Chicken '+fmt(200)+' → '+fmt(225)+' (+13%)\n\nAction needed: Open a dispute for those 3 Foodpanda/Foodi orders.';
+  document.getElementById('waBubble').innerHTML=msg.replace(/\n/g,'<br>')+'<span class="t">'+(lang==='bn'?'রাত ১১:৩০':'11:30 PM')+' ✓✓</span>';
 }
 
 var auditRows=[
@@ -209,18 +212,22 @@ var auditRows=[
  {id:'#FP-8902',platform:'Foodpanda',gross:1510,expected:1087,received:902},
  {id:'#FD-2244',platform:'Foodi',gross:1800,expected:1350,received:1350}
 ];
+var lastAuditRows=auditRows,lastAuditLabel='Sample';
+function bnText(x){var m={Foodpanda:'ফুডপান্ডা',Foodi:'ফুডি','Pathao Food':'পাঠাও ফুড'};if(m[x])return m[x];
+  return String(x).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]}).replace(/FP/g,'এফপি').replace(/FD/g,'এফডি').replace(/PF/g,'পিএফ');}
 function runAudit(rows,label){
+  lastAuditRows=rows;lastAuditLabel=label;
   var sales=0,leak=0,flag=0,html='';
   rows.forEach(function(r){sales+=r.gross;var diff=r.expected-r.received;
     if(diff>2){leak+=diff;flag++;}
-    html+='<tr><td>'+r.id+'</td><td>'+r.platform+'</td><td>'+fmt(r.gross)+'</td><td>'+fmt(r.expected)+'</td><td>'+fmt(r.received)+'</td><td class="'+(diff>2?'flag':'ok')+'">'+(diff>2?'−'+fmt(diff):(lang==='bn'?'ঠিক আছে':'thik ache'))+'</td></tr>';});
+    html+='<tr><td>'+(lang==='bn'?bnText(r.id):r.id)+'</td><td>'+(lang==='bn'?bnText(r.platform):r.platform)+'</td><td>'+fmt(r.gross)+'</td><td>'+fmt(r.expected)+'</td><td>'+fmt(r.received)+'</td><td class="'+(diff>2?'flag':'ok')+'">'+(diff>2?'−'+fmt(diff):(lang==='bn'?'ঠিক আছে':'Correct'))+'</td></tr>';});
   document.getElementById('aRows').innerHTML=html;
   document.getElementById('aSales').textContent=fmt(sales);
   document.getElementById('aLeak').textContent=fmt(leak);
-  document.getElementById('aFlag').textContent=flag;
-  document.getElementById('aMsg').textContent=label+(lang==='bn'?' — চেক শেষ':' — check done');
+  document.getElementById('aFlag').textContent=num(flag);
+  document.getElementById('aMsg').textContent=(lang==='bn'&&label==='Sample'?'স্যাম্পল':label)+(lang==='bn'?' — চেক শেষ':' — check done');
 }
-document.getElementById('aCheck').onclick=function(){runAudit(auditRows,lang==='bn'?'স্যাম্পল':'Sample')};
+document.getElementById('aCheck').onclick=function(){runAudit(auditRows,'Sample')};
 document.getElementById('aFile').onchange=function(){
   var f=this.files[0];if(!f)return;
   f.text().then(function(txt){
@@ -228,11 +235,11 @@ document.getElementById('aFile').onchange=function(){
     var head=lines[0].toLowerCase().split(',').map(function(x){return x.trim()});
     function idx(names){for(var i=0;i<names.length;i++){var j=head.indexOf(names[i]);if(j>-1)return j}return -1}
     var iId=idx(['order','order_id','id']),iPl=idx(['platform']),iGr=idx(['gross','gross_sale','sale','bikri']),iEx=idx(['expected','expected_net','paoar_kotha']),iRe=idx(['received','actual_payout','payout','peyechen']);
-    if(iGr<0||iEx<0||iRe<0){document.getElementById('aMsg').textContent=lang==='bn'?'CSV কলাম মিলল না: gross, expected, received লাগবে':'CSV columns missing: gross, expected, received needed';return;}
+    if(iGr<0||iEx<0||iRe<0){document.getElementById('aMsg').textContent=lang==='bn'?'সিএসভি কলাম মিলল না: প্রয়োজনীয় কলাম পাওয়া যায়নি':'CSV columns missing: gross, expected, received needed';return;}
     var rows=lines.slice(1).filter(function(l){return l.trim()}).map(function(l,n){var c=l.split(',');
       return{id:iId>-1?c[iId]:'#'+(n+1),platform:iPl>-1?c[iPl]:'—',gross:+c[iGr]||0,expected:+c[iEx]||0,received:+c[iRe]||0};});
     runAudit(rows,f.name);
   });
 };
-renderLedger();calcDish();runAudit(auditRows,lang==='bn'?'স্যাম্পল':'Sample');
+renderLedger();calcDish();runAudit(auditRows,'Sample');
 </script></body></html>
