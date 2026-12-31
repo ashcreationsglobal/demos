@@ -82,18 +82,23 @@ footer{padding:8px 0 44px;color:var(--muted);font-size:14px;display:flex;justify
 <section class="panel on" id="audit">
   <h2 data-en="Platform koto katlo, koto paoar kotha chilo" data-bn="প্ল্যাটফর্ম কত কাটল, কত পাওয়ার কথা ছিল">Platform koto katlo, koto paoar kotha chilo</h2>
   <p class="sub" data-en="Weekly settlement report upload korlei prottek order miliye dekha hoy. Beshi kata porle lal dag diye dekhay." data-bn="সাপ্তাহিক সেটেলমেন্ট রিপোর্ট আপলোড করলেই প্রতিটি অর্ডার মিলিয়ে দেখা হয়। বেশি কাটা পড়লে লাল দাগ দিয়ে দেখায়।">Weekly settlement report upload korlei prottek order miliye dekha hoy. Beshi kata porle lal dag diye dekhay.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+    <button class="btn" id="aCheck" type="button" data-en="Sample diye check korun" data-bn="স্যাম্পল দিয়ে চেক করুন">Sample diye check korun</button>
+    <label class="btn" style="background:#fff;color:var(--green);border:1.5px solid var(--green);cursor:pointer"><span data-en="CSV report upload" data-bn="CSV রিপোর্ট আপলোড">CSV report upload</span><input id="aFile" type="file" accept=".csv,text/csv" hidden></label>
+    <span id="aMsg" style="align-self:center;color:var(--muted)"></span>
+  </div>
   <div class="grid">
-    <div class="stat"><small data-en="Mot bikri (online)" data-bn="মোট বিক্রি (অনলাইন)">Mot bikri (online)</small><b>৳7,000</b></div>
-    <div class="stat bad"><small data-en="Beshi kata (leak)" data-bn="বেশি কাটা (লিক)">Beshi kata (leak)</small><b>৳324</b></div>
-    <div class="stat"><small data-en="Sondehojonok order" data-bn="সন্দেহজনক অর্ডার">Sondehojonok order</small><b>5</b></div>
+    <div class="stat"><small data-en="Mot bikri (online)" data-bn="মোট বিক্রি (অনলাইন)">Mot bikri (online)</small><b id="aSales">৳7,000</b></div>
+    <div class="stat bad"><small data-en="Beshi kata (leak)" data-bn="বেশি কাটা (লিক)">Beshi kata (leak)</small><b id="aLeak">৳324</b></div>
+    <div class="stat"><small data-en="Sondehojonok order" data-bn="সন্দেহজনক অর্ডার">Sondehojonok order</small><b id="aFlag">3</b></div>
   </div>
   <div style="overflow-x:auto"><table>
-    <tr><th>Order</th><th>Platform</th><th data-en="Bikri" data-bn="বিক্রি">Bikri</th><th data-en="Paoar kotha" data-bn="পাওয়ার কথা">Paoar kotha</th><th data-en="Peyechen" data-bn="পেয়েছেন">Peyechen</th><th></th></tr>
+    <tr><th>Order</th><th>Platform</th><th data-en="Bikri" data-bn="বিক্রি">Bikri</th><th data-en="Paoar kotha" data-bn="পাওয়ার কথা">Paoar kotha</th><th data-en="Peyechen" data-bn="পেয়েছেন">Peyechen</th><th></th></tr><tbody id="aRows">
     <tr><td>#FP-8841</td><td>Foodpanda</td><td>৳850</td><td>৳612</td><td>৳540</td><td class="flag">−৳72</td></tr>
     <tr><td>#FP-8856</td><td>Foodpanda</td><td>৳1,240</td><td>৳893</td><td>৳893</td><td class="ok">thik ache</td></tr>
     <tr><td>#FD-2210</td><td>Foodi</td><td>৳620</td><td>৳465</td><td>৳398</td><td class="flag">−৳67</td></tr>
     <tr><td>#PF-0934</td><td>Pathao Food</td><td>৳980</td><td>৳706</td><td>৳706</td><td class="ok">thik ache</td></tr>
-    <tr><td>#FP-8902</td><td>Foodpanda</td><td>৳1,510</td><td>৳1,087</td><td>৳902</td><td class="flag">−৳185</td></tr>
+    <tr><td>#FP-8902</td><td>Foodpanda</td><td>৳1,510</td><td>৳1,087</td><td>৳902</td><td class="flag">−৳185</td></tr></tbody>
   </table></div>
   <p style="margin-top:14px"><span class="sample" data-en="Sample hisab" data-bn="স্যাম্পল হিসাব">Sample hisab</span></p>
 </section>
@@ -191,9 +196,43 @@ function calcDish(){
 ['dPrice','dCost','dComm'].forEach(function(id){document.getElementById(id).oninput=calcDish});
 function renderWa(t,b){
   var msg=lang==='bn'
-   ?'আসসালামু আলাইকুম! আজকের হিসাব:\n\nঅনলাইন বিক্রি যাচাই: ৳7,000\nবেশি কাটা ধরা পড়েছে: ৳324 (5টি অর্ডার)\nআজকের বাজার: '+fmt(t)+'\nসাপ্লায়ার বাকি: '+fmt(b)+'\n\nদাম বেড়েছে: মুরগি ৳200 → ৳225 (+13%)\n\nকরণীয়: ফুডপান্ডা/ফুডির ওই 5টি অর্ডারে ডিসপিউট খুলুন।'
-   :'Assalamu Alaikum! Aajker hisab:\n\nOnline bikri check: ৳7,000\nBeshi kata dhora poreche: ৳324 (5 order)\nAajker bazar: '+fmt(t)+'\nSupplier baki: '+fmt(b)+'\n\nDam bereche: Murgi ৳200 → ৳225 (+13%)\n\nKoroniyo: Foodpanda/Foodi er oi 5 order e dispute khulun.';
+   ?'আসসালামু আলাইকুম! আজকের হিসাব:\n\nঅনলাইন বিক্রি যাচাই: ৳7,000\nবেশি কাটা ধরা পড়েছে: ৳324 (3টি অর্ডার)\nআজকের বাজার: '+fmt(t)+'\nসাপ্লায়ার বাকি: '+fmt(b)+'\n\nদাম বেড়েছে: মুরগি ৳200 → ৳225 (+13%)\n\nকরণীয়: ফুডপান্ডা/ফুডির ওই 3টি অর্ডারে ডিসপিউট খুলুন।'
+   :'Assalamu Alaikum! Aajker hisab:\n\nOnline bikri check: ৳7,000\nBeshi kata dhora poreche: ৳324 (3 order)\nAajker bazar: '+fmt(t)+'\nSupplier baki: '+fmt(b)+'\n\nDam bereche: Murgi ৳200 → ৳225 (+13%)\n\nKoroniyo: Foodpanda/Foodi er oi 3 order e dispute khulun.';
   document.getElementById('waBubble').innerHTML=msg.replace(/\n/g,'<br>')+'<span class="t">11:30 PM ✓✓</span>';
 }
-renderLedger();calcDish();
+
+var auditRows=[
+ {id:'#FP-8841',platform:'Foodpanda',gross:850,expected:612,received:540},
+ {id:'#FP-8856',platform:'Foodpanda',gross:1240,expected:893,received:893},
+ {id:'#FD-2210',platform:'Foodi',gross:620,expected:465,received:398},
+ {id:'#PF-0934',platform:'Pathao Food',gross:980,expected:706,received:706},
+ {id:'#FP-8902',platform:'Foodpanda',gross:1510,expected:1087,received:902},
+ {id:'#FD-2244',platform:'Foodi',gross:1800,expected:1350,received:1350}
+];
+function runAudit(rows,label){
+  var sales=0,leak=0,flag=0,html='';
+  rows.forEach(function(r){sales+=r.gross;var diff=r.expected-r.received;
+    if(diff>2){leak+=diff;flag++;}
+    html+='<tr><td>'+r.id+'</td><td>'+r.platform+'</td><td>'+fmt(r.gross)+'</td><td>'+fmt(r.expected)+'</td><td>'+fmt(r.received)+'</td><td class="'+(diff>2?'flag':'ok')+'">'+(diff>2?'−'+fmt(diff):(lang==='bn'?'ঠিক আছে':'thik ache'))+'</td></tr>';});
+  document.getElementById('aRows').innerHTML=html;
+  document.getElementById('aSales').textContent=fmt(sales);
+  document.getElementById('aLeak').textContent=fmt(leak);
+  document.getElementById('aFlag').textContent=flag;
+  document.getElementById('aMsg').textContent=label+(lang==='bn'?' — চেক শেষ':' — check done');
+}
+document.getElementById('aCheck').onclick=function(){runAudit(auditRows,lang==='bn'?'স্যাম্পল':'Sample')};
+document.getElementById('aFile').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  f.text().then(function(txt){
+    var lines=txt.trim().split(/\r?\n/);if(lines.length<2)return;
+    var head=lines[0].toLowerCase().split(',').map(function(x){return x.trim()});
+    function idx(names){for(var i=0;i<names.length;i++){var j=head.indexOf(names[i]);if(j>-1)return j}return -1}
+    var iId=idx(['order','order_id','id']),iPl=idx(['platform']),iGr=idx(['gross','gross_sale','sale','bikri']),iEx=idx(['expected','expected_net','paoar_kotha']),iRe=idx(['received','actual_payout','payout','peyechen']);
+    if(iGr<0||iEx<0||iRe<0){document.getElementById('aMsg').textContent=lang==='bn'?'CSV কলাম মিলল না: gross, expected, received লাগবে':'CSV columns missing: gross, expected, received needed';return;}
+    var rows=lines.slice(1).filter(function(l){return l.trim()}).map(function(l,n){var c=l.split(',');
+      return{id:iId>-1?c[iId]:'#'+(n+1),platform:iPl>-1?c[iPl]:'—',gross:+c[iGr]||0,expected:+c[iEx]||0,received:+c[iRe]||0};});
+    runAudit(rows,f.name);
+  });
+};
+renderLedger();calcDish();runAudit(auditRows,lang==='bn'?'স্যাম্পল':'Sample');
 </script></body></html>
