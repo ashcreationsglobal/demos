@@ -179,15 +179,15 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 <div><h3 data-t="auditTitle"></h3><p class="sub" data-t="auditSub"></p></div>
 <div class="actions">
 <label class="btn primary" for="csvUpload" data-t="uploadCsv"></label>
-<input id="csvUpload" type="file" accept=".csv,text/csv" hidden>
+<input id="csvUpload" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
 <button class="btn ghost" id="sampleBtn" type="button" data-t="sampleCsv"></button>
-<button class="btn quiet" id="resetBtn" type="button" data-t="reset"></button>
+<button class="btn quiet" id="clearBtn" type="button" data-t="clearData">Clear data</button> <button class="btn quiet" id="resetBtn" type="button" data-t="reset"></button>
 </div></div>
 <div class="controls">
 <div><label for="platformFilter" data-t="platformFilter"></label>
 <select id="platformFilter"><option value="all"></option><option value="Foodpanda"></option><option value="Foodi"></option><option value="Pathao Food"></option></select></div>
 <div><label for="fpRate" data-t="fpRate"></label><input id="fpRate" type="number" step="0.5" min="0" max="60" value="30"></div>
-<div><label for="otherRate" data-t="otherRate"></label><input id="otherRate" type="number" step="0.5" min="0" max="60" value="15"></div>
+<div><label for="foodiRate" data-t="foodiRate"></label><input id="foodiRate" type="number" step="0.5" min="0" max="60" value="15"></div> <div><label for="pathaoRate" data-t="pathaoRate"></label><input id="pathaoRate" type="number" step="0.5" min="0" max="60" value="15"></div>
 <div><label for="vatRate" data-t="vatRate"></label><input id="vatRate" type="number" step="0.5" min="0" max="40" value="15"></div>
 </div></div>
 <div class="kpis">
@@ -318,7 +318,7 @@ tourSteps:[["Upload the report","Download the settlement report from Foodpanda, 
 ["Profit on one dish","The same dish earns less on an app. Change price, cost and discount to see profit at the counter, on Foodi / Pathao, and on Foodpanda."],
 ["Nightly WhatsApp summary","Every night at 11:30 the owner gets one message: sales, leak, shopping, credit due and price jumps. No login needed."],
 ["That is the whole system","Upload report, see the leak, write the shopping, get the nightly message. Try the sample data now."]],
-toastCsv:n=>n+" orders checked from your report.",toastCsvBad:"That file could not be read. Download the sample report to see the format.",
+toastCsv:n=>n+" orders checked from your report.",toastCsvBad:"Could not read that file — missing columns. It needs gross (e.g. gross_bdt) and received/actual payout (e.g. actual_payout_bdt) columns; expected_payout_bdt is optional. Download the sample to see the format.",
 toastSample:"Sample report downloaded.",toastReset:"Demo reset to sample data.",toastCopy:"Message copied.",
 toastBakiPaid:s=>"Credit for "+s+" marked as paid.",toastSaved:(i,b)=>i+" saved"+(b>0?". Credit due "+b:". Fully paid."),
 waMsg:(g,l,f,b,k,spikes)=>"Hello! Here are today's accounts (11:30 PM)\n\nOnline sales checked: "+g+"\nExtra money cut found: "+l+" ("+f+" suspicious orders)\nToday's market shopping: "+b+"\nSupplier credit due: "+k+"\n\nPrice jump alerts:\n"+spikes+"\n\nNext step: open a dispute for the flagged orders.",
@@ -362,7 +362,7 @@ tourSteps:[["রিপোর্ট আপলোড করুন","ফুডপ�
 ["এক ডিশের লাভ","একই ডিশে অ্যাপে লাভ কম। দাম, খরচ আর ছাড় বদলে কাউন্টার, ফুডি / পাঠাও আর ফুডপান্ডায় লাভ দেখুন।"],
 ["রাতের হোয়াটসঅ্যাপ হিসাব","প্রতিরাত ১১:৩০-এ মালিক একটি বার্তা পাবেন: বিক্রি, লিক, বাজার, বাকি আর দাম বাড়ার খবর। লগইন লাগবে না।"],
 ["এই হলো পুরো সিস্টেম","রিপোর্ট আপলোড, লিক দেখা, বাজার লেখা, রাতের বার্তা পাওয়া। এখন নমুনা তথ্য দিয়ে চেষ্টা করুন।"]],
-toastCsv:n=>"আপনার রিপোর্ট থেকে "+n+"টি অর্ডার যাচাই হয়েছে।",toastCsvBad:"ফাইলটি পড়া যায়নি। ফরম্যাট দেখতে নমুনা রিপোর্ট ডাউনলোড করুন।",
+toastCsv:n=>"আপনার রিপোর্ট থেকে "+n+"টি অর্ডার যাচাই হয়েছে।",toastCsvBad:"ফাইল পড়া যায়নি — প্রয়োজনীয় কলাম নেই। gross_bdt ও actual_payout_bdt কলাম লাগবে; expected_payout_bdt ঐচ্ছিক। ফরম্যাট দেখতে নমুনা ডাউনলোড করুন।",
 toastSample:"নমুনা রিপোর্ট ডাউনলোড হয়েছে।",toastReset:"ডেমো নমুনা তথ্যে ফিরে গেছে।",toastCopy:"বার্তা কপি হয়েছে।",
 toastBakiPaid:s=>s+"-এর বাকি শোধ হিসেবে চিহ্নিত হয়েছে।",toastSaved:(i,b)=>i+" সেভ হয়েছে"+(b>0?"। বাকি "+b:"। পুরো শোধ।"),
 waMsg:(g,l,f,b,k,spikes)=>"আসসালামু আলাইকুম! আজকের হিসাব (রাত ১১:৩০)\n\nঅনলাইন বিক্রি যাচাই: "+g+"\nবাড়তি কাটা টাকা পাওয়া গেছে: "+l+" ("+f+"টি সন্দেহজনক অর্ডার)\nআজকের বাজার খরচ: "+b+"\nসরবরাহকারীর বাকি: "+k+"\n\nদাম বাড়ার সতর্কতা:\n"+spikes+"\n\nপরের কাজ: চিহ্নিত অর্ডারগুলোর জন্য ডিসপিউট খুলুন।",
@@ -391,7 +391,7 @@ const $=id=>document.getElementById(id);
 const t=()=>T[state.lang];
 const BN_DIGITS="০১২৩৪৫৬৭৮৯";
 const num=n=>{let s=String(n);return state.lang==="bn"?s.replace(/\d/g,d=>BN_DIGITS[d]):s};
-const fmt=n=>(n<0?"-৳":"৳")+num(Math.abs(Math.round(n)).toLocaleString("en-IN"));
+const fmt=n=>{const v=Math.round(n*100)/100;return (v<0?"-৳":"৳")+num(Math.abs(v).toLocaleString("en-IN",{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}))};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function platformName(p){return state.lang==="bn"?(PLATFORM_BN[p]||p):p}
 function orderId(id){if(state.lang!=="bn")return id;return num(id.replace("FP","এফপি").replace("FD","এফডি").replace("PF","পিএফ"))}
@@ -401,7 +401,7 @@ function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("sho
 function auditRow(o){
   const gross=+o.gross||0,actual=+o.actual_payout||0,disc=+o.approved_discount||0;
   const pct=o.platform==="Foodpanda"?state.fpRate:o.platform==="Foodi"?state.foodiRate:state.pathaoRate;
-  if(o.status==="Cancelled"){const exp=Math.round(gross*0.40),diff=exp-actual;
+  if(o.expected_payout!=null&&o.expected_payout!==""){const exp=Math.round((+o.expected_payout||0)*100)/100,diff=Math.round((exp-actual)*100)/100;return{exp,diff,flagged:diff>0.01,reasons:diff>0.01?["SHORT"]:[]};}if(o.status==="Cancelled"){const exp=Math.round(gross*0.40),diff=exp-actual;
     return{exp,diff,flagged:diff>2,reasons:diff>2?["CANCEL"]:[]};}
   const comm=gross*pct/100,vat=comm*state.vatRate/100;
   const exp=Math.round(gross-comm-vat-disc),diff=exp-actual,reasons=[];
@@ -495,7 +495,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
 $("langBtn").onclick=()=>{state.lang=state.lang==="en"?"bn":"en";applyLang()};
 $("platformFilter").onchange=e=>{state.platformFilter=e.target.value;renderAudit()};
 $("onlyFlagged").onchange=e=>{state.onlyFlagged=e.target.checked;renderAudit()};
-[["fpRate","fpRate"],["otherRate","otherRate"],["vatRate","vatRate"]].forEach(([id,key])=>{
+[["fpRate","fpRate"],["foodiRate","foodiRate"],["pathaoRate","pathaoRate"],["vatRate","vatRate"]].forEach(([id,key])=>{
   $(id).addEventListener("input",e=>{state[key]=+e.target.value||0;renderAudit();renderMargins()});});
 ["dishPrice","dishCost","dishDiscount"].forEach(id=>$(id).addEventListener("input",renderMargins));
 ["bazarQty","bazarRate","bazarPaid"].forEach(id=>$(id).addEventListener("input",updatePreview));
@@ -541,8 +541,8 @@ $("sampleBtn").onclick=async()=>{try{const r=await fetch("sample-report.csv",{ca
 };
 $("clearBtn").onclick=()=>{state.orders=[];state.bazar=[];state.platformFilter="all";state.onlyFlagged=false;$("platformFilter").value="all";$("onlyFlagged").checked=false;$("csvUpload").value="";renderAudit();renderBazar();renderMargins();toast(t().toastClear);};$("resetBtn").onclick=()=>{
   state.orders=structuredClone(INITIAL_ORDERS);state.bazar=structuredClone(INITIAL_BAZAR);
-  state.fpRate=30;state.otherRate=15;state.vatRate=15;state.platformFilter="all";state.onlyFlagged=false;
-  $("fpRate").value=30;$("otherRate").value=15;$("vatRate").value=15;
+  state.fpRate=30;state.foodiRate=15;state.pathaoRate=15;state.otherRate=15;state.vatRate=15;state.platformFilter="all";state.onlyFlagged=false;
+  $("fpRate").value=30;$("foodiRate").value=15;$("pathaoRate").value=15;$("vatRate").value=15;
   $("platformFilter").value="all";$("onlyFlagged").checked=false;
   renderAudit();renderBazar();renderMargins();toast(t().toastReset);
 };
