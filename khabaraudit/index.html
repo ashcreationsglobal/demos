@@ -52,7 +52,7 @@ header:hover .stamp{transform:rotate(3deg) scale(1.05)}
 .btn.ghost:hover{border-color:var(--green2);color:var(--green)}
 .btn.quiet{background:transparent;color:var(--muted)}
 .btn.quiet:hover{color:var(--red);background:var(--redbg)}
-.controls{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px;margin-top:20px;border-top:1.5px dashed var(--line);padding-top:18px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px;border-top:1.5px dashed var(--line);padding-top:18px}
 label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 body.bn label{letter-spacing:0;text-transform:none;font-size:13px}
 label.btn{text-transform:none;letter-spacing:0;margin:0}
@@ -154,7 +154,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 .tour-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--muted);transition:all .25s var(--ease)}
 .tour-x:hover{color:var(--red);border-color:var(--red);transform:rotate(90deg)}
 @media(max-width:560px){.tour-card{bottom:10px;padding:18px}.tour-actions .btn{flex:1;padding:12px 8px}.tour-actions .spacer{display:none}}
-</style>
+.chantabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chantab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700}.chantab.on{background:var(--green);color:#fff;border-color:var(--green)}.channote{font-size:13.5px;color:var(--muted);margin:0 0 16px}.chanmeta{font-size:12px;font-weight:700;opacity:.75;margin:0 0 8px}.phone[data-channel="telegram"]{background:#0e1621;color:#e6edf3}.phone[data-channel="telegram"] .bubble{background:#182533;color:#e6edf3;border-radius:4px 14px 14px 14px}.phone[data-channel="telegram"] .avatar{background:#229ed9;color:#fff}.phone[data-channel="whatsapp"]{background:#ece5dd}.phone[data-channel="whatsapp"] .bubble{background:#dcf8c6;border-radius:4px 14px 14px 14px}.phone[data-channel="whatsapp"] .avatar{background:#25d366;color:#fff}.phone[data-channel="sms"]{background:#fff}.phone[data-channel="sms"] .bubble{background:#e9e9eb;border-radius:18px}.phone[data-channel="sms"] .avatar{background:#8e8e93;color:#fff}.phone[data-channel="email"]{background:#f6f8fc}.phone[data-channel="email"] .bubble{background:#fff;border:1px solid #dfe3ea;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.phone[data-channel="email"] .avatar{background:#1a73e8;color:#fff}</style>
 </head>
 <body>
 <div class="wrap">
@@ -251,13 +251,13 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 <div class="channels" id="channels"></div>
 </div>
 </section>
-<section class="panel" id="panel-digest">
+<section class="panel" id="panel-digest"><div class="chantabs" role="tablist"><button class="chantab on" data-channel="telegram" type="button">✈ Telegram</button><button class="chantab" data-channel="whatsapp" type="button">💬 WhatsApp</button><button class="chantab" data-channel="sms" type="button">✉ SMS</button><button class="chantab" data-channel="email" type="button">📧 Email</button></div><p class="channote" id="chanNote"></p>
 <div class="phonewrap">
-<div class="phone">
+<div class="phone" id="phone" data-channel="telegram">
 <div class="phonehead"><div class="avatar" id="waAvatar"></div>
 <div><b data-t="waName"></b><span data-t="waSub"></span></div>
 <button class="copybtn" id="copyBtn" type="button" data-t="copy"></button></div>
-<div class="bubble" id="waBubble"></div>
+<div class="chanmeta" id="chanMeta"></div><div class="bubble" id="waBubble"></div>
 <p class="phonefoot" data-t="waFoot"></p>
 </div>
 <div class="card"><h3 data-t="howTitle"></h3><ol class="howto" id="howList"></ol></div>
@@ -286,8 +286,8 @@ heroTitle:'Where did the <em>money</em> actually go?',heroSub:"Food delivery app
 noteTitle:"Sample data",noteBody:"Every number here is sample data for the demo. Upload your own report to check real orders.",
 tabs:{audit:"1 · Payout check",bazar:"2 · Market shopping & credit",margin:"3 · Dish profit",digest:"4 · Nightly WhatsApp"},
 auditTitle:"Aggregator payout check",auditSub:"Upload the settlement report from Foodpanda, Foodi or Pathao Food — or change the contract rates below and watch the leak change on the sample orders.",
-uploadCsv:"Upload report",sampleCsv:"Sample report",reset:"Reset demo",
-platformFilter:"Platform",allPlatforms:"All platforms",fpRate:"Foodpanda contract %",otherRate:"Foodi / Pathao %",vatRate:"VAT on commission %",
+uploadCsv:"Upload report",sampleCsv:"Sample report",reset:"Reset demo",clearData:"Clear data",toastClear:"All data cleared.",
+platformFilter:"Platform",allPlatforms:"All platforms",fpRate:"Foodpanda contract %",foodiRate:"Foodi contract %",pathaoRate:"Pathao Food contract %",otherRate:"Foodi / Pathao %",vatRate:"VAT on commission %",
 kGross:"Total food sales",kExpected:"Should receive",kExpectedSub:"After contract % and VAT",kActual:"Actually received",kActualSub:"From the report",kLeak:"Total leak",
 ordersAudited:n=>n+" orders checked",flaggedOrders:n=>n+" suspicious orders",
 tableTitle:"Order-by-order check",onlyFlagged:"Show only leaks",
@@ -302,11 +302,11 @@ bazarTableTitle:"Recent shopping & credit settlement",thItem:"Item",thSupplier:"
 spike:p=>"+"+p+"% price jump",normal:"Normal price",payBaki:"Pay credit",paid:"Paid",creditWord:"credit",
 marginTitle:"Counter vs app — profit on one dish",marginSub:"Keep the same menu price and the app cut quietly eats the profit. Change the numbers and see it live.",
 fDishPrice:"Counter dish price (৳)",fDishCost:"Food + packaging cost (৳)",fDishDiscount:"App discount you fund (৳)",fBreakEven:"App price needed to match counter",
-chCounter:"Direct counter",chOther:r=>"Foodi / Pathao ("+r+"% effective cut)",chFp:r=>"Foodpanda ("+r+"% effective cut)",
+chCounter:"Direct counter",chFoodi:r=>"Foodi ("+r+"% effective cut)",chPathao:r=>"Pathao Food ("+r+"% effective cut)",chOther:r=>"Foodi / Pathao ("+r+"% effective cut)",chFp:r=>"Foodpanda ("+r+"% effective cut)",
 netKeep:"You keep",foodCost:"Food + packaging",profitDish:"Profit per dish",
 waName:"KhabarAudit nightly summary",waSub:"Sent every night at 11:30",copy:"Copy",waAvatar:"KA",
 waFoot:"This updates live from the payout check and shopping tabs — the owner never has to log in to see the day's leaks.",
-howTitle:"How the owner uses it",
+chanNoteTelegram:"Telegram is the primary channel — a free bot sends the nightly summary, no per-message cost.",chanNoteWhatsapp:"WhatsApp option — the same summary as a WhatsApp chat message.",chanNoteSms:"SMS option — the same summary as a plain text message.",chanNoteEmail:"Email option — the same summary in the owner's inbox.",chanMetaTelegram:"KhabarAudit bot · Telegram chat",chanMetaWhatsapp:"KhabarAudit · WhatsApp chat",chanMetaSms:"KhabarAudit · SMS inbox",chanMetaEmail:"Inbox · Subject: KhabarAudit nightly summary",howTitle:"How the owner uses it",
 how:["Download the settlement report from the Foodpanda, Foodi or Pathao Food partner portal.","Upload it here. Orders where money was cut extra are marked red, with the reason.","The manager writes down daily market shopping and supplier credit in one minute.","Every night the owner gets one WhatsApp message: sales, leak, shopping, credit due and price jumps."],
 footer:"KhabarAudit demo · Sample data only · Nothing you upload leaves this page",
 tourBtn:"▶ Guide",tourWelcomeTitle:"Welcome to KhabarAudit",tourWelcomeBody:"In under two minutes, see how it finds extra money cut from your orders, tracks market shopping and credit, and sends the owner a nightly summary. Nothing starts until you press Start.",tourStart:"Start tour",tourSkip:"Skip",tourBack:"Back",tourNext:"Next",tourDone:"Finish",tourClose:"Close tour",
@@ -330,8 +330,8 @@ heroTitle:'টাকাটা আসলে <em>গেল</em> কোথায়
 noteTitle:"নমুনা তথ্য",noteBody:"এখানকার সব সংখ্যা ডেমোর নমুনা। আসল অর্ডার যাচাই করতে নিজের রিপোর্ট আপলোড করুন।",
 tabs:{audit:"১ · পেআউট চেক",bazar:"২ · বাজার ও বাকি",margin:"৩ · ডিশের লাভ",digest:"৪ · রাতের হোয়াটসঅ্যাপ"},
 auditTitle:"অ্যাগ্রিগেটর পেআউট যাচাই",auditSub:"ফুডপান্ডা, ফুডি বা পাঠাও ফুডের সেটেলমেন্ট রিপোর্ট আপলোড করুন — অথবা নিচের চুক্তির হার বদলে নমুনা অর্ডারে লিক বদলাতে দেখুন।",
-uploadCsv:"রিপোর্ট আপলোড",sampleCsv:"নমুনা রিপোর্ট",reset:"ডেমো রিসেট",
-platformFilter:"প্ল্যাটফর্ম",allPlatforms:"সব প্ল্যাটফর্ম",fpRate:"ফুডপান্ডা চুক্তি %",otherRate:"ফুডি / পাঠাও %",vatRate:"কমিশনে ভ্যাট %",
+uploadCsv:"রিপোর্ট আপলোড",sampleCsv:"নমুনা রিপোর্ট",reset:"ডেমো রিসেট",clearData:"ডেটা মুছুন",toastClear:"সব ডেটা মুছে ফেলা হয়েছে।",
+platformFilter:"প্ল্যাটফর্ম",allPlatforms:"সব প্ল্যাটফর্ম",fpRate:"ফুডপান্ডা চুক্তি %",foodiRate:"ফুডি চুক্তি %",pathaoRate:"পাঠাও ফুড চুক্তি %",otherRate:"ফুডি / পাঠাও %",vatRate:"কমিশনে ভ্যাট %",
 kGross:"মোট খাবার বিক্রি",kExpected:"পাওয়ার কথা",kExpectedSub:"চুক্তির হার ও ভ্যাট বাদে",kActual:"আসলে পেয়েছেন",kActualSub:"রিপোর্ট অনুযায়ী",kLeak:"মোট লিক",
 ordersAudited:n=>n+"টি অর্ডার যাচাই হয়েছে",flaggedOrders:n=>n+"টি সন্দেহজনক অর্ডার",
 tableTitle:"অর্ডার ধরে ধরে যাচাই",onlyFlagged:"শুধু লিক দেখান",
@@ -346,11 +346,11 @@ bazarTableTitle:"সাম্প্রতিক বাজার ও বাকি
 spike:p=>"+"+p+"% দাম বেড়েছে",normal:"দাম স্বাভাবিক",payBaki:"বাকি শোধ",paid:"শোধ হয়েছে",creditWord:"বাকি",
 marginTitle:"কাউন্টার বনাম অ্যাপ — এক ডিশের লাভ",marginSub:"মেনুর দাম এক রাখলে অ্যাপের কাটা অংশ চুপিচুপি লাভ খেয়ে ফেলে। সংখ্যা বদলে সরাসরি দেখুন।",
 fDishPrice:"কাউন্টারে ডিশের দাম (৳)",fDishCost:"খাবার + প্যাকেজিং খরচ (৳)",fDishDiscount:"আপনার দেওয়া অ্যাপ ছাড় (৳)",fBreakEven:"কাউন্টারের সমান পেতে অ্যাপের দাম",
-chCounter:"সরাসরি কাউন্টার",chOther:r=>"ফুডি / পাঠাও (কার্যকর কাটা "+r+"%)",chFp:r=>"ফুডপান্ডা (কার্যকর কাটা "+r+"%)",
+chCounter:"সরাসরি কাউন্টার",chFoodi:r=>"ফুডি (কার্যকর কাটা "+r+"%)",chPathao:r=>"পাঠাও ফুড (কার্যকর কাটা "+r+"%)",chOther:r=>"ফুডি / পাঠাও (কার্যকর কাটা "+r+"%)",chFp:r=>"ফুডপান্ডা (কার্যকর কাটা "+r+"%)",
 netKeep:"আপনি রাখেন",foodCost:"খাবার + প্যাকেজিং",profitDish:"ডিশপ্রতি লাভ",
 waName:"খাবারঅডিট রাতের হিসাব",waSub:"প্রতিরাত ১১:৩০-এ পাঠানো হয়",copy:"কপি",waAvatar:"খঅ",
 waFoot:"পেআউট যাচাই আর বাজারের ট্যাব থেকে এটি সরাসরি হালনাগাদ হয় — দিনের লিক দেখতে মালিককে লগইন করতে হয় না।",
-howTitle:"মালিক যেভাবে ব্যবহার করবেন",
+chanNoteTelegram:"Telegram-ই প্রধান চ্যানেল — ফ্রি বট রাতের সারাংশ পাঠায়, প্রতি মেসেজে খরচ নেই।",chanNoteWhatsapp:"WhatsApp বিকল্প — একই সারাংশ WhatsApp চ্যাটে।",chanNoteSms:"SMS বিকল্প — একই সারাংশ সাধারণ টেক্সট মেসেজে।",chanNoteEmail:"Email বিকল্প — একই সারাংশ মালিকের ইনবক্সে।",chanMetaTelegram:"KhabarAudit বট · Telegram চ্যাট",chanMetaWhatsapp:"KhabarAudit · WhatsApp চ্যাট",chanMetaSms:"KhabarAudit · SMS ইনবক্স",chanMetaEmail:"ইনবক্স · বিষয়: KhabarAudit রাতের সারাংশ",howTitle:"মালিক যেভাবে ব্যবহার করবেন",
 how:["ফুডপান্ডা, ফুডি বা পাঠাও ফুডের পার্টনার পোর্টাল থেকে সেটেলমেন্ট রিপোর্ট ডাউনলোড করুন।","এখানে আপলোড করুন। যেসব অর্ডারে বাড়তি টাকা কাটা হয়েছে সেগুলো কারণসহ লাল চিহ্নিত হবে।","ম্যানেজার এক মিনিটে প্রতিদিনের বাজার আর সরবরাহকারীর বাকি লিখে রাখবেন।","প্রতিরাতে মালিক একটি হোয়াটসঅ্যাপ বার্তা পাবেন: বিক্রি, লিক, বাজার, বাকি আর দাম বাড়ার খবর।"],
 footer:"খাবারঅডিট ডেমো · শুধু নমুনা তথ্য · আপলোড করা কিছুই এই পেজ ছেড়ে যায় না",
 tourBtn:"▶ গাইড",tourWelcomeTitle:"খাবারঅডিটে স্বাগতম",tourWelcomeBody:"দুই মিনিটের কম সময়ে দেখুন — কীভাবে অর্ডার থেকে বাড়তি কাটা টাকা ধরা পড়ে, বাজার ও বাকির হিসাব থাকে, আর মালিক রাতে হিসাবের বার্তা পান। শুরু বোতাম না চাপলে কিছুই শুরু হবে না।",tourStart:"ট্যুর শুরু করুন",tourSkip:"বাদ দিন",tourBack:"পেছনে",tourNext:"পরেরটি",tourDone:"শেষ করুন",tourClose:"ট্যুর বন্ধ করুন",
@@ -386,7 +386,7 @@ const INITIAL_BAZAR=[
 {id:1,itemIdx:0,qty:15,rate:225,prevRate:200,supplier:"Karim Poultry",total:3375,paid:2875,baki:500},
 {id:2,itemIdx:1,qty:10,rate:185,prevRate:185,supplier:"Bismillah Grocery",total:1850,paid:1850,baki:0},
 {id:3,itemIdx:3,qty:12,rate:105,prevRate:90,supplier:"Karim Poultry",total:1260,paid:860,baki:400}];
-let state={lang:"en",orders:structuredClone(INITIAL_ORDERS),bazar:structuredClone(INITIAL_BAZAR),fpRate:30,otherRate:15,vatRate:15,platformFilter:"all",onlyFlagged:false};
+let state={lang:"en",orders:structuredClone(INITIAL_ORDERS),bazar:structuredClone(INITIAL_BAZAR),fpRate:30,foodiRate:15,pathaoRate:15,otherRate:15,vatRate:15,channel:"telegram",platformFilter:"all",onlyFlagged:false};
 const $=id=>document.getElementById(id);
 const t=()=>T[state.lang];
 const BN_DIGITS="০১২৩৪৫৬৭৮৯";
@@ -400,7 +400,7 @@ let toastTimer;
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2800)}
 function auditRow(o){
   const gross=+o.gross||0,actual=+o.actual_payout||0,disc=+o.approved_discount||0;
-  const pct=o.platform==="Foodpanda"?state.fpRate:state.otherRate;
+  const pct=o.platform==="Foodpanda"?state.fpRate:o.platform==="Foodi"?state.foodiRate:state.pathaoRate;
   if(o.status==="Cancelled"){const exp=Math.round(gross*0.40),diff=exp-actual;
     return{exp,diff,flagged:diff>2,reasons:diff>2?["CANCEL"]:[]};}
   const comm=gross*pct/100,vat=comm*state.vatRate/100;
@@ -445,11 +445,11 @@ function renderBazar(){
 }
 function renderMargins(){
   const L=t(),price=+$("dishPrice").value||0,cost=+$("dishCost").value||0,disc=+$("dishDiscount").value||0;
-  const fpEff=state.fpRate*(1+state.vatRate/100)/100,otEff=state.otherRate*(1+state.vatRate/100)/100;
+  const fpEff=state.fpRate*(1+state.vatRate/100)/100,foodiEff=state.foodiRate*(1+state.vatRate/100)/100,pathaoEff=state.pathaoRate*(1+state.vatRate/100)/100;
   $("breakEven").textContent=fmt(fpEff<0.99?(price+disc)/(1-fpEff):price);
   const chans=[
     {name:L.chCounter,keep:price,cls:"best"},
-    {name:L.chOther(num((otEff*100).toFixed(1))),keep:price-disc-price*otEff,cls:""},
+    {name:L.chFoodi(num((foodiEff*100).toFixed(1))),keep:price-disc-price*foodiEff,cls:""},{name:L.chPathao(num((pathaoEff*100).toFixed(1))),keep:price-disc-price*pathaoEff,cls:""},
     {name:L.chFp(num((fpEff*100).toFixed(1))),keep:price-disc-price*fpEff,cls:"risky"}];
   $("channels").innerHTML=chans.map(c=>{const profit=c.keep-cost,pct=price>0?(profit/price*100):0;
     return '<div class="channel '+c.cls+'"><h4>'+esc(c.name)+'</h4>'+
@@ -510,43 +510,43 @@ $("bazarForm").addEventListener("submit",e=>{
 function parseCsv(text){
   const lines=text.trim().split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)throw 0;
   const split=l=>{const out=[];let cur="",q=false;for(const c of l){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(v=>v.trim().replace(/^"|"$/g,""))};
-  const head=split(lines[0]).map(h=>h.toLowerCase());
-  const need=["gross","actual_payout"];const alias={gross:["gross","gross_sale","sales"],actual_payout:["actual_payout","payout","received","actual_net"]};
+  const head=split(lines[0]).map(h=>h.replace(/^\uFEFF/,"").trim().toLowerCase().replace(/[\s-]+/g,"_"));
+  const need=["gross","actual_payout"];const alias={gross:["gross_bdt","gross","gross_sale","sales","gross_amount_bdt","gross_amount","total_sales","sales_amount","order_amount","subtotal"],actual_payout:["actual_payout_bdt","actual_payout","received_bdt","received","received_amount_bdt","received_amount","amount_received","net_payout_bdt","net_payout","payout_amount_bdt","payout_amount","payout","actual_net_bdt","actual_net","settlement_amount"]};
   for(const n of need)if(!alias[n].some(a=>head.includes(a)))throw 0;
   return lines.slice(1).map((line,i)=>{const v=split(line),o={};head.forEach((h,j)=>o[h]=v[j]);
     const get=(...ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!=="")return o[k];return ""};
-    const platRaw=get("platform")||"Foodpanda";
+    const amt=(...ks)=>{const v=get(...ks);return v===""?0:parseFloat(String(v).replace(/[^0-9.\-]/g,""))||0};const platRaw=get("platform","platform_name","channel")||"Foodpanda";
     const plat=/foodi/i.test(platRaw)?"Foodi":/pathao/i.test(platRaw)?"Pathao Food":"Foodpanda";
-    return{id:get("id","order_id")||"ORD-"+(i+1),platform:plat,
-      status:/cancel/i.test(get("status"))?"Cancelled":"Completed",
-      gross:+get("gross","gross_sale","sales")||0,
-      commission_charged:+get("commission_charged","commission")||0,
-      vat_charged:+get("vat_charged","vat")||0,
-      approved_discount:+get("approved_discount","discount")||0,
-      extra_fee:+get("extra_fee","fee")||0,
-      actual_payout:+get("actual_payout","payout","received","actual_net")||0};});
+    return{id:get("order_id","id","order_no","order_number")||"ORD-"+(i+1),platform:plat,
+      status:/cancel/i.test(get("status","order_status"))?"Cancelled":"Completed",
+      gross:amt("gross_bdt","gross","gross_sale","sales","gross_amount_bdt","gross_amount","total_sales","sales_amount","order_amount","subtotal"),
+      commission_charged:amt("commission_charged_bdt","commission_charged","commission_bdt","commission"),
+      vat_charged:amt("vat_charged_bdt","vat_charged","vat_bdt","vat"),
+      approved_discount:amt("approved_discount_bdt","approved_discount","discount_bdt","discount","promo_discount_bdt","promo_discount"),
+      extra_fee:amt("extra_fee_bdt","extra_fee","fee_bdt","fee"),
+      expected_payout:get("expected_payout_bdt","expected_payout","expected_net_bdt","expected_net","expected_amount_bdt","expected_amount","expected_received_bdt","expected_received")===""?null:amt("expected_payout_bdt","expected_payout","expected_net_bdt","expected_net","expected_amount_bdt","expected_amount","expected_received_bdt","expected_received"),actual_payout:amt("actual_payout_bdt","actual_payout","received_bdt","received","received_amount_bdt","received_amount","amount_received","net_payout_bdt","net_payout","payout_amount_bdt","payout_amount","payout","actual_net_bdt","actual_net","settlement_amount")};});
 }
-$("csvUpload").addEventListener("change",e=>{
+function loadSheetJS(){return new Promise((res,rej)=>{if(window.XLSX)return res();const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}$("csvUpload").addEventListener("click",e=>{e.target.value=""});$("csvUpload").addEventListener("change",async e=>{
   const f=e.target.files[0];if(!f)return;
-  f.text().then(text=>{try{const parsed=parseCsv(text);if(!parsed.length)throw 0;
+  try{let text;if(/\.(xlsx|xls)$/i.test(f.name)){await loadSheetJS();const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});text=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);}else{text=await f.text();}const parsed=parseCsv(text);if(!parsed.length)throw 0;
     state.orders=parsed;renderAudit();toast(t().toastCsv(num(parsed.length)));}
-    catch(_){toast(t().toastCsvBad)}e.target.value="";});
+    }catch(_){toast(t().toastCsvBad)}e.target.value="";
 });
-$("sampleBtn").onclick=()=>{
+$("sampleBtn").onclick=async()=>{try{const r=await fetch("sample-report.csv",{cache:"no-store"});if(!r.ok)throw 0;const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sample-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast(t().toastSample);return;}catch(_){}
   const head="id,platform,status,gross,commission_charged,vat_charged,approved_discount,extra_fee,actual_payout\n";
   const rows=INITIAL_ORDERS.map(o=>[o.id,o.platform,o.status,o.gross,o.commission_charged,o.vat_charged,o.approved_discount,o.extra_fee,o.actual_payout].join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([head+rows],{type:"text/csv"}));
   a.download="khabaraudit-sample-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
   toast(t().toastSample);
 };
-$("resetBtn").onclick=()=>{
+$("clearBtn").onclick=()=>{state.orders=[];state.bazar=[];state.platformFilter="all";state.onlyFlagged=false;$("platformFilter").value="all";$("onlyFlagged").checked=false;$("csvUpload").value="";renderAudit();renderBazar();renderMargins();toast(t().toastClear);};$("resetBtn").onclick=()=>{
   state.orders=structuredClone(INITIAL_ORDERS);state.bazar=structuredClone(INITIAL_BAZAR);
   state.fpRate=30;state.otherRate=15;state.vatRate=15;state.platformFilter="all";state.onlyFlagged=false;
   $("fpRate").value=30;$("otherRate").value=15;$("vatRate").value=15;
   $("platformFilter").value="all";$("onlyFlagged").checked=false;
   renderAudit();renderBazar();renderMargins();toast(t().toastReset);
 };
-$("copyBtn").onclick=async()=>{
+function renderChannel(){const ch=state.channel||"telegram",L=t(),cap=ch[0].toUpperCase()+ch.slice(1);const ph=$("phone");if(ph)ph.dataset.channel=ch;document.querySelectorAll(".chantab").forEach(b=>b.classList.toggle("on",b.dataset.channel===ch));const icons={telegram:"✈",whatsapp:"💬",sms:"✉",email:"📧"};const av=$("waAvatar");if(av)av.textContent=icons[ch]||"KA";const note=$("chanNote");if(note)note.textContent=L["chanNote"+cap]||"";const meta=$("chanMeta");if(meta)meta.textContent=L["chanMeta"+cap]||"";}document.querySelectorAll(".chantab").forEach(b=>b.onclick=()=>{state.channel=b.dataset.channel;renderChannel();});$("copyBtn").onclick=async()=>{
   const txt=$("waBubble").textContent;
   try{await navigator.clipboard.writeText(txt)}catch(_){
     const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
