@@ -1,0 +1,26 @@
+date,order_id,platform,item,qty,status,gross_bdt,contract_comm_pct,promo_deduction_bdt,commission_bdt,vat_on_comm_bdt,expected_payout_bdt,actual_payout_bdt,difference_bdt,audit_note
+2026-12-25,FP-90101,Foodpanda,Chicken Biryani,2,Delivered,640,22,0.0,140.8,21.12,478.08,478.08,0.0,Clean
+2026-12-25,FP-90102,Foodpanda,Beef Kacchi,1,Delivered,480,22,0.0,105.6,15.84,358.56,290.0,-68.56,LEAK: Extra ৳68.56 deducted (overcharged commission/hidden fee)
+2026-12-25,FD-40101,Foodi,Crispy Burger Meal,2,Delivered,700,18,0.0,126.0,18.9,555.1,555.1,0.0,Clean
+2026-12-25,PT-70101,Pathao Food,Chicken Tehari,2,Delivered,520,20,0.0,104.0,15.6,400.4,400.4,0.0,Clean
+2026-12-26,FP-90103,Foodpanda,BBQ Pizza 12in,1,Delivered,850,22,85.0,168.3,25.25,571.45,571.45,0.0,Clean (10% promo co-fund)
+2026-12-26,FP-90104,Foodpanda,Grilled Chicken Platter,2,Delivered,920,22,0.0,202.4,30.36,687.24,560.0,-127.24,LEAK: Unapproved promo discount deducted (~৳127.46)
+2026-12-26,FD-40102,Foodi,Beef Burger Combo,1,Delivered,420,18,0.0,75.6,11.34,333.06,333.06,0.0,Clean
+2026-12-26,PT-70102,Pathao Food,Pasta Alfredo,2,Delivered,680,20,0.0,136.0,20.4,523.6,450.0,-73.6,LEAK: Double VAT/fee mismatch (৳73.60 short)
+2026-12-27,FP-90105,Foodpanda,Beef Kacchi,2,Cancelled,960,22,0.0,0.0,0.0,0.0,-120.0,-120.0,LEAK: Full penalty on late rider cancel (-৳120)
+2026-12-27,FP-90106,Foodpanda,Chicken Biryani,1,Delivered,320,22,0.0,70.4,10.56,239.04,239.04,0.0,Clean
+2026-12-27,FD-40103,Foodi,Chicken Shawarma,3,Delivered,540,18,0.0,97.2,14.58,428.22,428.22,0.0,Clean
+2026-12-27,PT-70103,Pathao Food,Beef Kacchi,1,Delivered,480,20,0.0,96.0,14.4,369.6,369.6,0.0,Clean
+2026-12-28,FP-90107,Foodpanda,Family Platter,1,Delivered,1450,22,0.0,319.0,47.85,1083.15,910.0,-173.15,LEAK: High-value order payout short by ৳173.15
+2026-12-28,FD-40104,Foodi,BBQ Pizza 12in,1,Delivered,850,18,42.5,145.35,21.8,640.35,640.35,0.0,Clean (5% promo)
+2026-12-28,PT-70104,Pathao Food,Chicken Biryani,2,Delivered,640,20,0.0,128.0,19.2,492.8,492.8,0.0,Clean
+2026-12-29,FP-90108,Foodpanda,Crispy Burger Meal,2,Delivered,700,22,0.0,154.0,23.1,522.9,522.9,0.0,Clean
+2026-12-29,FD-40105,Foodi,Pasta Alfredo,1,Delivered,340,18,0.0,61.2,9.18,269.62,210.0,-59.62,LEAK: Foodi deducted ৳59.62 extra (unlogged voucher)
+2026-12-29,PT-70105,Pathao Food,Grilled Chicken Platter,1,Delivered,460,20,0.0,92.0,13.8,354.2,354.2,0.0,Clean
+2026-12-30,FP-90109,Foodpanda,Beef Burger Combo,2,Delivered,840,22,0.0,184.8,27.72,627.48,627.48,0.0,Clean
+2026-12-30,FP-90110,Foodpanda,Chicken Tehari,3,Delivered,780,22,0.0,171.6,25.74,582.66,500.0,-82.66,LEAK: Commission charged at 25% instead of 22% (৳82.26)
+2026-12-30,FD-40106,Foodi,Family Platter,1,Delivered,1450,18,0.0,261.0,39.15,1149.85,1149.85,0.0,Clean
+2026-12-30,PT-70106,Pathao Food,Chicken Shawarma,2,Cancelled,360,20,0.0,0.0,0.0,0.0,-60.0,-60.0,LEAK: Cancel fee charged (-৳60)
+2026-12-31,FP-90111,Foodpanda,BBQ Pizza 12in,2,Delivered,1700,22,0.0,374.0,56.1,1269.9,1269.9,0.0,Clean
+2026-12-31,FD-40107,Foodi,Beef Kacchi,2,Delivered,960,18,0.0,172.8,25.92,761.28,761.28,0.0,Clean
+2026-12-31,PT-70107,Pathao Food,Family Platter,1,Delivered,1450,20,0.0,290.0,43.5,1116.5,990.0,-126.5,LEAK: Payout missing ৳126.50
