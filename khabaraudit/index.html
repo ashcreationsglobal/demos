@@ -279,7 +279,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 <button class="btn primary" id="tourNext" type="button"></button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
-<script>window.addEventListener("error",function(e){var d=document.createElement("div");d.id="errbox";d.textContent="ERR:"+e.message+" @"+e.lineno+":"+e.colno;d.style.cssText="position:fixed;inset:0;background:#fff;color:red;z-index:9999;padding:20px;font-size:20px";document.body.appendChild(d);});</script><script>
+<script></script><script>
 const T={
 en:{title:"KhabarAudit — Restaurant accounts, made simple",brand:"KhabarAudit",brandSub:"Restaurant accounts, made simple",noPos:"● No need to change your POS",langBtn:"বাংলা",
 heroTitle:'Where did the <em>money</em> actually go?',heroSub:"Food delivery apps take commission, tax and fees from every order. This checks each order, your daily market shopping and supplier credit — so nothing quietly leaks away.",
@@ -530,7 +530,7 @@ function loadSheetJS(){return new Promise((res,rej)=>{if(window.XLSX)return res(
   const f=e.target.files[0];if(!f)return;
   try{let text;if(/\.(xlsx|xls)$/i.test(f.name)){await loadSheetJS();const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});text=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);}else{text=await f.text();}const parsed=parseCsv(text);if(!parsed.length)throw 0;
     state.orders=parsed;renderAudit();toast(t().toastCsv(num(parsed.length)));}
-    }catch(_){toast(t().toastCsvBad)}e.target.value="";
+    catch(_){toast(t().toastCsvBad)}e.target.value="";
 });
 $("sampleBtn").onclick=async()=>{try{const r=await fetch("sample-report.csv",{cache:"no-store"});if(!r.ok)throw 0;const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sample-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);toast(t().toastSample);return;}catch(_){}
   const head="id,platform,status,gross,commission_charged,vat_charged,approved_discount,extra_fee,actual_payout\n";
