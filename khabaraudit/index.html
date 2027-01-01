@@ -176,7 +176,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 <section class="panel on" id="panel-audit">
 <div class="card">
 <div class="rowhead">
-<div><h3 data-t="auditTitle"></h3><p class="sub" data-t="auditSub"></p></div>
+<div><h3 data-t="auditTitle"></h3><p class="sub" data-t="auditSub"></p><p class="sub" data-t="formulaNote"></p></div>
 <div class="actions">
 <label class="btn primary" for="csvUpload" data-t="uploadCsv"></label>
 <input id="csvUpload" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
@@ -293,7 +293,7 @@ ordersAudited:n=>n+" orders checked",flaggedOrders:n=>n+" suspicious orders",
 tableTitle:"Order-by-order check",onlyFlagged:"Show only leaks",
 thOrder:"Order",thPlatform:"Platform",thStatus:"Status",thGross:"Sales",thExpected:"Should receive",thActual:"Received",thDiff:"Short by",thReason:"Why flagged",
 completed:"Completed",cancelled:"Cancelled",ok:"Correct",
-reasons:{COMM:"Commission overcharged",VAT:"VAT mismatch",FEE:"Hidden fee",SHORT:"Payout shortfall",CANCEL:"Cancelled-order refund short"},
+reasons:{ADJ:"Cancelled/refund adjustment",COMM:"Commission overcharged",VAT:"VAT mismatch",FEE:"Hidden fee",SHORT:"Payout shortfall",CANCEL:"Cancelled/refund adjustment"},formulaNote:"Expected = gross − commission − VAT on commission − approved discount − extra fee. If your file has an expected_payout column, that value is used as-is. Cancelled/refund rows are labelled as a separate adjustment bucket. Customer name/phone columns are stripped on upload and never shown.",adjBucket:(n,a)=>" · "+n+" cancelled/refund adjustment ("+a+")",
 noOrders:"No matching orders found.",
 bazarTitle:"Daily market shopping & credit",bazarSub:"Write down what was bought, what was paid in cash, and what is still owed to the supplier.",
 fItem:"Item",fQty:"Quantity",fRate:"Price per unit (৳)",fSupplier:"Supplier",fPaid:"Cash paid today (৳)",fPreview:"Total bill / credit due:",fSave:"Save entry",receiptBtn:"📷 Upload receipt photo",receiptReading:"Reading the receipt… this can take a little while.",receiptDone:"Read done. The form below is filled from the receipt — please check every number, fix anything wrong, then save.",receiptFail:"The receipt could not be read clearly. The photo is shown above — please type the items and amounts yourself below, then save.",receiptNone:"No photo yet. Upload a clear receipt photo and the items and amounts will be filled in for you to confirm.",
@@ -337,7 +337,7 @@ ordersAudited:n=>n+"টি অর্ডার যাচাই হয়েছে
 tableTitle:"অর্ডার ধরে ধরে যাচাই",onlyFlagged:"শুধু লিক দেখান",
 thOrder:"অর্ডার",thPlatform:"প্ল্যাটফর্ম",thStatus:"অবস্থা",thGross:"বিক্রি",thExpected:"পাওয়ার কথা",thActual:"পেয়েছেন",thDiff:"কম পেয়েছেন",thReason:"কেন চিহ্নিত",
 completed:"সম্পন্ন",cancelled:"বাতিল",ok:"সঠিক",
-reasons:{COMM:"কমিশন বেশি কাটা",VAT:"ভ্যাটে গরমিল",FEE:"লুকানো ফি",SHORT:"পেআউট কম",CANCEL:"বাতিল অর্ডারের ফেরত কম"},
+reasons:{ADJ:"বাতিল/ফেরত সমন্বয়",COMM:"কমিশন বেশি কাটা",VAT:"ভ্যাটে গরমিল",FEE:"লুকানো ফি",SHORT:"পেআউট কম",CANCEL:"বাতিল/ফেরত সমন্বয়"},formulaNote:"প্রত্যাশিত = মোট বিক্রি − কমিশন − কমিশনের ভ্যাট − অনুমোদিত ছাড় − অতিরিক্ত ফি। ফাইলে expected_payout কলাম থাকলে সেই মানই ব্যবহার হয়। বাতিল/ফেরত সারি আলাদা সমন্বয় বাকেটে দেখানো হয়। গ্রাহকের নাম/ফোন কলাম আপলোডের সময় মুছে ফেলা হয়, কখনো দেখানো হয় না।",adjBucket:(n,a)=>" · "+n+"টি বাতিল/ফেরত সমন্বয় ("+a+")",
 noOrders:"মিলে যাওয়া কোনো অর্ডার পাওয়া যায়নি।",
 bazarTitle:"প্রতিদিনের বাজার ও বাকি",bazarSub:"কী কেনা হলো, নগদ কত দেওয়া হলো আর সরবরাহকারীর কাছে কত বাকি রইল — লিখে রাখুন।",
 fItem:"জিনিস",fQty:"পরিমাণ",fRate:"একক দাম (৳)",fSupplier:"সরবরাহকারী",fPaid:"আজ নগদ দেওয়া (৳)",fPreview:"মোট বিল / বাকি:",fSave:"এন্ট্রি সেভ করুন",receiptBtn:"📷 রসিদের ছবি আপলোড করুন",receiptReading:"রসিদ পড়া হচ্ছে… একটু সময় লাগতে পারে।",receiptDone:"পড়া শেষ। নিচের ফর্ম রসিদ থেকে ভরা হয়েছে — প্রতিটি সংখ্যা যাচাই করুন, ভুল থাকলে ঠিক করে তারপর সেভ করুন।",receiptFail:"রসিদটি পরিষ্কার পড়া যায়নি। ছবিটি উপরে দেখা যাচ্ছে — জিনিস আর টাকার পরিমাণ নিজে নিচে লিখে সেভ করুন।",receiptNone:"এখনো ছবি নেই। পরিষ্কার রসিদের ছবি আপলোড করুন, জিনিস আর টাকার পরিমাণ ভরে দেওয়া হবে — আপনি যাচাই করে সেভ করবেন।",
@@ -401,10 +401,10 @@ function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("sho
 function auditRow(o){
   const gross=+o.gross||0,actual=+o.actual_payout||0,disc=+o.approved_discount||0;
   const pct=o.platform==="Foodpanda"?state.fpRate:o.platform==="Foodi"?state.foodiRate:state.pathaoRate;
-  if(o.expected_payout!=null&&o.expected_payout!==""){const exp=Math.round((+o.expected_payout||0)*100)/100,diff=Math.round((exp-actual)*100)/100;return{exp,diff,flagged:diff>0.01,reasons:diff>0.01?["SHORT"]:[]};}if(o.status==="Cancelled"){const exp=Math.round(gross*0.40),diff=exp-actual;
+  if(o.expected_payout!=null&&o.expected_payout!==""){const exp=Math.round((+o.expected_payout||0)*100)/100,diff=Math.round((exp-actual)*100)/100;return{exp,diff,flagged:diff>0.01,reasons:diff>0.01?[(o.bucket==="adjustment"||o.status==="Cancelled")?"ADJ":"SHORT"]:[]};}if(o.status==="Cancelled"){const exp=Math.round(gross*0.40),diff=exp-actual;
     return{exp,diff,flagged:diff>2,reasons:diff>2?["CANCEL"]:[]};}
   const comm=gross*pct/100,vat=comm*state.vatRate/100;
-  const exp=Math.round(gross-comm-vat-disc),diff=exp-actual,reasons=[];
+  const exp=Math.round(gross-comm-vat-disc-(+o.extra_fee||0)),diff=exp-actual,reasons=[];
   if((+o.commission_charged||0)>comm+2)reasons.push("COMM");
   if((+o.vat_charged||0)>vat+1)reasons.push("VAT");
   if((+o.extra_fee||0)>0)reasons.push("FEE");
@@ -414,16 +414,16 @@ function auditRow(o){
 let lastAudit={gross:0,leak:0,flagged:0};
 function renderAudit(){
   const L=t(),rows=state.orders.filter(o=>state.platformFilter==="all"||o.platform===state.platformFilter);
-  let gross=0,exp=0,act=0,leak=0,flagged=0,html="";
+  let gross=0,exp=0,act=0,leak=0,flagged=0,adjN=0,adjSum=0,html="";
   for(const o of rows){const r=auditRow(o);gross+=+o.gross||0;exp+=r.exp;act+=+o.actual_payout||0;
-    if(r.diff>0)leak+=r.diff;if(r.flagged)flagged++;
+    if(r.diff>0)leak+=r.diff;if(r.flagged)flagged++;if((o.bucket==="adjustment"||o.status==="Cancelled")&&r.diff>0){adjN++;adjSum+=r.diff;}
     if(state.onlyFlagged&&!r.flagged)continue;
     const badges=r.flagged?r.reasons.map(k=>'<span class="badge bad">'+esc(L.reasons[k])+"</span>").join(""):'<span class="badge ok">'+esc(L.ok)+"</span>";
     html+='<tr class="'+(r.flagged?"flagged":"")+'"><td class="strong">'+esc(orderId(o.id))+"</td><td>"+esc(platformName(o.platform))+"</td><td>"+esc(o.status==="Cancelled"?L.cancelled:L.completed)+'</td><td class="num">'+fmt(o.gross)+'</td><td class="num green">'+fmt(r.exp)+'</td><td class="num strong">'+fmt(o.actual_payout)+'</td><td class="num '+(r.diff>2?"red":"green")+'">'+(r.diff>0?"-"+fmt(r.diff).slice(0):fmt(0))+"</td><td>"+badges+"</td></tr>";
   }
   $("kpiGross").textContent=fmt(gross);$("kpiOrders").textContent=L.ordersAudited(num(rows.length));
   $("kpiExpected").textContent=fmt(exp);$("kpiActual").textContent=fmt(act);
-  $("kpiLeak").textContent=fmt(leak);$("kpiFlagged").textContent=L.flaggedOrders(num(flagged));
+  $("kpiLeak").textContent=fmt(leak);$("kpiFlagged").textContent=L.flaggedOrders(num(flagged))+(adjN?L.adjBucket(num(adjN),fmt(adjSum)):"");
   $("auditBody").innerHTML=html||'<tr><td class="empty" colspan="8">'+esc(L.noOrders)+"</td></tr>";
   lastAudit={gross,leak,flagged};renderDigest();
 }
@@ -510,15 +510,15 @@ $("bazarForm").addEventListener("submit",e=>{
 function parseCsv(text){
   const lines=text.trim().split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)throw 0;
   const split=l=>{const out=[];let cur="",q=false;for(const c of l){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(v=>v.trim().replace(/^"|"$/g,""))};
-  const head=split(lines[0]).map(h=>h.replace(/^\uFEFF/,"").trim().toLowerCase().replace(/[\s-]+/g,"_"));
+  const head=split(lines[0]).map(h=>{const k=h.replace(/^\uFEFF/,"").trim().toLowerCase().replace(/\(.*?\)/g,"").replace(/[\s-]+/g,"_").replace(/[^a-z0-9_]/g,"_").replace(/_+/g,"_").replace(/^_+|_+$/g,"").replace(/_bdt$/,"");return/(customer|phone|mobile|contact|address|email|guest|buyer|recipient)/.test(k)||k==="name"||(k.endsWith("_name")&&!k.includes("platform"))?"__pii__":k;});
   const need=["gross","actual_payout"];const alias={gross:["gross_bdt","gross","gross_sale","sales","gross_amount_bdt","gross_amount","total_sales","sales_amount","order_amount","subtotal"],actual_payout:["actual_payout_bdt","actual_payout","received_bdt","received","received_amount_bdt","received_amount","amount_received","net_payout_bdt","net_payout","payout_amount_bdt","payout_amount","payout","actual_net_bdt","actual_net","settlement_amount"]};
   for(const n of need)if(!alias[n].some(a=>head.includes(a)))throw 0;
   return lines.slice(1).map((line,i)=>{const v=split(line),o={};head.forEach((h,j)=>o[h]=v[j]);
     const get=(...ks)=>{for(const k of ks)if(o[k]!=null&&o[k]!=="")return o[k];return ""};
-    const amt=(...ks)=>{const v=get(...ks);return v===""?0:parseFloat(String(v).replace(/[^0-9.\-]/g,""))||0};const platRaw=get("platform","platform_name","channel")||"Foodpanda";
+    const amt=(...ks)=>{const v=get(...ks);if(v==="")return 0;let s=String(v).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();const neg=/^\(.*\)$/.test(s);s=s.replace(/৳|tk\.?|bdt|,/gi,"").replace(/[^0-9.\-]/g,"");const n=parseFloat(s)||0;return neg?-Math.abs(n):n};const platRaw=get("platform","platform_name","channel")||"Foodpanda";
     const plat=/foodi/i.test(platRaw)?"Foodi":/pathao/i.test(platRaw)?"Pathao Food":"Foodpanda";
     return{id:get("order_id","id","order_no","order_number")||"ORD-"+(i+1),platform:plat,
-      status:/cancel/i.test(get("status","order_status"))?"Cancelled":"Completed",
+      status:/cancel|refund|returned|chargeback/i.test(get("status","order_status"))?"Cancelled":"Completed",bucket:/cancel|refund|returned|chargeback/i.test(get("status","order_status"))?"adjustment":"sale",
       gross:amt("gross_bdt","gross","gross_sale","sales","gross_amount_bdt","gross_amount","total_sales","sales_amount","order_amount","subtotal"),
       commission_charged:amt("commission_charged_bdt","commission_charged","commission_bdt","commission"),
       vat_charged:amt("vat_charged_bdt","vat_charged","vat_bdt","vat"),
