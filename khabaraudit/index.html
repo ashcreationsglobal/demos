@@ -154,7 +154,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 .tour-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--muted);transition:all .25s var(--ease)}
 .tour-x:hover{color:var(--red);border-color:var(--red);transform:rotate(90deg)}
 @media(max-width:560px){.tour-card{bottom:10px;padding:18px}.tour-actions .btn{flex:1;padding:12px 8px}.tour-actions .spacer{display:none}}
-.chantabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chantab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700}.chantab.on{background:var(--green);color:#fff;border-color:var(--green)}.channote{font-size:13.5px;color:var(--muted);margin:0 0 16px}.chanmeta{font-size:12px;font-weight:700;opacity:.75;margin:0 0 8px}.phone[data-channel="telegram"]{background:#0e1621;color:#e6edf3}.phone[data-channel="telegram"] .bubble{background:#182533;color:#e6edf3;border-radius:4px 14px 14px 14px}.phone[data-channel="telegram"] .avatar{background:#229ed9;color:#fff}.phone[data-channel="whatsapp"]{background:#ece5dd}.phone[data-channel="whatsapp"] .bubble{background:#dcf8c6;border-radius:4px 14px 14px 14px}.phone[data-channel="whatsapp"] .avatar{background:#25d366;color:#fff}.phone[data-channel="sms"]{background:#fff}.phone[data-channel="sms"] .bubble{background:#e9e9eb;border-radius:18px}.phone[data-channel="sms"] .avatar{background:#8e8e93;color:#fff}.phone[data-channel="email"]{background:#f6f8fc}.phone[data-channel="email"] .bubble{background:#fff;border:1px solid #dfe3ea;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.phone[data-channel="email"] .avatar{background:#1a73e8;color:#fff}</style>
+.chantabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chantab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700}.chantab.on{background:var(--green);color:#fff;border-color:var(--green)}.channote{font-size:13.5px;color:var(--muted);margin:0 0 16px}.chanmeta{font-size:12px;font-weight:700;opacity:.75;margin:0 0 8px}.phone[data-channel="telegram"]{background:#0e1621;color:#e6edf3}.phone[data-channel="telegram"] .bubble{background:#182533;color:#e6edf3;border-radius:4px 14px 14px 14px}.phone[data-channel="telegram"] .avatar{background:#229ed9;color:#fff}.phone[data-channel="whatsapp"]{background:#ece5dd}.phone[data-channel="whatsapp"] .bubble{background:#dcf8c6;border-radius:4px 14px 14px 14px}.phone[data-channel="whatsapp"] .avatar{background:#25d366;color:#fff}.phone[data-channel="sms"]{background:#fff}.phone[data-channel="sms"] .bubble{background:#e9e9eb;border-radius:18px}.phone[data-channel="sms"] .avatar{background:#8e8e93;color:#fff}.phone[data-channel="email"]{background:#f6f8fc}.phone[data-channel="email"] .bubble{background:#fff;border:1px solid #dfe3ea;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.phone[data-channel="email"] .avatar{background:#1a73e8;color:#fff}.phone[data-channel="whatsapp"],.phone[data-channel="sms"],.phone[data-channel="email"]{color:#1d2a22}.phone[data-channel="whatsapp"] .bubble,.phone[data-channel="sms"] .bubble,.phone[data-channel="email"] .bubble{color:#1d2a22}</style>
 </head>
 <body>
 <div class="wrap">
@@ -284,7 +284,7 @@ const T={
 en:{title:"KhabarAudit — Restaurant accounts, made simple",brand:"KhabarAudit",brandSub:"Restaurant accounts, made simple",noPos:"● No need to change your POS",langBtn:"বাংলা",
 heroTitle:'Where did the <em>money</em> actually go?',heroSub:"Food delivery apps take commission, tax and fees from every order. This checks each order, your daily market shopping and supplier credit — so nothing quietly leaks away.",
 noteTitle:"Sample data",noteBody:"Every number here is sample data for the demo. Upload your own report to check real orders.",
-tabs:{audit:"1 · Payout check",bazar:"2 · Market shopping & credit",margin:"3 · Dish profit",digest:"4 · Nightly WhatsApp"},
+tabs:{audit:"1 · Payout check",bazar:"2 · Market shopping & credit",margin:"3 · Dish profit",digest:"4 · Nightly summary"},
 auditTitle:"Aggregator payout check",auditSub:"Upload the settlement report from Foodpanda, Foodi or Pathao Food — or change the contract rates below and watch the leak change on the sample orders.",
 uploadCsv:"Upload report",sampleCsv:"Sample report",reset:"Reset demo",clearData:"Clear data",toastClear:"All data cleared.",
 platformFilter:"Platform",allPlatforms:"All platforms",fpRate:"Foodpanda contract %",foodiRate:"Foodi contract %",pathaoRate:"Pathao Food contract %",otherRate:"Foodi / Pathao %",vatRate:"VAT on commission %",
@@ -307,7 +307,7 @@ netKeep:"You keep",foodCost:"Food + packaging",profitDish:"Profit per dish",
 waName:"KhabarAudit nightly summary",waSub:"Sent every night at 11:30",copy:"Copy",waAvatar:"KA",
 waFoot:"This updates live from the payout check and shopping tabs — the owner never has to log in to see the day's leaks.",
 chanNoteTelegram:"Telegram is the primary channel — a free bot sends the nightly summary, no per-message cost.",chanNoteWhatsapp:"WhatsApp option — the same summary as a WhatsApp chat message.",chanNoteSms:"SMS option — the same summary as a plain text message.",chanNoteEmail:"Email option — the same summary in the owner's inbox.",chanMetaTelegram:"KhabarAudit bot · Telegram chat",chanMetaWhatsapp:"KhabarAudit · WhatsApp chat",chanMetaSms:"KhabarAudit · SMS inbox",chanMetaEmail:"Inbox · Subject: KhabarAudit nightly summary",howTitle:"How the owner uses it",
-how:["Download the settlement report from the Foodpanda, Foodi or Pathao Food partner portal.","Upload it here. Orders where money was cut extra are marked red, with the reason.","The manager writes down daily market shopping and supplier credit in one minute.","Every night the owner gets one WhatsApp message: sales, leak, shopping, credit due and price jumps."],
+how:["Download the settlement report from the Foodpanda, Foodi or Pathao Food partner portal.","Upload it here. Orders where money was cut extra are marked red, with the reason.","The manager writes down daily market shopping and supplier credit in one minute.","Every night the owner gets one summary message (Telegram first, or WhatsApp/SMS/Email): sales, leak, shopping, credit due and price jumps."],
 footer:"KhabarAudit demo · Sample data only · Nothing you upload leaves this page",
 tourBtn:"▶ Guide",tourWelcomeTitle:"Welcome to KhabarAudit",tourWelcomeBody:"In under two minutes, see how it finds extra money cut from your orders, tracks market shopping and credit, and sends the owner a nightly summary. Nothing starts until you press Start.",tourStart:"Start tour",tourSkip:"Skip",tourBack:"Back",tourNext:"Next",tourDone:"Finish",tourClose:"Close tour",
 tourSteps:[["Upload the report","Download the settlement report from Foodpanda, Foodi or Pathao Food and upload it here. The sample report shows the format."],
@@ -328,7 +328,7 @@ lastPrice:"last price",supplierDefault:"Karim Poultry"},
 bn:{title:"খাবারঅডিট — রেস্টুরেন্টের হিসাব, সহজ করে",brand:"খাবারঅডিট",brandSub:"রেস্টুরেন্টের হিসাব, সহজ করে",noPos:"● পিওএস বদলাতে হবে না",langBtn:"English",
 heroTitle:'টাকাটা আসলে <em>গেল</em> কোথায়?',heroSub:"খাবার ডেলিভারি অ্যাপ প্রতিটি অর্ডার থেকে কমিশন, কর আর ফি কেটে নেয়। এখানে প্রতিটি অর্ডার, প্রতিদিনের বাজার আর সরবরাহকারীর বাকি যাচাই হয় — যাতে টাকা চুপিচুপি হারিয়ে না যায়।",
 noteTitle:"নমুনা তথ্য",noteBody:"এখানকার সব সংখ্যা ডেমোর নমুনা। আসল অর্ডার যাচাই করতে নিজের রিপোর্ট আপলোড করুন।",
-tabs:{audit:"১ · পেআউট চেক",bazar:"২ · বাজার ও বাকি",margin:"৩ · ডিশের লাভ",digest:"৪ · রাতের হোয়াটসঅ্যাপ"},
+tabs:{audit:"১ · পেআউট চেক",bazar:"২ · বাজার ও বাকি",margin:"৩ · ডিশের লাভ",digest:"৪ · রাতের সারাংশ"},
 auditTitle:"অ্যাগ্রিগেটর পেআউট যাচাই",auditSub:"ফুডপান্ডা, ফুডি বা পাঠাও ফুডের সেটেলমেন্ট রিপোর্ট আপলোড করুন — অথবা নিচের চুক্তির হার বদলে নমুনা অর্ডারে লিক বদলাতে দেখুন।",
 uploadCsv:"রিপোর্ট আপলোড",sampleCsv:"নমুনা রিপোর্ট",reset:"ডেমো রিসেট",clearData:"ডেটা মুছুন",toastClear:"সব ডেটা মুছে ফেলা হয়েছে।",
 platformFilter:"প্ল্যাটফর্ম",allPlatforms:"সব প্ল্যাটফর্ম",fpRate:"ফুডপান্ডা চুক্তি %",foodiRate:"ফুডি চুক্তি %",pathaoRate:"পাঠাও ফুড চুক্তি %",otherRate:"ফুডি / পাঠাও %",vatRate:"কমিশনে ভ্যাট %",
@@ -351,7 +351,7 @@ netKeep:"আপনি রাখেন",foodCost:"খাবার + প্যা�
 waName:"খাবারঅডিট রাতের হিসাব",waSub:"প্রতিরাত ১১:৩০-এ পাঠানো হয়",copy:"কপি",waAvatar:"খঅ",
 waFoot:"পেআউট যাচাই আর বাজারের ট্যাব থেকে এটি সরাসরি হালনাগাদ হয় — দিনের লিক দেখতে মালিককে লগইন করতে হয় না।",
 chanNoteTelegram:"Telegram-ই প্রধান চ্যানেল — ফ্রি বট রাতের সারাংশ পাঠায়, প্রতি মেসেজে খরচ নেই।",chanNoteWhatsapp:"WhatsApp বিকল্প — একই সারাংশ WhatsApp চ্যাটে।",chanNoteSms:"SMS বিকল্প — একই সারাংশ সাধারণ টেক্সট মেসেজে।",chanNoteEmail:"Email বিকল্প — একই সারাংশ মালিকের ইনবক্সে।",chanMetaTelegram:"KhabarAudit বট · Telegram চ্যাট",chanMetaWhatsapp:"KhabarAudit · WhatsApp চ্যাট",chanMetaSms:"KhabarAudit · SMS ইনবক্স",chanMetaEmail:"ইনবক্স · বিষয়: KhabarAudit রাতের সারাংশ",howTitle:"মালিক যেভাবে ব্যবহার করবেন",
-how:["ফুডপান্ডা, ফুডি বা পাঠাও ফুডের পার্টনার পোর্টাল থেকে সেটেলমেন্ট রিপোর্ট ডাউনলোড করুন।","এখানে আপলোড করুন। যেসব অর্ডারে বাড়তি টাকা কাটা হয়েছে সেগুলো কারণসহ লাল চিহ্নিত হবে।","ম্যানেজার এক মিনিটে প্রতিদিনের বাজার আর সরবরাহকারীর বাকি লিখে রাখবেন।","প্রতিরাতে মালিক একটি হোয়াটসঅ্যাপ বার্তা পাবেন: বিক্রি, লিক, বাজার, বাকি আর দাম বাড়ার খবর।"],
+how:["ফুডপান্ডা, ফুডি বা পাঠাও ফুডের পার্টনার পোর্টাল থেকে সেটেলমেন্ট রিপোর্ট ডাউনলোড করুন।","এখানে আপলোড করুন। যেসব অর্ডারে বাড়তি টাকা কাটা হয়েছে সেগুলো কারণসহ লাল চিহ্নিত হবে।","ম্যানেজার এক মিনিটে প্রতিদিনের বাজার আর সরবরাহকারীর বাকি লিখে রাখবেন।","প্রতিরাতে মালিক একটি সারাংশ বার্তা পাবেন (Telegram প্রধান, অথবা WhatsApp/SMS/Email): বিক্রি, লিক, বাজার, বাকি আর দাম বাড়ার খবর।"],
 footer:"খাবারঅডিট ডেমো · শুধু নমুনা তথ্য · আপলোড করা কিছুই এই পেজ ছেড়ে যায় না",
 tourBtn:"▶ গাইড",tourWelcomeTitle:"খাবারঅডিটে স্বাগতম",tourWelcomeBody:"দুই মিনিটের কম সময়ে দেখুন — কীভাবে অর্ডার থেকে বাড়তি কাটা টাকা ধরা পড়ে, বাজার ও বাকির হিসাব থাকে, আর মালিক রাতে হিসাবের বার্তা পান। শুরু বোতাম না চাপলে কিছুই শুরু হবে না।",tourStart:"ট্যুর শুরু করুন",tourSkip:"বাদ দিন",tourBack:"পেছনে",tourNext:"পরেরটি",tourDone:"শেষ করুন",tourClose:"ট্যুর বন্ধ করুন",
 tourSteps:[["রিপোর্ট আপলোড করুন","ফুডপান্ডা, ফুডি বা পাঠাও ফুড থেকে সেটেলমেন্ট রিপোর্ট ডাউনলোড করে এখানে আপলোড করুন। নমুনা রিপোর্টে ফরম্যাট দেখা যাবে।"],
@@ -645,7 +645,7 @@ addEventListener("keydown",e=>{if(!$("tourCard").classList.contains("on"))return
   if(e.key==="ArrowRight")$("tourNext").click();
   if(e.key==="ArrowLeft")$("tourBack").click();});
 
-applyLang();
+applyLang();renderChannel();
 tourIdx=-1;tourShow();
 </script>
 </body>
