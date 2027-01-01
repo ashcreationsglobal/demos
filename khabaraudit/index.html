@@ -279,7 +279,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;text-align:center}
 <button class="btn primary" id="tourNext" type="button"></button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
-<script>
+<script>window.addEventListener("error",function(e){var d=document.createElement("div");d.id="errbox";d.textContent="ERR:"+e.message+" @"+e.lineno+":"+e.colno;d.style.cssText="position:fixed;inset:0;background:#fff;color:red;z-index:9999;padding:20px;font-size:20px";document.body.appendChild(d);});</script><script>
 const T={
 en:{title:"KhabarAudit — Restaurant accounts, made simple",brand:"KhabarAudit",brandSub:"Restaurant accounts, made simple",noPos:"● No need to change your POS",langBtn:"বাংলা",
 heroTitle:'Where did the <em>money</em> actually go?',heroSub:"Food delivery apps take commission, tax and fees from every order. This checks each order, your daily market shopping and supplier credit — so nothing quietly leaks away.",
