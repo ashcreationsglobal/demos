@@ -1,0 +1,4 @@
+order_id,platform,gross,expected,received
+FP-101,Foodpanda,1200,900,820
+FP-102,Foodpanda,800,600,600
+FP-103,Pathao,1500,1125,1000
